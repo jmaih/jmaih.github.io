@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Junior Maih">
+<title>Fiscal and monetary policy interactions: a game theory approach — Replication</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="name"><a href="../">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+<nav aria-label="Main navigation">
+  <a href="../#about">About</a>
+  <a href="../#rise">RISE</a>
+  <a href="../#replications" aria-current="page">Replications</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#papers">Working papers</a>
+  <a href="../#talks">Talks</a>
+  <a href="../#teaching">Invited teaching</a>
+</nav>
+<main>
+<p class="crumb"><a href="../#replications">Replications</a></p>
+<h1 class="page-title">Fiscal and monetary policy interactions: a game theory approach</h1>
+<p class="citation" data-claim="SRD-CIT">Saulo, H., L. C. Rêgo, and J. A. Divino (2013). <i>Annals of Operations Research</i> 206, 341–366.</p>
+<h2>What was replicated</h2>
+<p data-claim="SRD-SCOPE">The replication evaluates all nine parameter pairs in Tables 2–5 for Nash, fiscal leadership, monetary leadership, and cooperation under commitment. It also computes responses to supply, demand, and fiscal shocks under monetary leadership for comparison with Figures 5–7.</p>
+<h2>Results</h2>
+<p data-claim="SRD-LOSS">At the first parameter pair, Nash social loss is 9.56 using the paper’s squared-weight formula, compared with 17.19 in Table 2. At that pair, squared-weight losses are much higher than the printed values under either form of leadership and lower under cooperation. Inflation variance also differs markedly in all four arrangements. Across the full grid, all 36 squared-weight losses differ from the paper at the printed precision. Cooperation gives the lowest social loss under both weight formulas, at an intertemporal elasticity of 5.00 and a Phillips curve slope of 0.90. The paper reports its lowest loss under monetary leadership.</p>
+<div class="table-wrap">
+  <table data-claim="SRD-TABLE">
+    <caption>First grid point in Tables 2–5, with an intertemporal elasticity of 0.50 and a Phillips curve slope of 0.10. Variances and loss measures are in model units.</caption>
+    <thead><tr><th scope="col">Policy arrangement</th><th scope="col">Inflation variance, replication</th><th scope="col">Inflation variance, paper</th><th scope="col">Social loss, linear weights</th><th scope="col">Social loss, squared weights</th><th scope="col">Social loss, paper</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Nash</th><td>2.4658</td><td>12.7452</td><td>17.3941</td><td>9.5617</td><td>17.1913</td></tr>
+    <tr><th scope="row">Fiscal leadership</th><td>1.7141</td><td>0.0355</td><td>9.3380</td><td>7.6338</td><td>0.0545</td></tr>
+    <tr><th scope="row">Monetary leadership</th><td>3.5577</td><td>0.0325</td><td>9.5849</td><td>7.5827</td><td>0.0514</td></tr>
+    <tr><th scope="row">Cooperation</th><td>2.7504</td><td>12.1107</td><td>8.5327</td><td>6.9989</td><td>16.5002</td></tr>
+    </tbody>
+  </table>
+</div>
+<details>
+  <summary>Social loss across the full parameter grid</summary>
+  <figure data-claim="SRD-GRID-NASH">
+    <img src="figs/r17-loss-nash.png" width="1120" height="776" loading="lazy" alt="Nash. Social-loss measures using linear and squared weights across the nine parameter pairs.">
+    <figcaption>Nash. The horizontal labels give the intertemporal elasticity and the Phillips curve slope for each pair.</figcaption>
+  </figure>
+  <figure data-claim="SRD-GRID-FISCAL-LEADER">
+    <img src="figs/r17-loss-fiscal-leader.png" width="1120" height="777" loading="lazy" alt="Fiscal leadership. Social-loss measures using linear and squared weights across the nine parameter pairs.">
+    <figcaption>Fiscal leadership. The horizontal labels give the intertemporal elasticity and the Phillips curve slope for each pair.</figcaption>
+  </figure>
+  <figure data-claim="SRD-GRID-MONETARY-LEADER">
+    <img src="figs/r17-loss-monetary-leader.png" width="1120" height="776" loading="lazy" alt="Monetary leadership. Social-loss measures using linear and squared weights across the nine parameter pairs.">
+    <figcaption>Monetary leadership. The horizontal labels give the intertemporal elasticity and the Phillips curve slope for each pair.</figcaption>
+  </figure>
+  <figure data-claim="SRD-GRID-COOPERATIVE">
+    <img src="figs/r17-loss-cooperative.png" width="1120" height="776" loading="lazy" alt="Cooperation. Social-loss measures using linear and squared weights across the nine parameter pairs.">
+    <figcaption>Cooperation. The horizontal labels give the intertemporal elasticity and the Phillips curve slope for each pair.</figcaption>
+  </figure>
+</details>
+<p data-claim="SRD-IRF">After a supply shock, inflation rises on impact in both sets of results. The policy rate peaks on impact in the replication and then falls below steady state. The paper reports a ninth-quarter peak. Debt and government spending fall on impact in the replication and rise in the paper. After a demand shock, inflation falls and debt rises on impact in the replication, with opposite signs in the paper. Spending falls on impact in both and briefly turns positive in the paper. The policy rate peaks on impact in the replication and in quarter 4 in the paper. After a fiscal shock, inflation, the output gap, and spending rise on impact in both. Debt peaks 12 quarters after impact in the replication and on impact in the paper. By visual comparison with the printed curves, the replication’s supply-shock output-gap trough is roughly 20 times as deep, and its demand-shock policy-rate peak is roughly 50 times as high.</p>
+<p data-claim="SRD-IRF-KEY">Panel labels denote inflation (PAI), the output gap (X), real government debt (B), the nominal rate (I), and government spending (G). The last panel in each figure shows the shock process.</p>
+<p data-claim="SRD-IRF-TIME">In all three replication figures, quarter 1 is the pre-shock baseline and quarter 2 is the impact quarter. The paper’s figures start at impact.</p>
+<figure data-claim="SRD-SUPPLY">
+  <img src="figs/r17-response-supply.png" width="1185" height="975" loading="lazy" alt="Monetary leadership after a supply shock. Inflation initially rises and the output gap falls.">
+  <figcaption>Supply shock (V), comparison with Figure 5. Responses are deviations in model units.</figcaption>
+</figure>
+<figure data-claim="SRD-DEMAND">
+  <img src="figs/r17-response-demand.png" width="1174" height="976" loading="lazy" alt="Monetary leadership after a demand shock. Inflation initially falls and the nominal interest rate rises.">
+  <figcaption>Demand shock (RN), comparison with Figure 6. Responses are deviations in model units.</figcaption>
+</figure>
+<figure data-claim="SRD-FISCAL">
+  <img src="figs/r17-response-fiscal.png" width="1185" height="976" loading="lazy" alt="Monetary leadership after a fiscal shock. Government spending and inflation initially rise, while debt builds over several quarters.">
+  <figcaption>Fiscal shock (OM), comparison with Figure 7. Responses are deviations in model units.</figcaption>
+</figure>
+<h2>Weaknesses of the paper and replication</h2>
+<ol>
+  <li data-claim="SRD-W1">In the paper’s Nash construction, the monetary authority omits the debt equation from its optimization problem. The replication gives both authorities the full model. Under leadership, the paper uses the follower’s Nash rule, while the replication imposes the follower’s first-order conditions.</li>
+  <li data-claim="SRD-W2">The individual objectives use linear coefficients, while the paper’s reported social-loss formula uses squared weights. The table shows both readings. The comparison also spans different game specifications.</li>
+  <li data-claim="SRD-W3">The policy shocks enter as shifts in the instrument targets. The loss measures use the variances of the instruments themselves, so those terms differ from the variance of deviations from the moving targets.</li>
+  <li data-claim="SRD-W4">The paper’s preference-weight surfaces in Figures 1–4 are outside this comparison.</li>
+</ol>
+</main>
+<footer>
+  <p>Junior Maih</p>
+</footer>
+</div>
+</body>
+</html>

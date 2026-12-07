@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Junior Maih">
+<title>Interactions of Commitment and Discretion in Monetary and Fiscal Policies — Replication</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="name"><a href="../">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+<nav aria-label="Main navigation">
+  <a href="../#about">About</a>
+  <a href="../#rise">RISE</a>
+  <a href="../#replications" aria-current="page">Replications</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#papers">Working papers</a>
+  <a href="../#talks">Talks</a>
+  <a href="../#teaching">Invited teaching</a>
+</nav>
+<main>
+<p class="crumb"><a href="../#replications">Replications</a></p>
+<h1 class="page-title">Interactions of Commitment and Discretion in Monetary and Fiscal Policies</h1>
+<p class="citation" data-claim="DL-CIT">Dixit, A. and L. Lambertini (2003). <i>American Economic Review</i> 93(5), 1522–1542.</p>
+<h2>What was replicated</h2>
+<p data-claim="DL-SCOPE">The replication solves five policy arrangements at a single illustrative parameter realization. Each arrangement is evaluated at discount factors of 0.99 and 0.50 to check whether the numerical representation preserves the static game’s outcomes.</p>
+<h2>Results</h2>
+<p data-claim="DL-RESULTS">The maximum absolute difference from the analytical references across output, the price level, and the two policy instruments is 3.35 × 10<sup>−12</sup>. Changing the discount factor leaves every reported value unchanged at the precision shown.</p>
+<div class="table-wrap">
+  <table data-claim="DL-TABLE">
+    <caption>Illustrative equilibria at a discount factor of 0.99, in model units.</caption>
+    <thead><tr><th scope="col">Policy arrangement</th><th scope="col">Output</th><th scope="col">Price level</th><th scope="col">Fiscal instrument</th><th scope="col">Monetary instrument</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Discretionary Nash (N)</th><td>0.2143</td><td>1.0286</td><td>0.2143</td><td>1.0929</td></tr>
+    <tr><th scope="row">Discretionary monetary leadership (ML)</th><td>0.1301</td><td>0.9387</td><td>0.1301</td><td>0.9777</td></tr>
+    <tr><th scope="row">Discretionary fiscal leadership (FL)</th><td>0.2083</td><td>1.0333</td><td>0.2083</td><td>1.0958</td></tr>
+    <tr><th scope="row">Joint commitment (SB)</th><td>0.3750</td><td>1.0000</td><td>0.3750</td><td>1.1125</td></tr>
+    <tr><th scope="row">Central bank alone, with fiscal policy fixed (CB)</th><td>0.2000</td><td>1.0400</td><td>0.2000</td><td>1.1000</td></tr>
+    </tbody>
+  </table>
+</div>
+<figure data-claim="DL-FIG">
+  <img src="figs/r16-illustrative-games.png" width="1137" height="746" alt="Five illustrative equilibria plotted by output and price level. Monetary leadership has the lowest output and price level, and joint commitment has the highest output.">
+  <figcaption>Output and price level in model log units. The labels correspond to the five arrangements in the table.</figcaption>
+</figure>
+<h2>Weaknesses of the paper and replication</h2>
+<ol>
+  <li data-claim="DL-W1">The Nash and fiscal-leadership references are derived from the reaction conditions. The printed Appendix C.1 Nash expression has a sign error, and Appendix E.4 includes an extra factor in the fiscal-leadership expression.</li>
+  <li data-claim="DL-W2">The exercise covers one parameter realization. The Monte Carlo welfare comparison in Table 1 requires reconstruction of the joint distribution of stochastic parameters.</li>
+  <li data-claim="DL-W3">The two mixed regimes, in which only one authority commits, are outside this comparison.</li>
+</ol>
+</main>
+<footer>
+  <p>Junior Maih</p>
+</footer>
+</div>
+</body>
+</html>
