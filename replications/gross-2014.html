@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Junior Maih">
+<title>Equilibrium capital taxation in open economies under commitment (Gross, 2014): replication with RISE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="name"><a href="../">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+<nav>
+  <a href="../#about">About</a>
+  <a href="../#rise">RISE</a>
+  <a href="../#replications" aria-current="page">Replications</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#papers">Working papers</a>
+  <a href="../#talks">Talks</a>
+  <a href="../#teaching">Invited teaching</a>
+</nav>
+<main>
+<p class="crumb"><a href="../#replications">Replications</a></p>
+<h1 class="page-title">Equilibrium capital taxation in open economies under commitment</h1>
+<p class="citation"><span data-claim="G-CIT" id="g-cit">Gross, T. (2014). Equilibrium capital taxation in open economies under commitment. <i>European Economic Review</i> 70, 75–87. <a href="https://doi.org/10.1016/j.euroecorev.2014.04.002">Published paper</a>.</span></p>
+<h2>What the paper is about</h2>
+<p><span data-claim="G01" id="g01">The paper asks whether competition between governments changes the long-run case for zero capital taxes.</span> <span data-claim="G02" id="g02">Under perfect commitment, capital taxes vanish in the long run both when governments compete and when they cooperate.</span> <span data-claim="G03" id="g03">This is not a race to the bottom: the result holds regardless of the degree of capital mobility, the number of countries, or a country's size.</span></p>
+<h2>What is replicated</h2>
+<p><span data-claim="G04" id="g04">A symmetric numerical illustration checks the zero-tax steady state in the non-cooperative equilibrium and under cooperation.</span> <span data-claim="G05" id="g05">Budgets balance without government debt.</span> <span data-claim="G06" id="g06">A small net-foreign-asset premium closes the numerical model.</span> <span data-claim="G07" id="g07">Both countries start with capital 10 percent below steady state, and the deterministic transition is computed over 200 model periods, with the steady state imposed at the end.</span> <span data-claim="G08" id="g08">These choices are an illustration of the analytical result.</span></p>
+<h2>RISE results</h2>
+<p><span data-claim="G09" id="g09">The table reports the steady-state capital-tax rates and perfect-foresight residuals.</span> <span data-claim="G10" id="g10">Tax rates are fractions, and residuals use the equations’ own units.</span></p>
+<div class="table-wrap"><table><caption>Symmetric numerical illustration.</caption><thead><tr><th scope="col">Policy arrangement</th><th scope="col">Home tax</th><th scope="col">Foreign tax</th><th scope="col">Reported path residual</th></tr></thead><tbody><tr><th scope="row">Non-cooperative</th><td><span data-claim="G11" id="g11">0</span></td><td><span data-claim="G12" id="g12">0</span></td><td><span data-claim="G13" id="g13">7.1 × 10<sup>−15</sup></span></td></tr><tr><th scope="row">Cooperation</th><td><span data-claim="G14" id="g14">0</span></td><td><span data-claim="G15" id="g15">0</span></td><td><span data-claim="G16" id="g16">1.4 × 10<sup>−14</sup></span></td></tr></tbody></table></div>
+<p><span data-claim="G17" id="g17">In the non-cooperative transition, the solid home and dashed foreign tax paths overlap.</span> <span data-claim="G18" id="g18">The finite-horizon transition oscillates, so the zero steady-state result should not be read as an exactly zero tax at every plotted date.</span> <span data-claim="G19" id="g19">Capital is still oscillating near the end of the 200-period horizon. The non-cooperative transition is not unique: the linearized model has one more stable root than predetermined variables, so the terminal condition selects the plotted path, and horizons of 150, 250 or 300 periods give different paths from the first period on. Every path ends at the same zero-tax steady state.</span></p>
+<figure data-claim="G20" id="g20"><img src="figs/t35_gross_nash.png" alt="One symmetric non-cooperative transition, selected by a 200-period horizon: overlapping home and foreign capital-tax rates and capital levels over model periods."><figcaption>RISE numerical illustration: the non-cooperative transition selected by a 200-period terminal condition, with policy multipliers starting at their steady-state values; periods 0–200. The left axis shows tax-rate levels with a multiplier of 10<sup>−3</sup>; the right panel shows capital in model units and its steady-state reference.</figcaption></figure>
+<h2>How closely the results match</h2>
+<p><span data-claim="G21" id="g21">The symmetric steady states reproduce the paper’s zero-tax conclusion.</span> <span data-claim="G22" id="g22">The paper supplies no numerical transition target for this calibration, so no pointwise numerical comparison is available.</span> <span data-claim="G23" id="g23">The exercise does not verify every case covered by the analytical propositions.</span></p>
+<h2>Differences from the paper</h2>
+<ol>
+<li><span data-claim="G24" id="g24">The numerical closure includes a net-foreign-asset premium and a chosen symmetric calibration.</span></li>
+<li><span data-claim="G25" id="g25">No imprecision in the paper is established by this numerical illustration.</span></li>
+</ol>
+
+<p class="closing">Replication code and a detailed report available on request.</p>
+</main>
+<footer>
+  <p>Results computed with RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway &middot; <a href="#" data-email-link>junior.maih [AT] gmail.com</a></p>
+</footer>
+</div>
+<script>
+  (function () {
+    var addr = ['junior', 'maih'].join('.') + '@' + ['gmail', 'com'].join('.');
+    document.querySelectorAll('[data-email-link]').forEach(function (el) {
+      el.href = 'mailto:' + addr;
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Junior Maih">
+<title>Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models (Auclert, Bardóczy, Rognlie and Straub, 2021): replication with RISE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="name"><a href="../">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+<nav>
+  <a href="../#about">About</a>
+  <a href="../#rise">RISE</a>
+  <a href="../#replications" aria-current="page">Replications</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#papers">Working papers</a>
+  <a href="../#talks">Talks</a>
+  <a href="../#teaching">Invited teaching</a>
+</nav>
+<main>
+<p class="crumb"><a href="../#replications">Replications</a></p>
+<h1 class="page-title">Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models</h1>
+<p class="citation"><span data-claim="A-CIT" id="a-cit">Auclert, A., B. Bardóczy, M. Rognlie and L. Straub (2021). Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models. <i>Econometrica</i> 89(5), 2375–2408. <a href="https://doi.org/10.3982/ECTA17434">Published paper</a>.</span></p>
+<h2>What the paper is about</h2>
+<p><span data-claim="A01" id="a01">The paper develops a way to compute aggregate dynamics in heterogeneous-agent models using derivatives of equilibrium sequences.</span> <span data-claim="A02" id="a02">It studies several model classes; this page concerns only the one-asset New Keynesian example associated with the paper.</span></p>
+<h2>What is replicated</h2>
+<p><span data-claim="A03" id="a03">The exercise compares steady states on a deliberately coarse grid with ten asset points and two income states.</span> <span data-claim="A04" id="a04">This is an example-level steady-state check; the paper’s estimation, timing results, and dynamic response comparison are outside the results shown here.</span></p>
+<h2>RISE results</h2>
+<p><span data-claim="A05" id="a05">The table reports the steady-state comparison.</span> <span data-claim="A06" id="a06">The discount factor and labor-disutility coefficient are calibrated to match bond holdings and effective labor.</span> <span data-claim="A07" id="a07">Agreement in those targets is therefore a calibration check.</span> <span data-claim="A08" id="a08">Coefficients are unitless; aggregates use the example’s model units.</span></p>
+<div class="table-wrap"><table><caption>Reported coarse-grid steady states.</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Authors’ example</th><th scope="col">RISE</th></tr></thead><tbody><tr><th scope="row">Discount factor</th><td><span data-claim="A09" id="a09">0.9810350509</span></td><td><span data-claim="A10" id="a10">0.9810357674</span></td></tr><tr><th scope="row">Labor-disutility coefficient</th><td><span data-claim="A11" id="a11">0.7892959971</span></td><td><span data-claim="A12" id="a12">0.7889743138</span></td></tr><tr><th scope="row">Bond holdings</th><td><span data-claim="A13" id="a13">5.6</span></td><td><span data-claim="A14" id="a14">5.6</span></td></tr><tr><th scope="row">Consumption</th><td><span data-claim="A15" id="a15">1</span></td><td><span data-claim="A16" id="a16">1</span></td></tr><tr><th scope="row">Effective labor</th><td><span data-claim="A17" id="a17">1</span></td><td><span data-claim="A18" id="a18">1</span></td></tr></tbody></table></div>
+<h2>How closely the results match</h2>
+<p><span data-claim="A19" id="a19">The maximum absolute difference between the stationary distributions is about 1.84 × 10<sup>−4</sup>.</span> <span data-claim="A20" id="a20">The remaining gaps in the labor-disutility coefficient and the distribution come from the different interpolation conventions on the coarse grid.</span></p>
+<h2>Differences from the paper</h2>
+<ol>
+<li><span data-claim="A21" id="a21">The comparison uses a coarse household grid and a different interpolation convention.</span></li>
+</ol>
+<p><span data-claim="A22" id="a22">The steady state is computed by RISE's general heterogeneous-agent steady-state solver.</span> <span data-claim="A23" id="a23">No imprecision in the paper is established by these implementation differences.</span></p>
+
+<p class="closing">Replication code and a detailed report available on request.</p>
+</main>
+<footer>
+  <p>Results computed with RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway &middot; <a href="#" data-email-link>junior.maih [AT] gmail.com</a></p>
+</footer>
+</div>
+<script>
+  (function () {
+    var addr = ['junior', 'maih'].join('.') + '@' + ['gmail', 'com'].join('.');
+    document.querySelectorAll('[data-email-link]').forEach(function (el) {
+      el.href = 'mailto:' + addr;
+    });
+  })();
+</script>
+</body>
+</html>

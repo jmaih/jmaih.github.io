@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macroeconomic policy games (Bodenstein, Guerrieri and LaBriola, 2019): replication with RISE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="name"><a href="../">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+
+<nav>
+  <a href="../#about">About</a>
+  <a href="../#rise">RISE</a>
+  <a href="../#replications" aria-current="page">Replications</a>
+  <a href="../#publications">Publications</a>
+  <a href="../#papers">Working papers</a>
+  <a href="../#talks">Talks</a>
+  <a href="../#teaching">Invited teaching</a>
+</nav>
+
+<main>
+<p class="crumb"><a href="../#replications">Replications</a></p>
+<h1 class="page-title">Macroeconomic policy games</h1>
+<p class="citation">Bodenstein, M., L. Guerrieri and J. LaBriola (2019). Macroeconomic policy games. <i>Journal of Monetary Economics</i> 101, 64&ndash;81.</p>
+
+<h2>What the paper is about</h2>
+<p>The paper asks how much policymakers gain by coordinating decisions when each authority affects the other's outcomes. It compares cooperation, which chooses policies jointly, with open-loop Nash policies, in which each policymaker takes the other's entire policy path as given. The analysis uses full commitment from the timeless perspective in a sticky-price two-country model and in a model with financial frictions, a central bank, and a macroprudential regulator.</p>
+<p>The gains from international monetary cooperation depend strongly on the policy instruments. Among the instruments considered, both countries choose real output in the paper's instrument-selection game, producing outcomes closest to cooperation. In the financial-frictions model, distinct stabilization objectives can generate large welfare losses without cooperation even when technology is the only shock. Giving each policymaker some concern for the other's stabilization objective moves Nash outcomes toward cooperation.</p>
+
+<h2>What is replicated</h2>
+<p>The paper compares cooperative Ramsey policies with open-loop Nash games between policymakers, under commitment and from the timeless perspective, in two models. RISE solves both directly from the model equations and the policymakers' objectives.</p>
+<ul>
+<li>Two-country model: responses to a home technology shock (Figure 1) and to a home markup shock (Figure 2) under cooperation and under open-loop Nash; Nash responses to the markup shock for three choices of instrument (Figure 4); welfare gains from cooperation for the 25 pairs of instruments (Table 1).</li>
+<li>Model with a central bank and a macroprudential regulator: responses to a technology shock (Figure 5); welfare costs of biased objectives (Figure 6) and of biased but altruistic objectives (Figure 7), from second-order solutions.</li>
+</ul>
+<p>Figure 3 of the paper is not covered.</p>
+
+<h2>RISE results</h2>
+
+<p>A one-standard-deviation increase in home technology is followed for 10 quarters, with impact in quarter 1. Both central banks use producer price inflation as their instrument. Blue solid lines show cooperation; red dashed lines show open-loop Nash. The rows show home and foreign output, their output price inflation, and relative consumption and the real exchange rate. Cooperation holds both inflation rates at zero; the Nash inflation movements reflect international policy spillovers that each country does not fully internalize.</p>
+<figure>
+<img src="figs/bgl2019_fig1.png" alt="RISE impulse responses to a home technology shock under cooperation and open-loop Nash: home and foreign output, home and foreign output price inflation, relative consumption and the real exchange rate." width="1306" height="1281">
+<figcaption>Responses to a home technology shock, cooperation (solid) and open-loop Nash (dashed), 10 quarters. Output: percent deviations from steady state; other panels: percentage-point deviations, with inflation annualized. Compare with Figure 1 of the paper.</figcaption>
+</figure>
+
+<p>A one-standard-deviation increase in the home price markup is followed for 10 quarters, with impact in quarter 1 and producer price inflation as both countries' instrument. Blue solid lines show cooperation; red dashed lines show open-loop Nash. The paired output and inflation panels show each country, above relative consumption and the real exchange rate. Neither policy fully stabilizes inflation and the output gaps. The larger real exchange rate appreciation under Nash accompanies larger cross-country spillovers.</p>
+<figure>
+<img src="figs/bgl2019_fig2.png" alt="RISE impulse responses to a home markup shock under cooperation and open-loop Nash." width="1313" height="1281">
+<figcaption>Responses to a home markup shock, cooperation (solid) and open-loop Nash (dashed), 10 quarters. Output: percent deviations from steady state; other panels: percentage-point deviations, with inflation annualized. Compare with Figure 2 of the paper.</figcaption>
+</figure>
+
+<p>The same one-standard-deviation increase in the home markup is followed for 10 quarters under open-loop Nash. Both countries use producer price inflation (blue solid), exchange-rate change (red dashed), or real output (black dash-dotted) as their instrument. The panels again show both countries' output and inflation, relative consumption, and the real exchange rate. Real-output instruments produce the smallest international spillovers, visible in the smaller real exchange rate movement; exchange-rate instruments produce the largest output movements.</p>
+<figure>
+<img src="figs/bgl2019_fig4.png" alt="RISE open-loop Nash responses to a home markup shock when both countries use producer price inflation, the change in the nominal exchange rate, or real output as the instrument." width="1313" height="1281">
+<figcaption>Open-loop Nash responses to a home markup shock for three instruments, 10 quarters. Output, relative consumption, and real exchange rate: percent deviations from steady state; inflation: annualized percentage-point deviations. Compare with Figure 4 of the paper.</figcaption>
+</figure>
+
+<p>Technology falls by one standard deviation, a 1.5 percent decline on impact, and responses are followed for 10 quarters. The central bank sets inflation; the regulator sets a tax rate on bank net worth. Blue solid lines show unbiased cooperation, red dashed lines show biased cooperation, and black dash-dotted lines show Nash with the same biases. The biased objectives add an inflation-stabilization weight of 5 and a spread-stabilization weight of 4. The panels trace real activity, financial prices, and both policies; a negative bank tax is a subsidy. Under Nash, larger bank recapitalization and policy-rate increases accompany an initial rise in investment, unlike cooperation.</p>
+<figure>
+<img src="figs/bgl2019_fig5.png" alt="RISE responses to a technology shock in the model with a central bank and a macroprudential regulator: cooperation with unbiased objectives, cooperation with biased objectives, and open-loop Nash." width="1296" height="1803">
+<figcaption>Responses to a technology decline in the model with financial frictions, 10 quarters. Real activity and capital price: percent deviations from steady state; spread, policy rate, and inflation: annualized percentage-point deviations; bank tax: tax rate on bank net worth, plotted as in the authors' figure (100 times the rate divided by steady-state output). Compare with Figure 5 of the paper.</figcaption>
+</figure>
+
+<p>The table compares expected discounted welfare under cooperation and open-loop Nash for the two-country model's calibrated shocks. Rows select the home instrument and columns the foreign instrument. Each entry divides the welfare gain from cooperation by the gain when both countries use producer price inflation, making the benchmark 1.000 a unitless ratio. Larger entries mean a larger welfare loss from failing to cooperate. The real-output pair has the smallest gain and the exchange-rate-change pair the largest.</p>
+<div class="table-wrap">
+<table>
+<caption>Table 1. Welfare gains from cooperation relative to the case in which both countries use producer price inflation, in unitless ratios. RISE, with the paper's printed value in parentheses. Rows: home instrument; columns: foreign instrument.</caption>
+<thead>
+<tr><th scope="col">Home \ Foreign</th><th scope="col">Producer price inflation</th><th scope="col">Consumer price inflation</th><th scope="col">Real output</th><th scope="col">Nominal output</th><th scope="col">Exchange-rate change</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Producer price inflation</th><td>1.000 (1.00)</td><td>3.142 (3.14)</td><td>0.648 (0.65)</td><td>1.393 (1.39)</td><td>3.640 (3.64)</td></tr>
+<tr><th scope="row">Consumer price inflation</th><td>3.142 (3.15)</td><td>21.577 (21.61)</td><td>2.784 (2.79)</td><td>5.385 (5.39)</td><td>26.965 (27.00)</td></tr>
+<tr><th scope="row">Real output</th><td>0.648 (0.65)</td><td>2.784 (2.79)</td><td>0.247 (0.25)</td><td>1.062 (1.07)</td><td>3.270 (3.27)</td></tr>
+<tr><th scope="row">Nominal output</th><td>1.393 (1.39)</td><td>5.385 (5.39)</td><td>1.062 (1.07)</td><td>2.093 (2.10)</td><td>6.376 (6.38)</td></tr>
+<tr><th scope="row">Exchange-rate change</th><td>3.640 (3.65)</td><td>26.965 (27.00)</td><td>3.270 (3.27)</td><td>6.376 (6.39)</td><td>36.731 (36.78)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Paper values: Table 1 of Bodenstein, Guerrieri and LaBriola (2019). RISE values use default steady-state search settings, except the two real-output/nominal-output pairs: these use a planner discount factor 0.00001 above the household discount factor and explicit steady-state search settings, because the default search does not return this solution.</p>
+
+<p>These second-order comparisons measure expected discounted household welfare under technology shocks only, in consumption-equivalent terms. Moving right increases the regulator's spread-stabilization bias from 0 to 4. The four lines set the central bank's inflation-stabilization bias to 0 (black solid), 5 (blue dashed), 10 (red dash-dotted), or 15 (green dotted). The top panel measures biased cooperation against unbiased cooperation; the bottom measures Nash against cooperation with the same biases. Note the top panel's &times;10<sup>&minus;3</sup> scale: cooperation costs remain small, while the cost of not cooperating rises sharply as the regulator's bias increases.</p>
+<figure>
+<img src="figs/bgl2019_fig6.png" alt="RISE welfare costs of biased objectives, in percent of consumption, against the bias on spread stabilization, for four values of the bias on inflation stabilization; top panel cooperative policies, bottom panel open-loop Nash policies." width="1174" height="1429">
+<figcaption>Welfare costs of biased objectives, in percent of consumption, against the spread-stabilization bias: cooperative (top) and open-loop Nash (bottom) policies. Compare with Figure 6 of the paper.</figcaption>
+</figure>
+
+<p>This expected discounted welfare comparison retains technology shocks only and fixes the inflation and spread biases at 10 and 4. Altruism shifts weight from a policymaker's own stabilization bias toward the other's. The horizontal axis varies central-bank altruism from 0 to 1; the lines set regulator altruism to 0 (black solid), 0.1 (blue dashed), 0.2 (red dash-dotted), 0.4 (green dotted), or 0.8 (cyan dots). Both panels measure costs against unbiased cooperation, in percent of consumption; the top scale is &times;10<sup>&minus;3</sup>. The steep initial decline in the Nash panel shows that modest altruism removes much of the welfare cost of strategic interaction.</p>
+<figure>
+<img src="figs/bgl2019_fig7.png" alt="RISE welfare costs of biased but altruistic objectives against the central bank's altruism parameter, for five values of the regulator's altruism; top panel cooperative policies, bottom panel open-loop Nash policies." width="1164" height="1426">
+<figcaption>Welfare costs of biased but altruistic objectives, in percent of consumption, against central-bank altruism: cooperative (top) and open-loop Nash (bottom) policies. Compare with Figure 7 of the paper.</figcaption>
+</figure>
+
+<h2>How closely the results match</h2>
+<ul>
+<li>Table 1: 13 of the 25 cells equal the paper's values to the two decimals printed, and the largest difference is 0.05 (36.73 against 36.78, both countries using the change in the exchange rate). Before normalization, every cell is within 0.97 percent of the values in the authors' replication files.</li>
+<li>Table 1: the largest gain from cooperation is 148 times the smallest; the paper reports &ldquo;about 150 times.&rdquo;</li>
+<li>Figures 1, 2, 4 and 5 agree with the paper's figures on visual comparison; the authors' replication files provide no stored responses to compare with numerically. As the paper states, output price inflation does not move in either country under cooperation after the technology shock.</li>
+<li>Figures 6 and 7, cooperative policies: at the computed grid points, the welfare costs are within &minus;0.1 to +1.1 percent of the values in the authors' replication files (Figure 6) and within +0.2 to +1.0 percent (Figure 7).</li>
+</ul>
+
+<h2>Differences from the paper</h2>
+<ul>
+<li>Under open-loop Nash policies, the RISE welfare costs in Figure 6 are 4.3 to 6.0 percent below the values in the authors' replication files (1.41 against 1.48 percent of consumption at the largest point).</li>
+<li>Under open-loop Nash policies, the RISE welfare costs in Figure 7 are between 5.0 percent below and 1.3 percent above the values in the authors' replication files.</li>
+<li>Table 1, the two pairs of real output and nominal output: at the paper's common discount factor, the steady state of the policymakers' Lagrange multipliers is not unique, and RISE returns 1.522 for both entries against 1.07 in the paper. The table uses a planner discount factor 0.00001 above the household discount factor and explicit steady-state search settings, which give 1.062. Another solution also passes RISE's steady-state check at this discount factor, so the reported value depends on the steady-state search settings.</li>
+<li>Figure 5: the paper's text describes the technology decline as 1 percent, while the authors' code and the replication use a standard deviation of 1.5 percent.</li>
+
+</ul>
+
+<p class="closing">Replication code and a detailed report available on request.</p>
+</main>
+
+<footer>
+  <p>Results computed with RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway &middot; <a href="#" data-email-link>junior.maih [AT] gmail.com</a></p>
+</footer>
+
+</div>
+<script>
+  (function () {
+    var addr = ['junior', 'maih'].join('.') + '@' + ['gmail', 'com'].join('.');
+    document.querySelectorAll('[data-email-link]').forEach(function (el) {
+      el.href = 'mailto:' + addr;
+    });
+  })();
+</script>
+</body>
+</html>
