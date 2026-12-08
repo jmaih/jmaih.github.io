@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
@@ -6,6 +6,13 @@
 <meta name="author" content="Junior Maih">
 <title>Fiscal and monetary policy interactions: a game theory approach — Replication</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  pre { overflow-x: auto; padding: 0.75rem 1rem; background: var(--chip); font-size: 0.84rem; }
+  .plot { border: 1px solid var(--rule); background: #fff; }
+  .plot img { display: block; width: 100%; height: auto; border: 0; }
+  details { margin: 1rem 0; }
+  summary { cursor: pointer; color: var(--accent); }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -25,67 +32,211 @@
 <main>
 <p class="crumb"><a href="index.html">Replications</a></p>
 <h1 class="page-title">Fiscal and monetary policy interactions: a game theory approach</h1>
-<p class="citation" data-claim="SRD-CIT">Saulo, H., L. C. Rêgo, and J. A. Divino (2013). <i>Annals of Operations Research</i> 206, 341–366.</p>
-<h2>What was replicated</h2>
-<p data-claim="SRD-SCOPE">The replication evaluates all nine parameter pairs in Tables 2–5 for Nash, fiscal leadership, monetary leadership, and cooperation under commitment. It also computes responses to supply, demand, and fiscal shocks under monetary leadership for comparison with Figures 5–7.</p>
-<h2>Results</h2>
-<p data-claim="SRD-LOSS">At the first parameter pair, Nash social loss is 9.56 using the paper’s squared-weight formula, compared with 17.19 in Table 2. At that pair, squared-weight losses are much higher than the printed values under either form of leadership and lower under cooperation. Inflation variance also differs markedly in all four arrangements. Across the full grid, all 36 squared-weight losses differ from the paper at the printed precision. Cooperation gives the lowest social loss under both weight formulas, at an intertemporal elasticity of 5.00 and a Phillips curve slope of 0.90. The paper reports its lowest loss under monetary leadership.</p>
+<p class="citation">Saulo, H., L. C. Rêgo, and J. A. Divino (2013). <i>Annals of Operations Research</i> 206, 341–366. <a href="https://doi.org/10.1007/s10479-013-1379-3">Published article</a>.</p>
+
+<section>
+<h2>The policy question</h2>
+<p>Should the central bank or the treasury move first, should they act simultaneously, or should they pursue a common objective? The paper compares these arrangements under commitment in a model calibrated to Brazil. This replication uses the 2013 journal version.</p>
+</section>
+
+<section>
+<h2>Why it matters</h2>
+<p>When a central bank commits to an interest-rate rule, its decisions affect the treasury through debt service. The treasury’s spending decisions also move demand and inflation. The paper asks whether coordination can reduce the stabilization losses that arise when each authority pursues its own objectives. Its numerical exercise uses Brazil after the Real Plan as the reference economy (Sections 1 and 5).</p>
+</section>
+
+<section>
+<h2>How the paper solves it</h2>
+<p>The model combines a forward-looking demand equation, a sticky-price Phillips curve, and the law of motion for public debt (Eqs. 1–3). The interest rate affects demand directly and enters the debt law. Spending raises debt, and current debt raises demand. Both authorities penalize inflation and the output gap. Each also penalizes movements in its own instrument, the interest rate for the central bank and spending for the treasury.</p>
+<p>The authors derive history-dependent rules for simultaneous Nash play and cooperation. In each leadership game, the leader commits while taking the follower’s Nash response into account. The authors compute the leadership solutions numerically under the timeless perspective. They compare unconditional variances and social loss, the sum of both authorities’ losses (Sections 3–5).</p>
+</section>
+
+<section>
+<h2>What the paper finds</h2>
+<ul>
+  <li>Monetary leadership has the lowest reported social loss, followed by fiscal leadership, cooperation, and Nash, when each game is evaluated at its own best pair. The authors associate the result with possible monetary dominance in Brazil (Tables 2–5 and Section 6).</li>
+  <li>A steeper Phillips curve lowers both losses in the Nash table. A higher elasticity of substitution tends to reduce monetary loss more consistently than fiscal loss. The authors describe similar slope effects in fiscal leadership, smaller fiscal-loss responses to elasticity under monetary leadership, and patterns like Nash under cooperation (Tables 2–5).</li>
+  <li>In the supply-shock exercise, Nash and cooperation respond similarly to policy weights. The paper says the interest-rate weight has the largest effect on Nash social loss. It emphasizes the fiscal spending weight in Nash and monetary leadership, the central bank’s output-gap weight in both leadership games, and the fiscal inflation weight under fiscal leadership. The authors interpret the monetary-leadership surfaces as evidence of a strong aversion to inflation (Figures 1–4 and Sections 5.2 and 6).</li>
+  <li>Under monetary leadership, supply and demand shocks raise the policy rate, with a later peak after a supply shock. A fiscal shock raises inflation, output, spending, and debt, and debt returns to equilibrium more slowly than spending. The authors describe the responses as relatively small and short-lived (Figures 5–7 and Sections 5.3 and 6).</li>
+</ul>
+</section>
+
+<section>
+<h2>How RISE implements the model</h2>
+<p>The model uses linear-quadratic commitment and the generalized Schur method described in Section 4.2. In the three noncooperative games I add the public-debt law to the monetary authority’s problem, including when it follows the treasury. This makes monetary policy account for debt service and its effect on demand. The joint problem in Eq. (18) already includes the debt law.</p>
+<p>I declare both objectives and instruments. The authorities share a move order in Nash. In each leadership game RISE derives the follower’s conditions and includes them in the leader’s problem. It also derives the conditions for the joint objective. The comparison keeps the printed structural equations and uses the same structural shocks across games.</p>
+<p>This excerpt shows monetary leadership with debt in the monetary authority’s problem.</p>
+<pre><code>@optimization_problem[@commitment=1,@no_u_turn=true]{
+    monetary:@objective = -0.5*(gam_pai*PAI^2+gam_x*X^2+gam_i*(I-istar)^2),
+             @discount = beta, @instrument = I, @order = 1;
+    fiscal:@objective = -0.5*(rho_pai*PAI^2+rho_x*X^2+rho_g*G^2),
+           @discount = beta, @instrument = G, @order = 2
+}
+m = solve(m,'solve_linear',true,'solve_order',1,'solver','klein', ...
+          'solve_policy_type','ramsey','solve_policy_equilibrium','OLE');
+r = irf(m,'irf_periods',41,'irf_shock_date',1,'irf_shock_list',{'EV'}, ...
+        'simul_optimal_policy_start','timeless');</code></pre>
+</section>
+
+<section>
+<h2>What is implemented</h2>
+<p>The calculations cover the nine table pairs, both 15-by-15 preference panels, and the supply and demand responses under monetary leadership. I checked the generated conditions for debt service, instrument choice, and move order. The responses satisfy the demand, inflation, and debt equations at the dates in Eqs. (1)–(3).</p>
+<p>Under the paper’s monetary debt scope, I derived the policy conditions from the stated objectives and equilibrium constraints and tested 119 distinct calibrations with common demand, supply, and debt shocks. Nash had 13 or 14 stable roots for 15 inherited states, and monetary leadership had 17 or 18 for 19. Both games fell short at all 119 calibrations. At the Table 1 elasticity and Phillips curve slope, Nash had 14/15 at the printed natural rate of 0.07 and at both negative rates, −0.007 and −0.0175. Monetary leadership had 18/19 at 0.07 and reached 19/19 at both negative rates. Fiscal leadership had 18/18 at 0.07 and −0.0175 and failed the steady-state check before root counting at −0.007. The joint objective had 12/12 at all three rates.</p>
+<p>The comparisons use the journal article and readings from its figures. The authors’ numerical files were not used.</p>
+</section>
+
+<section>
+<h2>The implementation and the evidence</h2>
+<h3>Calibration and determinacy</h3>
+<p>The quarterly baseline is Table 1, with an intertemporal elasticity of substitution of 5.00, a Phillips curve slope of 0.50, and a discount factor of 0.990. Active shocks have persistence 0.90 and innovation variance 0.04. The loss comparisons use the squared weights in Eq. (30), which recover the individual losses printed in Tables 2–5 within rounding uncertainty.</p>
+<p>Under the paper’s monetary debt scope at 0.990 and 0.989, Nash and monetary leadership are each one stable root short at every table pair and preference cell. Fiscal leadership is determinate throughout. The joint objective gives 12 stable roots for 12 inherited states at every pair and preference cell at both discount factors. With debt in the monetary authority’s problem, all four games are determinate throughout at both discount factors. In all computed cells there are zero unit roots.</p>
 <div class="table-wrap">
-  <table data-claim="SRD-TABLE">
-    <caption>First grid point in Tables 2–5, with an intertemporal elasticity of 0.50 and a Phillips curve slope of 0.10. Variances and loss measures are in model units.</caption>
-    <thead><tr><th scope="col">Policy arrangement</th><th scope="col">Inflation variance, replication</th><th scope="col">Inflation variance, paper</th><th scope="col">Social loss, linear weights</th><th scope="col">Social loss, squared weights</th><th scope="col">Social loss, paper</th></tr></thead>
+  <table>
+    <caption>Stable roots over inherited states. Within each computed specification, the count for each game is the same at all nine table pairs and at all 225 cells in each preference panel.</caption>
+    <thead><tr><th scope="col">Monetary debt specification</th><th scope="col">Discount factor</th><th scope="col">Nash</th><th scope="col">Fiscal leadership</th><th scope="col">Monetary leadership</th></tr></thead>
     <tbody>
-    <tr><th scope="row">Nash</th><td>2.4658</td><td>12.7452</td><td>17.3941</td><td>9.5617</td><td>17.1913</td></tr>
-    <tr><th scope="row">Fiscal leadership</th><td>1.7141</td><td>0.0355</td><td>9.3380</td><td>7.6338</td><td>0.0545</td></tr>
-    <tr><th scope="row">Monetary leadership</th><td>3.5577</td><td>0.0325</td><td>9.5849</td><td>7.5827</td><td>0.0514</td></tr>
-    <tr><th scope="row">Cooperation</th><td>2.7504</td><td>12.1107</td><td>8.5327</td><td>6.9989</td><td>16.5002</td></tr>
+      <tr><th scope="row">Paper’s monetary debt scope</th><td>0.990</td><td>14/15</td><td>18/18</td><td>18/19</td></tr>
+      <tr><th scope="row">Paper’s monetary debt scope</th><td>0.989</td><td>14/15</td><td>18/18</td><td>18/19</td></tr>
+      <tr><th scope="row">Debt in the monetary problem</th><td>0.990 and 0.989</td><td>16/16</td><td>20/20</td><td>20/20</td></tr>
     </tbody>
   </table>
 </div>
+<figure id="determinacy-map">
+  <div class="plot"><img src="figs/srd-determinacy-nash.png" width="1260" height="1638" loading="lazy" alt="Nash has a stable-root shortfall under the paper’s monetary debt scope and a unique stable equilibrium with debt in monetary optimization, in both cases at 0.990 and 0.989."></div>
+  <figcaption>Nash across the table pairs and both preference panels. Table cells give stable roots over inherited states.</figcaption>
+</figure>
 <details>
-  <summary>Social loss across the full parameter grid</summary>
-  <figure data-claim="SRD-GRID-NASH">
-    <img src="figs/r17-loss-nash.png" width="1120" height="776" loading="lazy" alt="Nash. Social-loss measures using linear and squared weights across the nine parameter pairs.">
-    <figcaption>Nash. The horizontal labels give the intertemporal elasticity and the Phillips curve slope for each pair.</figcaption>
+  <summary>Determinacy maps for the other policy arrangements</summary>
+  <figure>
+    <div class="plot"><img src="figs/srd-determinacy-fiscal-leadership.png" width="1260" height="1638" loading="lazy" alt="Fiscal leadership has a unique stable equilibrium under both monetary debt specifications at 0.990 and 0.989."></div>
+    <figcaption>Fiscal leadership across the table pairs and both preference panels.</figcaption>
   </figure>
-  <figure data-claim="SRD-GRID-FISCAL-LEADER">
-    <img src="figs/r17-loss-fiscal-leader.png" width="1120" height="777" loading="lazy" alt="Fiscal leadership. Social-loss measures using linear and squared weights across the nine parameter pairs.">
-    <figcaption>Fiscal leadership. The horizontal labels give the intertemporal elasticity and the Phillips curve slope for each pair.</figcaption>
+  <figure>
+    <div class="plot"><img src="figs/srd-determinacy-monetary-leadership.png" width="1260" height="1638" loading="lazy" alt="Monetary leadership has a stable-root shortfall under the paper’s monetary debt scope and a unique stable equilibrium with debt in monetary optimization, in both cases at 0.990 and 0.989."></div>
+    <figcaption>Monetary leadership across the table pairs and both preference panels.</figcaption>
   </figure>
-  <figure data-claim="SRD-GRID-MONETARY-LEADER">
-    <img src="figs/r17-loss-monetary-leader.png" width="1120" height="776" loading="lazy" alt="Monetary leadership. Social-loss measures using linear and squared weights across the nine parameter pairs.">
-    <figcaption>Monetary leadership. The horizontal labels give the intertemporal elasticity and the Phillips curve slope for each pair.</figcaption>
+  <figure>
+    <div class="plot"><img src="figs/srd-determinacy-joint-objective.png" width="1260" height="870" loading="lazy" alt="The joint objective includes debt and gives a unique stable equilibrium at every cell at both discount factors."></div>
+    <figcaption>Cooperation under the joint objective in Eq. (18), which includes debt, at discount factors 0.990 and 0.989.</figcaption>
   </figure>
-  <figure data-claim="SRD-GRID-COOPERATIVE">
-    <img src="figs/r17-loss-cooperative.png" width="1120" height="776" loading="lazy" alt="Cooperation. Social-loss measures using linear and squared weights across the nine parameter pairs.">
-    <figcaption>Cooperation. The horizontal labels give the intertemporal elasticity and the Phillips curve slope for each pair.</figcaption>
+  <figure>
+    <div class="plot"><img src="figs/srd-determinacy-printed-cooperative-rules.png" width="1260" height="514" loading="lazy" alt="The table pairs are incompatible with independent policy shocks. With policy shocks set to zero in the preference panels, the printed rules are dependent on the equal-weight lines. The other cells show steady-state rejection or a stable-root shortfall."></div>
+    <figcaption>Printed cooperative rules in Eqs. (21)–(22) at 0.990. All five innovation standard deviations are 0.20 at the table pairs. At the table weights, the printed rules impose a fixed relation between the monetary and fiscal policy disturbances. At the Table 1 pair, the monetary disturbance plus nine times the fiscal disturbance must equal zero. The two independent policy innovations cannot satisfy that restriction. In the preference panels, only the supply innovation is active, with standard deviation 0.20. The rules are dependent on the equal-weight lines with both policy shocks set to zero. No tested cell produced certified stationary moments. Of the preference cells, 105 stopped at steady-state rejection before root counting, 94 in the fiscal panel and 11 in the monetary panel. A further 116 fiscal and 199 monetary cells had stable-root shortfalls outside the dependent lines. On those lines, two fiscal cells reported an apparent solution and three cells had a numerical failure, one fiscal and two monetary. Dependence prevents certification in all five.</figcaption>
   </figure>
 </details>
-<p data-claim="SRD-IRF">After a supply shock, inflation rises on impact in both sets of results. The policy rate peaks on impact in the replication and then falls below steady state. The paper reports a ninth-quarter peak. Debt and government spending fall on impact in the replication and rise in the paper. After a demand shock, inflation falls and debt rises on impact in the replication, with opposite signs in the paper. Spending falls on impact in both and briefly turns positive in the paper. The policy rate peaks on impact in the replication and in quarter 4 in the paper. After a fiscal shock, inflation, the output gap, and spending rise on impact in both. Debt peaks 12 quarters after impact in the replication and on impact in the paper. By visual comparison with the printed curves, the replication’s supply-shock output-gap trough is roughly 20 times as deep, and its demand-shock policy-rate peak is roughly 50 times as high.</p>
-<p data-claim="SRD-IRF-KEY">Panel labels denote inflation (PAI), the output gap (X), real government debt (B), the nominal rate (I), and government spending (G). The last panel in each figure shows the shock process.</p>
-<p data-claim="SRD-IRF-TIME">In all three replication figures, quarter 1 is the pre-shock baseline and quarter 2 is the impact quarter. The paper’s figures start at impact.</p>
-<figure data-claim="SRD-SUPPLY">
-  <img src="figs/r17-response-supply.png" width="1185" height="975" loading="lazy" alt="Monetary leadership after a supply shock. Inflation initially rises and the output gap falls.">
-  <figcaption>Supply shock (V), comparison with Figure 5. Responses are deviations in model units.</figcaption>
+
+<h3>Social loss in Tables 2–5</h3>
+<p>With the same demand, supply, and debt shocks in all four games and debt in monetary optimization, cooperation has the lowest loss at all nine pairs at both discount factors. At 0.990, fiscal leadership is second at six pairs, monetary leadership at two, and Nash at one. At 0.989, monetary leadership overtakes fiscal leadership at the Table 1 pair, leaving second-place counts of five, three, and one. Each game’s minimizing pair is unchanged. Under the paper’s monetary debt scope, the joint objective gives lower social loss than fiscal leadership at all nine pairs at both discount factors. At 0.989, their minima are 0.3031 and 0.3093, respectively, both at (5.00, 0.90). The Nash and monetary-leadership shortfalls prevent a four-way ranking.</p>
+<p>The paper’s lowest printed loss is 0.0238 under monetary leadership. At 0.990 the common-shock calculation gives 0.3358 at that pair and reaches its overall minimum of 0.3030 under cooperation. Across all nine pairs none of the 288 corresponding variance and loss entries agrees to four decimal places with debt in monetary optimization, at either discount factor. Under the paper’s monetary debt scope, none of the 144 available entries agrees at either discount factor.</p>
+<div class="table-wrap">
+  <table>
+    <caption>Social-loss minima in model units. The common-shock comparisons use a discount factor of 0.990. Pairs give the elasticity and the Phillips curve slope. Cooperation shows 0.3030 in both debt columns because the joint objective in Eq. (18) already includes debt.</caption>
+    <thead><tr><th scope="col">Arrangement</th><th scope="col">Paper minimum (pair)</th><th scope="col">Debt in monetary problem (pair)</th><th scope="col">Difference at paper pair</th><th scope="col">Paper’s debt scope (pair)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nash (Table 2)</th><td>1.1213 (5.00, 0.90)</td><td>0.3634 (5.00, 0.90)</td><td>−0.7579</td><td>No stationary moments (one stable root short)</td></tr>
+      <tr><th scope="row">Fiscal leadership (Table 3)</th><td>0.0255 (0.50, 0.90)</td><td>0.3148 (2.50, 0.90)</td><td>+0.2932</td><td>0.3092 (5.00, 0.90)</td></tr>
+      <tr><th scope="row">Monetary leadership (Table 4)</th><td>0.0238 (0.50, 0.90)</td><td>0.3140 (5.00, 0.90)</td><td>+0.3120</td><td>No stationary moments (one stable root short)</td></tr>
+      <tr><th scope="row">Cooperation (Table 5)</th><td>0.3173 (2.50, 0.50)</td><td>0.3030 (5.00, 0.90)</td><td>+0.4941</td><td>0.3030 (5.00, 0.90)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>Literal Nash replay with the paper’s policy shocks — NOT COMPUTED.</strong> See weakness 9.</p>
+<p>Both authority losses fall on all six slope increases in every game with common shocks and debt in monetary optimization. That matches the paper for Nash and fiscal leadership. The paper reports six monetary and three fiscal decreases for monetary leadership and five each for cooperation. Higher elasticity lowers the monetary loss in all six Nash steps, as in the paper, and the fiscal loss in six steps, compared with four in the paper. Under fiscal leadership, the fiscal loss falls on all six steps, compared with zero in the paper. Across elasticities at slope 0.10, fiscal loss spans 1.583 under monetary leadership and 0.132 under fiscal leadership, compared with 0.0001 and 0.1058 in print. In cooperation the monetary and fiscal losses fall on five elasticity steps each, compared with five and two in print.</p>
+
+
+<h3>Policy weights in Figures 1–4</h3>
+<p>Each surface uses only supply shocks. The baseline monetary weights are 1.00 on inflation, 0.50 on the output gap, and 0.05 on the interest rate. The fiscal weights are 0.50 on inflation, 1.00 on the output gap, and 0.30 on spending. Each panel varies two weights and holds the others at these values. The ranges are 0.10–1.50 for spending, inflation, and the output gap and 0.05–1.00 for the interest rate. The upper panels show social loss and the lower panels the corresponding authority’s loss. The table compares the four social-loss corners of each panel with readings from the article.</p>
+<div class="table-wrap">
+  <table>
+    <caption>Social loss from the supply-shock calculation with debt in the monetary authority’s problem or in the joint objective. The discount factor is 0.990. Ranges, corner differences, and reading tolerances are in loss units.</caption>
+    <thead><tr><th scope="col">Paper figure</th><th scope="col">Fiscal panel</th><th scope="col">Monetary panel</th><th scope="col">Difference at corners</th><th scope="col">Fiscal / monetary reading tolerance</th><th scope="col">Within tolerance</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Nash</th><td>0.875–1.019</td><td>0.753–1.839</td><td>−5.301 to −0.890</td><td>0.32 / 0.16</td><td>0 of 8</td></tr>
+      <tr><th scope="row">2. Fiscal leadership</th><td>0.826–1.001</td><td>0.732–1.839</td><td>+0.705 to +1.773</td><td>0.001 / 0.0033</td><td>0 of 8</td></tr>
+      <tr><th scope="row">3. Monetary leadership</th><td>0.829–1.005</td><td>0.740–1.832</td><td>+0.721 to +1.801</td><td>0.0039 / 0.0017</td><td>0 of 8</td></tr>
+      <tr><th scope="row">4. Cooperation</th><td>0.761–1.001</td><td>0.663–1.808</td><td>−4.302 to −0.080</td><td>0.33 / 0.13</td><td>1 of 8</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>In Nash, fiscal loss rises with both weights. Averaged across the other axis, moving from the lowest to the highest inflation weight raises fiscal loss by 0.178, compared with 0.053 for the spending weight. The paper emphasizes spending. Under fiscal leadership, fiscal loss likewise responds more to inflation (+0.166) than to spending (+0.059), and monetary loss responds strongly to the output weight (+1.202). Monetary leadership also gives a much larger change in monetary loss for the output weight (+1.203) than for the rate weight (+0.016). Its fiscal loss responds more to inflation (+0.111) than spending (+0.077), reversing the paper’s emphasis.</p>
+<p>The output-gap weight has the larger effect on social loss in both Nash and cooperation, reversing the paper’s account. Moving across the output-gap and rate weight ranges raises average social loss by 1.036 and 0.007 in Nash and by 1.099 and 0.033 in cooperation, respectively. The panels measure outcomes under stipulated policy weights. The only corner within reading tolerance is in Figure 4 at a low rate weight and high output-gap weight. The calculation gives 1.730 and the plot gives about 1.81 ± 0.13. The same corner is within tolerance at 0.989, when the largest change in social loss across the four games and both panels is 0.00230.</p>
+<figure>
+  <div class="plot"><img src="figs/srd-loss-cooperation.png" width="1260" height="1098" loading="lazy" alt="Social and individual losses under cooperation with debt in the joint problem as fiscal and monetary weights vary with supply risk."></div>
+  <figcaption>Cooperation with the joint objective, for comparison with Figure 4. Debt enters the joint problem at a discount factor of 0.990. Darker cells show larger losses. Each loss measure uses the same color scale across the four games.</figcaption>
 </figure>
-<figure data-claim="SRD-DEMAND">
-  <img src="figs/r17-response-demand.png" width="1174" height="976" loading="lazy" alt="Monetary leadership after a demand shock. Inflation initially falls and the nominal interest rate rises.">
-  <figcaption>Demand shock (RN), comparison with Figure 6. Responses are deviations in model units.</figcaption>
+<details>
+  <summary>Preference-weight surfaces for Nash and the two leadership games</summary>
+  <figure>
+    <div class="plot"><img src="figs/srd-loss-nash.png" width="1260" height="1098" loading="lazy" alt="With debt in monetary optimization, Nash losses vary more with the output-gap weight than the rate weight."></div>
+    <figcaption>Nash, for comparison with Figure 1. Debt enters the monetary authority’s problem at a discount factor of 0.990.</figcaption>
+  </figure>
+  <figure>
+    <div class="plot"><img src="figs/srd-loss-fiscal-leadership.png" width="1260" height="1098" loading="lazy" alt="With debt in the monetary follower’s problem, fiscal loss responds more to the inflation weight than to the spending weight."></div>
+    <figcaption>Fiscal leadership, for comparison with Figure 2. Debt enters the monetary authority’s problem at a discount factor of 0.990.</figcaption>
+  </figure>
+  <figure>
+    <div class="plot"><img src="figs/srd-loss-monetary-leadership.png" width="1260" height="1098" loading="lazy" alt="With debt in the monetary leader’s problem, monetary loss responds more to the output-gap weight than to the rate weight."></div>
+    <figcaption>Monetary leadership, for comparison with Figure 3. Debt enters the monetary authority’s problem at a discount factor of 0.990.</figcaption>
+  </figure>
+</details>
+
+<h3>Monetary-leadership responses in Figures 5–7</h3>
+<p>The calculations use 41 response periods and display the first 40 quarters after a one-standard-deviation shock of 0.20 in quarter 1. The last period supplies a lead for equation checks. Values are deviations from steady state in model units. The two pairs are (5.00, 0.50) from Table 1 and (0.50, 0.90), the printed Table 4 minimum. Values from the paper are read from the plots, and the reported peak dates come from Section 5.3.</p>
+<ul>
+  <li><strong>Supply (Figure 5).</strong> At Table 1, inflation rises by 0.264 on impact, against about 0.162 in the paper. The rate peaks at 0.020 on impact and is below steady state in quarters 2–13. The paper reports a ninth-quarter peak of about 0.047. Debt and spending fall by 0.074 and 0.081 on impact. Both rise in the paper. Debt peaks at 0.229 in quarter 16, against about 0.086 near quarter 6. The output gap falls to −0.283, against about −0.012 in the plot. At the Table 4 pair, the rate falls by 0.111 on impact then peaks in quarter 9, matching the paper’s peak date. Debt peaks in quarter 10.</li>
+  <li><strong>Demand (Figure 6).</strong> At Table 1, output rises by 0.00106 on impact, against about 0.00499 in the paper. Inflation falls and debt rises, reversing their printed impact signs. The rate peaks at 0.03839 on impact versus about 0.00081 near the paper’s fourth quarter. At the Table 4 pair, the impact signs for output, inflation, and debt agree, but the rate still peaks much earlier and higher (0.24104 in quarter 2). Demand causes smaller peak debt and spending movements than supply at Table 1, as in the paper. The comparison reverses at the Table 4 pair.</li>
+</ul>
+<p>At 0.990, the supply and demand comparisons are within tolerance for 29 and 40 of 200 readings at Table 1 and 56 and 19 at the Table 4 pair. At 0.989 the counts are 29 and 40 at Table 1 and 57 and 19 at the Table 4 pair. The largest change across the five response variables is 0.00427 model units, for debt after the supply shock at Table 1.</p>
+<p><strong>Figure 7. Fiscal-shock responses — NOT COMPUTED</strong> at either calibration pair. See weakness 9.</p>
+<div class="table-wrap">
+  <table>
+    <caption>Absolute response reading tolerances in model units. Each cell gives the range across dates. The comparison uses the tolerance assigned to each plotted point.</caption>
+    <thead><tr><th scope="col">Paper figure</th><th scope="col">Inflation</th><th scope="col">Output gap</th><th scope="col">Debt</th><th scope="col">Policy rate</th><th scope="col">Spending</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">5. Supply</th><td>0.01091–0.02182</td><td>0.0005455–0.001091</td><td>0.005505–0.01101</td><td>0.002202–0.004404</td><td>0.002202–0.004404</td></tr>
+      <tr><th scope="row">6. Demand</th><td>0.00008108–0.0001622</td><td>0.0002162–0.0004324</td><td>0.0002162–0.0004324</td><td>0.00004054–0.00008108</td><td>0.0002143–0.0004286</td></tr>
+    </tbody>
+  </table>
+</div>
+<figure>
+  <div class="plot"><img src="figs/srd-response-supply-calibration.png" width="1260" height="965" loading="lazy" alt="With debt in the monetary authority’s problem, a supply shock raises inflation and lowers output on impact. Debt peaks after the rate."></div>
+  <figcaption>Supply shock at the Table 1 pair, for comparison with Figure 5. Debt enters the monetary authority’s problem at a discount factor of 0.990.</figcaption>
 </figure>
-<figure data-claim="SRD-FISCAL">
-  <img src="figs/r17-response-fiscal.png" width="1185" height="976" loading="lazy" alt="Monetary leadership after a fiscal shock. Government spending and inflation initially rise, while debt builds over several quarters.">
-  <figcaption>Fiscal shock (OM), comparison with Figure 7. Responses are deviations in model units.</figcaption>
+<figure>
+  <div class="plot"><img src="figs/srd-response-demand-calibration.png" width="1260" height="965" loading="lazy" alt="With debt in the monetary authority’s problem, a demand shock raises output and the rate and lowers inflation on impact."></div>
+  <figcaption>Demand shock at the Table 1 pair, for comparison with Figure 6. Debt enters the monetary authority’s problem at a discount factor of 0.990.</figcaption>
 </figure>
-<h2>Weaknesses of the paper and replication</h2>
+<details>
+  <summary>Responses at the paper’s Table 4 minimizing pair</summary>
+  <figure>
+    <div class="plot"><img src="figs/srd-response-supply-table-minimum.png" width="1260" height="965" loading="lazy" alt="With debt in the monetary authority’s problem at the Table 4 pair, a supply shock initially lowers the rate, which peaks in quarter 9."></div>
+    <figcaption>Supply shock at the Table 4 minimizing pair, for comparison with Figure 5. Debt enters the monetary authority’s problem at a discount factor of 0.990.</figcaption>
+  </figure>
+  <figure>
+    <div class="plot"><img src="figs/srd-response-demand-table-minimum.png" width="1260" height="965" loading="lazy" alt="With debt in the monetary authority’s problem at the Table 4 pair, a demand shock raises output and inflation on impact and the rate peaks in quarter 2."></div>
+    <figcaption>Demand shock at the Table 4 minimizing pair, for comparison with Figure 6. Debt enters the monetary authority’s problem at a discount factor of 0.990.</figcaption>
+  </figure>
+</details>
+</section>
+
+<section>
+<h2>Weaknesses and where RISE deviates</h2>
 <ol>
-  <li data-claim="SRD-W1">In the paper’s Nash construction, the monetary authority omits the debt equation from its optimization problem. The replication gives both authorities the full model. Under leadership, the paper uses the follower’s Nash rule, while the replication imposes the follower’s first-order conditions.</li>
-  <li data-claim="SRD-W2">The individual objectives use linear coefficients, while the paper’s reported social-loss formula uses squared weights. The table shows both readings. The comparison also spans different game specifications.</li>
-  <li data-claim="SRD-W3">The policy shocks enter as shifts in the instrument targets. The loss measures use the variances of the instruments themselves, so those terms differ from the variance of deviations from the moving targets.</li>
-  <li data-claim="SRD-W4">The paper’s preference-weight surfaces in Figures 1–4 are outside this comparison.</li>
+  <li>Adding the debt law to monetary optimization resolves the Nash and monetary-leadership root shortfalls at the tested pairs and preference weights and changes fiscal leadership’s social loss across the nine common-shock table pairs by up to 0.031 at 0.990 and 0.041 at 0.989.</li>
+  <li>The spending coefficients in Eq. (11) differ from those implied by the dated fiscal conditions in Eq. (10), so the calculation derives the fiscal conditions from the stated objective and constraints and keeps the original forecast dates.</li>
+  <li>Eqs. (14) and (17) omit stationarity with respect to the follower’s instrument, and Eq. (14) uses the inflation coefficient in the current-output derivative, so the derived leadership conditions differ from the printed equations.</li>
+  <li>Eq. (20) omits debt stationarity, and Eqs. (21)–(22) supply only one independent policy condition at the table weights, so the joint objective in Eq. (18) supplies the cooperative comparison.</li>
+  <li>The objectives use linear weights and the reported losses use the squared weights that reproduce the arithmetic of Tables 2–5.</li>
+  <li>Section 5.2 leaves the mesh and held-fixed inputs unspecified, so the preference panels use 15 points per axis with the baseline coefficients and weights.</li>
+  <li>Section 4.2 leaves the numerical leadership shock loadings unspecified, so the ranking uses the common demand, supply, and debt innovations whose placement is specified.</li>
+  <li>Section 5.3 leaves the response calibration unspecified, so the comparison shows both the Table 1 pair and the Table 4 minimizing pair, which give different peak dates for the policy rate.</li>
+  <li>The paper adds policy shocks to its reduced rules in Sections 4.1 and 4.3, and RISE cannot yet place a disturbance on a derived rule, a limitation recorded as a capability request, so the literal Nash replay and the fiscal-shock responses are not computed.</li>
 </ol>
+</section>
+
+<p class="closing">Replication code and a detailed report are available on request.</p>
 </main>
 <footer>
-  <p>Junior Maih</p>
+  <p>Junior Maih · RISE (Maih, 2015).</p>
 </footer>
 </div>
 </body>
