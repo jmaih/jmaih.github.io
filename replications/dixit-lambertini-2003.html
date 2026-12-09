@@ -1,40 +1,72 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Interactions of Commitment and Discretion in Monetary and Fiscal Policies | Replication with RISE</title><link rel="stylesheet" href="style.css"><style>
-pre { overflow-x: auto; padding: 0.75rem 1rem; background: var(--chip); font-size: 0.84rem; }
-</style>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="Junior Maih">
+  <title>Interactions of Commitment and Discretion in Monetary and Fiscal Policies | Replication with RISE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    pre { overflow-x: auto; padding: 0.75rem 1rem; background: var(--chip); font-size: 0.84rem; }
+    :where(.keybox, .takeaway) { background: var(--chip); border-left: 3px solid var(--accent); padding: 0.65rem 1rem; }
+    :where(.keybox) h2 { margin-top: 0; }
+    :where(.keybox) ul { margin-bottom: 0.25rem; }
+    :where(.key) { font-weight: bold; }
+    :where(.data-table) { width: 100%; }
+    :where(.data-table) thead th { background: #173650; color: white; font-weight: 600; }
+    :where(.data-table) th, :where(.data-table) td { vertical-align: top; text-align: left; white-space: normal; }
+    :where(.best) { background: var(--chip); }
+    :where(.takeaway) { margin-top: 0.4rem; }
+    .welfare td { text-align: right; white-space: nowrap; }
+    .welfare th:not(:first-child) { text-align: right; }
+    .rise-value { display: block; font-weight: 600; }
+  </style>
 </head>
-<body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<body>
+<div class="wrap">
+<header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
 <nav><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
-<main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+<main>
+<p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
 <h1 class="page-title">Interactions of Commitment and Discretion in Monetary and Fiscal Policies</h1>
 <p class="citation">Dixit, A. and L. Lambertini (2003). <i>American Economic Review</i> 93(5), 1522–1542. <a href="https://www.aeaweb.org/articles?id=10.1257/000282803322655428">Published article</a>.</p>
-<p class="headline">RISE derives policy conditions from the model’s equations and objectives. The two-state comparison matches joint commitment, Nash play and leadership, and it shows where the conservative-bank, fiscal-commitment and goal-assignment results depend on how coefficients vary across states. With 4,000 paired draws per row, the footnote 11 expected-target calibration matches 17 of the 18 printed signs and five of the six welfare orders. In four rows, the absolute mean loss differences are 3.7 to 15.6 times the printed magnitudes.</p>
+
+<div class="keybox"><h2>Key findings</h2>
+  <ul>
+    <li>Joint commitment gives the second best. RISE matches it within <span class="key">1.31 × 10<sup>−11</sup></span> in the two-state illustration.</li>
+    <li>The footnote 11 expected-target calibration matches <span class="key">17 of 18</span> loss-difference signs and <span class="key">five of six</span> welfare orders. In four rows, absolute mean loss differences are <span class="key">3.7 to 15.6 times</span> the printed magnitudes.</li>
+    <li>RISE derives the policy conditions from the model equations and the authorities’ objectives.</li>
+  </ul>
+</div>
 
 <h2 id="problem">1. The problem the paper solves</h2>
-<p>A central bank that is more conservative than society sets monetary policy, and a fiscal authority that maximizes social welfare sets a production subsidy. Either may commit in advance to a state-contingent rule or act with discretion after shocks are realized, and under discretion either may move first. The paper asks which combinations of commitment, timing and goals deliver the socially best feasible outcome. The replication uses the published article. Equation and page references follow the authors’ final postprint of June 5, 2003.</p>
+<p>A conservative central bank sets monetary policy and a fiscal authority sets a production subsidy. The paper asks how commitment, timing and policy goals affect welfare. The replication uses the published article, with references to the authors’ June 5, 2003 postprint.</p>
 
 <h2 id="importance">2. Why it matters</h2>
-<p>The literature on conservative central banks, from Barro and Gordon through Rogoff and Svensson, treats fiscal policy as fixed or passive. In practice the fiscal authority need not share the central bank’s conservatism, and each authority may undermine the other’s commitment with its own discretion. The question bears on monetary unions, where governments may expand fiscal policy and pass the cost to others through higher inflation, and on the design of central bank mandates. <cite>Sections 1, 2 and 7.</cite></p>
+<p>Either authority can undo the other’s commitment through discretionary policy. In a monetary union, governments can shift the cost of fiscal expansion to others through higher prices. <cite>Sections 1, 2 and 7.</cite></p>
 
 <h2 id="method">3. How the paper solves it</h2>
-<p>The working model has two equations: output <i>y</i> = <i>ȳ</i> + <i>a x</i> + <i>b</i>(<i>π</i> − <i>π</i><sup>e</sup>) and the price level <i>π</i> = <i>m</i> + <i>c x</i>, where <i>m</i> is the monetary instrument and <i>x</i> the subsidy. Society and the fiscal authority minimize a quadratic loss in the price and output gaps plus the subsidy’s deadweight cost <i>δx</i>. The central bank has its own price and output targets and output weight. All ten coefficients are random, since they depend on three structural preference parameters. <cite>Eqs. (1)–(5).</cite></p>
-<p>Monopoly power keeps output below its efficient level, while staggered prices let an unexpected increase in the price level raise output. Holding monetary policy and expectations fixed, a production subsidy lowers the price level and raises output when <i>a</i> + <i>bc</i> is positive. Financing the subsidy creates a deadweight loss. The private sector forms expectations before the shocks, and authorities choose discretionary policies afterward.</p>
-<p>Shocks can change both the natural rate and the coefficients of the model, and expectations cannot react to the realized state. The authors derive first-order conditions for rules that may depend nonlinearly on the state. In the commitment regimes they treat the expectation as a choice variable with a multiplier on the rational expectations constraint. Under discretion the expectation is fixed when policies are chosen, and rational expectations are imposed on the resulting prices. For the welfare ranking of the discretionary regimes they simulate 4,000 draws of the structural parameters. <cite>Sections 3–9 and Appendices C–H.</cite></p>
+<p>Unexpected price increases raise output, and a production subsidy can raise output and lower prices at a deadweight cost. The fiscal authority minimizes social loss, and the central bank has its own price and output targets and output weight. The paper derives conditions for state-dependent rules and simulates welfare, treating expected prices as a choice under commitment and as fixed during discretionary choices. <cite>Sections 3, 4 and 6.3.</cite></p>
 
 <h2 id="results">4. The results</h2>
-<ul>
-  <li><b>Joint commitment</b> gives the second best: output <i>ỹ</i> = <i>y</i><sub>F</sub> − <i>δ</i>/(<i>aθ</i><sub>F</sub>), the price level <i>π</i><sub>F</sub> + <i>d</i> − E[<i>d</i>] with <i>d</i> = <i>bδ</i>/<i>a</i>, and a multiplier on expectations equal to E[<i>d</i>]. At zero fiscal deadweight cost, (11) reduces to the first best, with output and prices at their social targets. <cite>Section 4, Eq. (11).</cite></li>
-  <li><b>Discretionary Nash play.</b> At the Figure 1 calibration in footnote 7, Nash output is below both authorities’ ideal points and the price level is above both. With the bank’s output weight and targets set to society’s, (14) gives point A, with output <i>ỹ</i> and a price bias of <i>d</i>. <cite>Section 5, Eqs. (12)–(14), Figure 1 and footnote 7.</cite></li>
-  <li><b>Conservative central banks.</b> Section 5.1 proposes (18) to remove the average price bias with fixed fiscal policy and (19) to put the strategic bank’s reaction through the second-best point C. The state-dependent checks in part 7 qualify both claims. <cite>Section 5.1, Eqs. (16)–(19).</cite></li>
-  <li><b>Leadership.</b> Under either leadership order the follower’s reaction constrains the leader, and outcomes can lie on either side of Nash. Once expectations are set, the fiscal authority weakly prefers fiscal leadership to Nash, but it need not prefer it before. <cite>Sections 6.1–6.2, Eqs. (20)–(21).</cite></li>
-  <li><b>Welfare ranking.</b> In the Monte Carlo study monetary leadership is typically the worst discretionary regime, and the ranking of Nash and fiscal leadership depends on the bank’s preferences and the deadweight cost. <cite>Section 6.3 and Table 1.</cite></li>
-  <li><b>Monetary commitment</b> with fiscal discretion has a zero multiplier on expectations and reproduces discretionary monetary leadership in every state. If the bank internalized the deadweight cost, its multiplier would equal the joint-commitment value. <cite>Section 7, Eqs. (22)–(26).</cite></li>
-  <li><b>Fiscal commitment.</b> Section 8 derives the fiscal-commitment condition by shifting the fiscal-leadership condition down by E[<i>d</i>] and obtains point C with the bank of (19) in Figure 2. <cite>Section 8, Eqs. (27)–(30) and Figure 2.</cite></li>
-  <li><b>Goal assignment.</b> Section 9 gives two ways to reach point C under discretion. Both authorities can minimize the same loss, including the fiscal cost, with the price target shifted to <i>π</i><sub>F</sub> − <i>d</i>. Alternatively, the central bank can target the social price level while the fiscal authority targets output net of the fiscal cost, with the output target adjusted under Nash and monetary leadership. The comparisons in part 7 set point C against the statewise second best in (11). <cite>Section 9, Eqs. (31)–(33).</cite></li>
-</ul>
+<ol>
+  <li>Joint commitment reaches the second best, or the first best at zero deadweight cost. <a href="#joint">Eq. (11)</a>.</li>
+  <li>Footnote 7’s Nash outcome undershoots output targets and overshoots price targets. Shared targets and weight give point A. <a href="#nash">Figure 1</a>.</li>
+  <li>The paper proposes eliminating mean price bias with fixed fiscal policy and targeting point C with strategic policy. <a href="#bank">Eqs. (18)–(19)</a>.</li>
+  <li>The fiscal authority weakly prefers fiscal leadership to Nash at fixed expectations. The ranking can reverse beforehand. <a href="#leadership">Eqs. (20)–(21)</a>.</li>
+  <li>In <a href="#welfare">Table 1</a>, monetary leadership usually ranks last. Bank preferences and fiscal costs affect whether Nash beats fiscal leadership.</li>
+  <li>With fiscal discretion, monetary commitment matches monetary leadership when the bank omits the fiscal cost. <a href="#monetary-commitment">Eqs. (22)–(26)</a>.</li>
+  <li>Fiscal commitment shifts fiscal leadership’s condition and reaches point C with the Eq. (19) bank in <a href="#fiscal-commitment">Figure 2</a>.</li>
+  <li>Two goal assignments reach point C under discretion. <a href="#goal-assignment">Eqs. (31)–(33)</a>.</li>
+</ol>
 
 <h2 id="rise">5. How RISE implements the paper</h2>
-<p>RISE uses the paper’s technique: one-shot policy games solved from the first-order conditions of each authority, with expectations fixed when discretionary choices are made. The model file declares only the primitive equations (1), (2) and (5) and each authority’s loss. RISE derives the reaction functions, the leader’s conditions under either order, and the joint-commitment conditions with the multiplier on expectations. No condition is entered by hand. A distribution of shocks is represented by a finite support. Each support point is a block of equations with its own coefficients and policies, and only the price expectation links the blocks. The policies are therefore unrestricted functions of the state on that support, as the paper requires. For the 4,000 draws of Table 1, each draw is solved as its own game and the expectation is applied across draws, as described in part 7. The <code>@order</code> setting selects Nash play or the order of moves.</p>
+<ul>
+  <li>RISE uses the paper’s first-order conditions for one-shot policy games.</li>
+  <li>The user declares the model and losses. RISE derives the reaction, leadership and joint-commitment conditions.</li>
+  <li>Each state has its own coefficients and policies. The price expectation links the states.</li>
+  <li><code>@order</code> selects Nash play or the order of moves.</li>
+</ul>
 <pre><code>@model
   @for s = 1:ns
     Y_@{s} = ybar_@{s} + a_@{s}*X_@{s} + b_@{s}*(PI_@{s}-PE{-1});
@@ -46,87 +78,193 @@ pre { overflow-x: auto; padding: 0.75rem 1rem; background: var(--chip); font-siz
   monetary: @objective = -0.5*(...), @instrument = [M_1,M_2], @order = 2 }
 model = set(dsge_model('interactions.rs','rise_flags',flags),'parameters',p);
 model = solve(model,'solve_policy_type','discretion','solve_linear',true);</code></pre>
-<p>The games are one-shot. Every run uses a discount factor of 0.99 for the stationary representation, and the outcomes match the static conditions of the paper to the tolerances reported in part 7.</p>
 
 <h2 id="scope">6. What is implemented</h2>
-<p>RISE solves 17 games on an illustrative two-point support and three fiscal-commitment equivalents. Four direct mixed-commitment requests stop at model construction with a message that per-player commitment is unsupported, including the Section 7 case in which the bank internalizes the fiscal cost. The two standard mixed regimes of Sections 7 and 8 are compared through the paper’s policy-condition equivalences, which reduce each to a discretionary game that RISE solves. Table 1 is recomputed for all six printed rows under two readings of the tax calibration, plus a statewise-target variant of row 4 under the footnote 11 reading, with 4,000 draws per row and Nash, monetary leadership and fiscal leadership in each draw.</p>
-<p>The illustrative and Table 1 solves are checked to 10<sup>−8</sup> against (1), (2) and the expectation equation used in the solve. The two ex post games replace (5) with a common fixed expectation. Every Table 1 solution is also checked against its regime’s policy conditions (12), (13), (20) and (21), to 10<sup>−7</sup>, and each illustrative game is compared with the printed condition or outcome that defines it, with the gaps reported in part 7. A direct solve at fixed expectations checks output, prices, instruments and expectations for the first draw of each regime and calibration, with a largest gap of 5.5 × 10<sup>−10</sup>. Figures 1 and 2 of the paper have no numerical axes and are compared by their equations, not by reading.</p>
+<p>RISE checked the model equations and compared each solved game with the paper’s defining condition or outcome.</p>
+<div class="table-wrap"><table class="data-table">
+  <caption>Replication coverage</caption>
+  <thead><tr><th scope="col">Case</th><th scope="col">Paper exhibit</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    <tr class="best"><th scope="row">Illustrative games</th><td>Eqs. (11)–(21), (31)–(33), Figure 1</td><td><a href="#statewise">Outcomes by state</a> and condition checks</td><td>17 games solved</td></tr>
+    <tr><th scope="row">Monetary commitment</th><td>Eqs. (22)–(26)</td><td><a href="#monetary-commitment">Monetary-leadership equivalent</a></td><td>Outcome inferred from leadership</td></tr>
+    <tr><th scope="row">Fiscal commitment</th><td>Eqs. (27)–(30), Figure 2</td><td><a href="#fiscal-commitment">Fiscal-leadership equivalents</a></td><td>Three equivalent games solved</td></tr>
+    <tr><th scope="row">Direct mixed commitment</th><td>Sections 7–8</td><td><a href="#monetary-commitment">Monetary</a> and <a href="#fiscal-commitment">fiscal</a> comparisons</td><td>Four requests unsupported at model construction, including the bank that internalizes the fiscal cost</td></tr>
+    <tr><th scope="row">Discretionary welfare</th><td>Table 1</td><td><a href="#welfare">Loss differences and welfare orders</a></td><td>All rows solved under both tax rules, plus the statewise-target variant of row 4</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">The reconstruction covers all <span class="key">six</span> printed welfare rows.</p>
 
 <h2 id="evidence">7. The implementation and the evidence</h2>
-<h3>Settings</h3>
-<p>The illustrative support has two points with probabilities 0.4 and 0.6 and coefficients <i>ȳ</i> = (0, −0.04), <i>a</i> = (1, 1.2), <i>b</i> = (2, 1.4), <i>c</i> = (−0.3, −0.4), <i>δ</i> = (0.1, 0.075), <i>θ</i><sub>F</sub> = (0.8, 1.1) and <i>y</i><sub>F</sub> = (0.5, 0.62), with social price target 1. These values satisfy the paper’s sign restrictions and have no counterpart in the paper. Unless a case states otherwise, the bank shares the social output weight and target. Then <i>d</i> = (0.2, 0.0875), E[<i>d</i>] = 0.1325 and <i>ỹ</i> = (0.375, 0.5632).</p>
-<p>Table 1 uses the structural map of the authors’ mathematical appendix. Appendix F gives the structural means and an approximate output range. The reconstruction uses 4,000 lognormal draws of the three preference parameters, with log standard deviations of 0.017 for the technology parameter, 0.005 for the substitution elasticity <i>θ</i> and 0.01 for the labor-supply parameter <i>β</i>, and the deterministic reference is solved alongside. The footnote 11 calibration chooses a fixed subsidy in each cost case to match the reported average fiscal cost <i>δ</i> of 0.08% or 0.44%. The appendix calibration fixes the subsidy at the (B.21) value at the preference means. All six appendix rows use the same admissible elasticity sample. Its average costs are 1.15% and 0.64% in the nominal low- and high-cost cases. The bank’s expected price target is set from the full sample using (19), reduced by 5% in rows 5 and 6.</p>
-<p>RISE solves each draw as a separate game. The policy conditions (12), (13), (20) and (21) do not contain the expectation, so output and prices in each draw do not depend on it. The expectation (5) is then the mean of the 4,000 prices, and the instruments and social loss follow from (1)–(3).</p>
-<p>RISE (Maih, 2015) solves all 17 illustrative games and the three fiscal-commitment equivalents without error. The figure below shows the RISE outcomes on the two illustrative support points.</p>
-<figure><img src="figs/dl-statewise-outcomes.png" width="1278" height="582" loading="lazy" alt="On both support points, monetary leadership has the lowest output, point A the highest price, and fiscal leadership a higher price and lower output than Nash. Point C sits at the social price target."><figcaption>RISE outcomes on the two support points. SB is joint commitment; N Nash, ML monetary leadership and FL fiscal leadership, each with the bank of (19); A Nash with a nonconservative bank; and C the identical-goals design. Fiscal commitment coincides with SB when the bank of (19) shares society’s output weight and target. FC, weak bank is fiscal commitment when the bank’s output weight is one third of society’s.</figcaption></figure>
+<div class="table-wrap"><table class="data-table">
+  <caption>Calibration and equation checks</caption>
+  <thead><tr><th scope="col">Setting or check</th><th scope="col">Value</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Illustrative probabilities</th><td>0.4 and 0.6, with no printed numerical counterpart</td></tr>
+    <tr><th scope="row">Discount factor</th><td>0.99 in the stationary representation of the one-shot games</td></tr>
+    <tr class="best"><th scope="row">Table 1 sample</th><td>4,000 paired draws per row. Authors’ structural map and Appendix F means.</td></tr>
+    <tr><th scope="row">Log standard deviations of the lognormal draws</th><td>Technology 0.017, substitution elasticity 0.005, labor supply 0.01.</td></tr>
+    <tr><th scope="row">Output range</th><td>Appendix F reports about ±6%. Footnote 11 expected targets yield −6.1% to +6.0% in rows 1–4 and −18.7% to +21.7% in the lower-target rows.</td></tr>
+    <tr><th scope="row">Mean fiscal cost, low and high cases</th><td>Footnote 11 targets 0.08% and 0.44%. Appendix (B.21) subsidy yields 1.15% and 0.64%.</td></tr>
+    <tr><th scope="row">Bank’s expected price target</th><td>Eq. (19) applied to the full sample, reduced by 5% in rows 5 and 6</td></tr>
+    <tr><th scope="row">Model equations</th><td>Output, prices and the expectation condition used in each solve checked to 10<sup>−8</sup>. The two ex post games use a common fixed price expectation.</td></tr>
+    <tr><th scope="row">Table 1 policy equations</th><td>Eqs. (12), (13), (20) and (21) checked to 10<sup>−7</sup></td></tr>
+    <tr><th scope="row">Table 1 fixed-expectation check</th><td>First draw per regime and calibration. Largest gap 5.5 × 10<sup>−10</sup>.</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">RISE solves each of the <span class="key">4,000</span> draws separately and averages prices to obtain expectations.</p>
 
-<h3>Joint commitment</h3>
-<p>The jointly committed solution matches (11) in both states with a largest gap of 1.31 × 10<sup>−11</sup>. The mean price bias is −2.0 × 10<sup>−13</sup>, so expectations equal the social target as the paper states. Prices move with <i>d</i> − E[<i>d</i>], +0.0675 and −0.045 in the two states, and expected social loss is 0.0396659, the benchmark for the comparisons below.</p>
+<figure id="statewise">
+  <img src="figs/dl-statewise-outcomes.png" width="1278" height="582" loading="lazy" alt="Output and price plots for the two support points. Monetary leadership has the lowest output and point A the highest price. Fiscal leadership has a higher price and lower output than Nash. Point C is the identical-goals design. FC marks fiscal commitment with one third of society’s output weight.">
+  <figcaption>N (Nash), ML (monetary leadership) and FL (fiscal leadership) use Eq. (19)’s bank. SB is joint commitment. FC is fiscal commitment at one-third bank weight.</figcaption>
+</figure>
+<p class="takeaway">Point C pairs second-best output with the social price target of <span class="key">1</span> in both states.</p>
 
-<h3>Nash play and conservative banks</h3>
-<p>With the bank of footnote 7, Nash output is at least 0.0833 below the shared output target and the price level is at least 0.0408 above the social target, so both of the paper’s inequalities hold at that calibration. The reaction conditions (12) and (13) hold to 2.1 × 10<sup>−15</sup>. With a nonconservative bank, the Nash outcome matches point A in (14) to 4.4 × 10<sup>−15</sup>, with a mean price bias of E[<i>d</i>] = 0.1325.</p>
-<p>With fixed fiscal policy, (16) and (17) hold to 1.2 × 10<sup>−14</sup> and the mean price bias is 0.9442. The constant target of (18) reduces the bias to 0.0143 and leaves mean output 0.0082 below the fixed-policy natural rate. The paper states that both gaps are zero. Substituting (18) into the bank’s reaction gives a mean price gap of E[<i>w</i>(E[<i>q</i>] − <i>q</i>)]/E[<i>w</i>], where <i>q</i> = <i>θ</i><sub>M</sub><i>b</i>(<i>ŷ</i> − <i>y</i><sub>M</sub>) and <i>w</i> = 1/(1 + <i>θ</i><sub>M</sub><i>b</i><sup>2</sup>). With fiscal policy fixed, the mean output gap is E[<i>b</i>(<i>π</i> − E[<i>π</i>])].</p>
-<p>The target of (19) puts the bank’s reaction through C on average, with a probability-weighted intercept gap of 1.0 × 10<sup>−17</sup>. State by state the intercept misses C by up to 0.0675, which equals <i>d</i> − E[<i>d</i>] in the first state.</p>
+<h3 id="joint">Joint commitment</h3>
+<div class="table-wrap"><table class="data-table">
+  <caption>Second-best benchmark from the printed Eq. (11)</caption>
+  <thead><tr><th scope="col">Measure</th><th scope="col">Paper benchmark</th><th scope="col">RISE on the illustrative support</th></tr></thead>
+  <tbody>
+    <tr class="best"><th scope="row">Output and price</th><td><i>ỹ</i> = <i>y</i><sub>F</sub> − <i>δ</i>/(<i>aθ</i><sub>F</sub>), <i>π</i> = <i>π</i><sub>F</sub> + <i>d</i> − E[<i>d</i>], <i>d</i> = <i>bδ</i>/<i>a</i></td><td>Largest gap 1.31 × 10<sup>−11</sup></td></tr>
+    <tr><th scope="row">Price minus social target</th><td><i>d</i> − E[<i>d</i>] in each state, zero on average</td><td>+0.0675 and −0.045 by state. Mean bias −2.0 × 10<sup>−13</sup>.</td></tr>
+    <tr><th scope="row">Expected social loss</th><td>Second-best loss</td><td>0.0396659</td></tr>
+    <tr><th scope="row">Zero fiscal deadweight cost</th><td>Eq. (11) gives output and prices at their social targets</td><td>RISE checks Eq. (11) at positive costs</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">The maximum gap from the paper’s second best is <span class="key">1.31 × 10<sup>−11</sup></span>.</p>
 
-<h3>Leadership</h3>
-<p>RISE derives the leader conditions (20) and (21) from the primitive model. They hold to 1.4 × 10<sup>−13</sup> under monetary leadership and 7.4 × 10<sup>−15</sup> under fiscal leadership. In this illustration, with the bank of (19) in all three regimes, monetary leadership lowers both mean output and the mean price relative to Nash, 0.3889 against 0.4439 and 0.9947 against 1.0689. Fiscal leadership lowers mean output to 0.4274 and raises the mean price to 1.0947. At a common fixed expectation the fiscal authority’s loss under fiscal leadership is never above its Nash loss, with a largest statewise difference of −0.000302, as Section 6.2 states. Before expectations are set the ranking reverses. On this support with the benchmark objectives, all three discretionary regimes have higher expected losses than joint commitment: the excess is 0.00334 under Nash, 0.00475 under monetary leadership and 0.00627 under fiscal leadership. The lower output and higher prices under fiscal leadership make it the worst ex ante here, the case the paper describes.</p>
+<h3 id="nash">Discretionary Nash play</h3>
+<div class="table-wrap"><table class="data-table">
+  <caption>Figure 1 and footnote 7 checked against the printed conditions</caption>
+  <thead><tr><th scope="col">Bank</th><th scope="col">Paper reference</th><th scope="col">RISE on the illustrative support</th></tr></thead>
+  <tbody>
+    <tr class="best"><th scope="row">Footnote 7 bank</th><td>Output below both targets, price above both</td><td>Output at least 0.0833 below shared target. Price at least 0.0408 above social target. Eqs. (12) and (13) residual 2.1 × 10<sup>−15</sup>.</td></tr>
+    <tr><th scope="row">Shared targets and output weight</th><td>Point A in Eq. (14), with output <i>ỹ</i> and price bias <i>d</i></td><td>Point A within 4.4 × 10<sup>−15</sup>. Mean price bias 0.1325.</td></tr>
+    <tr><th scope="row">Relaxed targets</th><td>Test of the footnote 7 qualification</td><td>With bank targets −1 for output and 0.4 for price, output exceeds the bank target by up to 0.625. Prices fall below the social target by up to 1.563.</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">Point A keeps second-best output and raises the mean price by <span class="key">0.1325</span> above target.</p>
 
-<h3>Welfare ranking of the discretionary regimes, Table 1</h3>
-<p>All 13 calibrated cases (six rows under each tax reading, plus a statewise-target version of row 4) are solved without error for every draw and regime:</p>
-<ul>
-  <li>The primitive equations hold to 9.4 × 10<sup>−13</sup>.</li>
-  <li>The policy conditions of each regime hold to 9.9 × 10<sup>−8</sup>.</li>
-  <li>The direct solve of the first draw at the pooled expectation reproduces output, prices, instruments and the expectation in every row and regime to within 5.5 × 10<sup>−10</sup>.</li>
-  <li>The FL vs ML difference equals the sum of the FL vs N and N vs ML differences to 1.7 × 10<sup>−8</sup> in table units.</li>
-</ul>
-<div class="table-wrap"><table class="data-table"><caption>Table 1 with the footnote 11 tax rule, 4,000 paired draws per row. Printed entries retain the table’s scale, and RISE mean loss differences are multiplied by 10<sup>6</sup>. Parentheses give paired t-statistics. A positive mean favors the first regime named. N is Nash, ML monetary leadership, FL fiscal leadership.</caption><thead><tr><th scope="col">Printed row</th><th scope="col">FL vs N, printed</th><th scope="col">FL vs N, RISE</th><th scope="col">FL vs ML, printed</th><th scope="col">FL vs ML, RISE</th><th scope="col">N vs ML, printed</th><th scope="col">N vs ML, RISE</th><th scope="col">Welfare order, printed</th><th scope="col">Welfare order, RISE</th></tr></thead><tbody>
-<tr><th scope="row">1. Benchmark, low cost</th><td>−13.3 (−72.6)</td><td>−17.8 (−1,289)</td><td>−6.9 (−10.6)</td><td>−10.8 (−44.5)</td><td>6.5 (9.9)</td><td>7.0 (27.4)</td><td>N, ML, FL</td><td>N, ML, FL</td></tr>
-<tr><th scope="row">2. Benchmark, high cost</th><td>−29.3 (−12.3)</td><td>−174.5 (−1,170)</td><td>−28.3 (−5.9)</td><td>−159.1 (−38.1)</td><td>1 (0.2)</td><td>15.3 (3.6)</td><td>N, ML, FL</td><td>N, ML, FL</td></tr>
-<tr><th scope="row">3. Bank output weight one third, low cost</th><td>−33.3 (−188.8)</td><td>−45.2 (−1,323)</td><td>188.6 (189.2)</td><td>95.7 (225.5)</td><td>222.5 (223.1)</td><td>140.9 (307.3)</td><td>N, FL, ML</td><td>N, FL, ML</td></tr>
-<tr><th scope="row">4. Bank output weight one third, high cost</th><td>33.9 (14.2)</td><td>−381.7 (−1,181)</td><td>558.7 (34.8)</td><td>4,133 (283.7)</td><td>524.9 (32.7)</td><td>4,515 (304.9)</td><td>FL, N, ML</td><td>N, FL, ML</td></tr>
-<tr><th scope="row">5. Lower bank price target, low cost</th><td>915.8 (53)</td><td>3,371 (1,077)</td><td>297,360 (150)</td><td>4,653,653 (2,324)</td><td>297,270 (150)</td><td>4,650,281 (2,319)</td><td>FL, N, ML</td><td>FL, N, ML</td></tr>
-<tr><th scope="row">6. Lower bank price target, high cost</th><td>−999.4 (−58.9)</td><td>−5,122 (−963.0)</td><td>87,090 (57)</td><td>910,967 (702.2)</td><td>88,084 (60)</td><td>916,090 (705.9)</td><td>N, FL, ML</td><td>N, FL, ML</td></tr>
-</tbody></table></div>
-<p><strong>Signs and orders.</strong> With the footnote 11 rule, every printed sign is reproduced except the first contrast of row 4, where fiscal leadership is worse than Nash rather than better. That makes the row 4 order N, FL, ML instead of the printed FL, N, ML. The printed FL vs N mean of +33.9 in row 4 compares with −381.7 under the footnote 11 expected target, −381.8 under its statewise variant and −921.8 under the appendix expected target. The appendix calibration matches 14 signs and two welfare orders. In its low-cost rows the minimum of <i>κ</i>, the appendix term for the steady-state distortion from market power and taxation, is 1.2 × 10<sup>−6</sup>, and the t-statistics of the contrasts with monetary leadership are about 1.2 in rows 1 and 3 and 3.05 in row 5.</p>
-<p><strong>Magnitudes.</strong> Under the footnote 11 calibration the absolute mean loss differences are within a factor of two of the printed entries in rows 1 and 3 and are 3.7 to 15.6 times as large in rows 2 and 4–6. The absolute t-statistics are larger in all 18 contrasts.</p>
-<p><strong>Output equivalents.</strong> Footnote 12 compares the worse regime’s certainty-equivalent output with the certainty-equivalent output needed to match the better regime’s welfare, holding prices and fiscal policy fixed. The paper prints an output equivalent for all 18 contrasts. Using the below-target root, the footnote 11 expected-target calibration finds an output equivalent in 10 of the 18 contrasts. In the other eight the fixed prices and fiscal policy prevent an output adjustment from closing the gap. Where it exists, it has the printed sign and is 2.6 to 38 times the printed value. For the one-third-weight bank at low cost, the gains over monetary leadership are 0.415% for fiscal leadership and 0.635% for Nash, against 0.16% and 0.19% in print. At high cost they are 3.703% and 4.116%, against 0.35% and 0.32%. Section 6.3 puts these gains at about 0.2 to 0.3 percent of output.</p>
-<p><strong>Statements of Section 6.3.</strong></p>
-<ul>
-  <li>All 13 cases reproduce the paper’s benchmark ordering in every draw: output is highest under Nash and lowest under monetary leadership, and prices are highest under fiscal leadership and lowest under monetary leadership.</li>
-  <li>For the high-cost one-third-weight bank, the paper explains the advantage of fiscal leadership over Nash by higher output and lower prices. Under the footnote 11 expected target, fiscal leadership has mean log output 0.00024 lower than Nash and a mean price index 0.0025 points higher.</li>
-  <li>With the footnote 11 expected target, rows 1–4 span −6.1% to +6.0% of steady-state output, near the paper’s stated range of about ±6%. The statewise version of row 4 spans −6.4% to +6.1%. The lower-target rows extend to −18.7% and +21.7%, and row 5 under the appendix calibration spans −54% to +128%.</li>
-  <li>In the one-third-weight rows of the footnote 11 calibration, the mean output weights of society and of the bank are 0.80 and 0.27 under low cost and 0.88 and 0.29 under high cost, against the printed 0.83 and 0.28. The average fiscal costs are 0.08% and 0.44% by construction.</li>
-</ul>
+<h3 id="bank">Conservative central banks</h3>
+<div class="table-wrap"><table class="data-table">
+  <caption>Target adjustments from the printed Eqs. (16)–(19)</caption>
+  <thead><tr><th scope="col">Case</th><th scope="col">Paper benchmark</th><th scope="col">RISE on the illustrative support</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Fixed fiscal policy</th><td>Eqs. (16)–(17)</td><td>Mean price bias 0.9442. Condition residual 1.2 × 10<sup>−14</sup>.</td></tr>
+    <tr class="best"><th scope="row">Fixed fiscal policy, Eq. (18) target</th><td>Zero mean price and output gaps</td><td>Mean price gap 0.0143. Mean output gap −0.0082 from the fixed-policy natural rate.</td></tr>
+    <tr><th scope="row">Strategic bank, Eq. (19) target</th><td>Bank reaction through point C</td><td>Mean intercept gap 1.0 × 10<sup>−17</sup>. Largest statewise gap 0.0675.</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">The fixed-policy target leaves a mean price gap of <span class="key">0.0143</span>, and the strategic bank’s reaction misses point C by up to <span class="key">0.0675</span>.</p>
 
-<h3>Monetary commitment</h3>
-<p>Equations (24)–(26) show that the multiplier on expectations is zero and that the monetary-commitment condition coincides with the monetary-leadership condition (20). The two regimes therefore share the fiscal reaction (12) and the same leader condition in every state. The monetary-leadership solution above, which RISE derives without any hand-entered condition, is the monetary-commitment allocation on this support. It is 0.00475 above the second best in expected loss. Because RISE does not solve the mixed regime directly, this value rests on the paper’s equivalence and does not test it.</p>
+<h3 id="leadership">Leadership</h3>
+<div class="table-wrap"><table class="data-table">
+  <caption>Discretionary outcomes with the Eq. (19) bank, checked against printed Eqs. (20)–(21)</caption>
+  <thead><tr><th scope="col">Regime</th><th scope="col">Mean output</th><th scope="col">Mean price</th><th scope="col">Expected loss above joint commitment</th><th scope="col">Leader-condition residual</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Nash</th><td>0.4439</td><td>1.0689</td><td>0.00334</td><td>—</td></tr>
+    <tr><th scope="row">Monetary leadership</th><td>0.3889</td><td>0.9947</td><td>0.00475</td><td>1.4 × 10<sup>−13</sup></td></tr>
+    <tr class="best"><th scope="row">Fiscal leadership</th><td>0.4274</td><td>1.0947</td><td>0.00627</td><td>7.4 × 10<sup>−15</sup></td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">At a common fixed expectation, the largest statewise difference in fiscal loss (fiscal leadership minus Nash) is <span class="key">−0.000302</span>. Before expectations are set, Nash has lower expected loss here.</p>
 
-<h3>Fiscal commitment</h3>
-<p>Equations (28) and (30) are the fiscal-leadership condition (21) with the price target lowered by the multiplier E[<i>d</i>]. RISE solves that fiscal-leadership game with the bank of (19). In the baseline stochastic case the residual of (28) is at most 1.3 × 10<sup>−10</sup>, the outcome equals the second best (11) state by state within 9.7 × 10<sup>−11</sup>, and the expected loss is the same to 2.3 × 10<sup>−13</sup>. In the deterministic version, the largest absolute residual of (28) is 1.72 × 10<sup>−10</sup> and the largest gap from point C is 1.31 × 10<sup>−10</sup>.</p>
-<p>With <i>u</i> = <i>π</i><sub>M</sub> − <i>π</i><sub>F</sub> − <i>θ</i><sub>M</sub><i>b</i>(<i>ỹ</i> − <i>y</i><sub>M</sub>), substituting (13) and (19) into (28) gives <i>y</i> − <i>ỹ</i> = <i>k</i>(<i>u</i> − <i>d</i> + E[<i>d</i>])/(<i>θ</i><sub>F</sub> + <i>k</i><sup>2</sup>) with <i>k</i> = <i>θ</i><sub>M</sub><i>b</i>, and the price deviates from (11) by <i>θ</i><sub>F</sub>/<i>k</i> times that gap. With positive policy weights, matching (11) state by state therefore requires <i>u</i> = <i>d</i> − E[<i>d</i>], which holds when the bank shares the social output weight and target. With the bank’s output weight cut to one third, as in Table 1 rows 3 and 4, RISE gives statewise gaps from (11) of up to 0.0332, mean output 0.0021 below the benchmark, a mean price 0.0012 above the target and an expected loss 0.000517 above the second best. The closed form matches the RISE outcome to 8.4 × 10<sup>−15</sup>.</p>
+<h3 id="welfare">Welfare ranking</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1 means and welfare orders">
+<table class="data-table welfare">
+  <caption>Table 1, paper above RISE. RISE mean loss differences scaled by 10<sup>6</sup>. A positive mean favors the first regime.</caption>
+  <thead><tr><th scope="col">Printed case</th><th scope="col">FL vs N</th><th scope="col">FL vs ML</th><th scope="col">N vs ML</th><th scope="col">Best to worst</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1. Benchmark, low cost</th><td>−13.3 <span class="rise-value">−17.8</span></td><td>−6.9 <span class="rise-value">−10.8</span></td><td>6.5 <span class="rise-value">7.0</span></td><td>N, ML, FL <span class="rise-value">N, ML, FL</span></td></tr>
+    <tr><th scope="row">2. Benchmark, high cost</th><td>−29.3 <span class="rise-value">−174.5</span></td><td>−28.3 <span class="rise-value">−159.1</span></td><td>1 <span class="rise-value">15.3</span></td><td>N, ML, FL <span class="rise-value">N, ML, FL</span></td></tr>
+    <tr><th scope="row">3. One-third weight, low cost</th><td>−33.3 <span class="rise-value">−45.2</span></td><td>188.6 <span class="rise-value">95.7</span></td><td>222.5 <span class="rise-value">140.9</span></td><td>N, FL, ML <span class="rise-value">N, FL, ML</span></td></tr>
+    <tr class="best"><th scope="row">4. One-third weight, high cost</th><td>33.9 <span class="rise-value">−381.7</span></td><td>558.7 <span class="rise-value">4,133</span></td><td>524.9 <span class="rise-value">4,515</span></td><td>FL, N, ML <span class="rise-value">N, FL, ML</span></td></tr>
+    <tr><th scope="row">5. Lower bank price target, low cost</th><td>915.8 <span class="rise-value">3,371</span></td><td>297,360 <span class="rise-value">4,653,653</span></td><td>297,270 <span class="rise-value">4,650,281</span></td><td>FL, N, ML <span class="rise-value">FL, N, ML</span></td></tr>
+    <tr><th scope="row">6. Lower bank price target, high cost</th><td>−999.4 <span class="rise-value">−5,122</span></td><td>87,090 <span class="rise-value">910,967</span></td><td>88,084 <span class="rise-value">916,090</span></td><td>N, FL, ML <span class="rise-value">N, FL, ML</span></td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">With the footnote 11 expected target, Nash overtakes fiscal leadership in row <span class="key">4</span>.</p>
 
-<h3>Goal assignment</h3>
-<p>Both goal assignments reach point C under Nash play and under both leadership orders, with a largest gap of 2.4 × 10<sup>−10</sup> across the six games. In each of the six games expected social loss exceeds the jointly committed loss by 0.00151875. That gap equals Var(<i>d</i>)/2, obtained by substituting point C and (11) into the social loss. The designs match the statewise second best when <i>d</i> is constant. When <i>d</i> varies, they match mean output and prices and incur the expected loss gap reported above.</p>
+<div class="table-wrap"><table class="data-table">
+  <caption>Tax and target sensitivity against printed Table 1</caption>
+  <thead><tr><th scope="col">Calibration</th><th scope="col">Signs matched</th><th scope="col">Orders matched</th><th scope="col">Row 4, FL vs N</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Paper</th><td>—</td><td>—</td><td>+33.9</td></tr>
+    <tr class="best"><th scope="row">Footnote 11, expected target</th><td>17 of 18</td><td>Five of six</td><td>−381.7</td></tr>
+    <tr><th scope="row">Footnote 11, statewise target</th><td>—</td><td>—</td><td>−381.8</td></tr>
+    <tr><th scope="row">Appendix subsidy, expected target</th><td>14 of 18</td><td>Two of six</td><td>−921.8</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">The appendix rule yields <span class="key">−921.8</span> for fiscal leadership against Nash in row 4, against <span class="key">+33.9</span> in print.</p>
+
+<div class="table-wrap"><table class="data-table">
+  <caption>Output and prices against the paper’s Section 6.3 comparisons</caption>
+  <thead><tr><th scope="col">Measure</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Output across regimes</th><td>Highest in Nash, lowest under monetary leadership</td><td>Same in every draw</td></tr>
+    <tr><th scope="row">Price across regimes</th><td>Highest under fiscal leadership, lowest under monetary leadership</td><td>Same in every draw</td></tr>
+    <tr class="best"><th scope="row">Fiscal leadership vs Nash, high cost and one-third bank weight</th><td>Higher output and lower prices</td><td>Mean log output 0.00024 lower and mean price index 0.0025 points higher with the footnote 11 expected target</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">The benchmark ordering of levels holds in every draw of all <span class="key">13</span> cases.</p>
+
+<div class="table-wrap"><table class="data-table">
+  <caption>Output equivalents from printed footnote 12 and Table 1, compared with the footnote 11 expected-target calibration</caption>
+  <thead><tr><th scope="col">Bank weight and cost</th><th scope="col">Regime pair</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">One third, low cost</th><td>FL vs ML</td><td>0.16%</td><td>0.415%</td></tr>
+    <tr><th scope="row">One third, low cost</th><td>N vs ML</td><td>0.19%</td><td>0.635%</td></tr>
+    <tr><th scope="row">One third, high cost</th><td>FL vs ML</td><td>0.35%</td><td>3.703%</td></tr>
+    <tr class="best"><th scope="row">One third, high cost</th><td>N vs ML</td><td>0.32%</td><td>4.116%</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">RISE finds an output equivalent at fixed prices and subsidies in <span class="key">10 of 18</span> contrasts. The paper prints all 18.</p>
+
+<h3 id="monetary-commitment">Monetary commitment</h3>
+<div class="table-wrap"><table class="data-table">
+  <caption>Analytical equivalence in the paper and its RISE implication</caption>
+  <thead><tr><th scope="col">Bank objective</th><th scope="col">Paper’s Section 7 argument</th><th scope="col">RISE comparison</th></tr></thead>
+  <tbody>
+    <tr class="best"><th scope="row">Bank omits fiscal cost</th><td>Zero expectations multiplier. Same fiscal reaction and leader condition as monetary leadership.</td><td>Monetary-leadership outcome used by equivalence</td></tr>
+    <tr><th scope="row">Bank internalizes fiscal cost</th><td>Multiplier equals joint-commitment value E[<i>d</i>]</td><td>Direct solve unavailable</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">With fiscal discretion and a bank that omits fiscal cost, the equivalent monetary-leadership solve gives <span class="key">0.00475</span> more expected loss than joint commitment.</p>
+
+<h3 id="fiscal-commitment">Fiscal commitment</h3>
+<div class="table-wrap"><table class="data-table">
+  <caption>Fiscal leadership with the price target lowered by E[<i>d</i>] as implied by printed Eqs. (21) and (28)</caption>
+  <thead><tr><th scope="col">Case</th><th scope="col">Paper benchmark</th><th scope="col">Largest RISE gap</th><th scope="col">Eq. (28) residual</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Deterministic, Eq. (19) bank</th><td>Point C in Figure 2</td><td>1.31 × 10<sup>−10</sup></td><td>1.72 × 10<sup>−10</sup></td></tr>
+    <tr><th scope="row">State variation, Eq. (19) bank with society’s output target and weight</th><td>Statewise second best, Eq. (11)</td><td>9.7 × 10<sup>−11</sup></td><td>1.3 × 10<sup>−10</sup></td></tr>
+    <tr class="best"><th scope="row">State variation, one-third bank weight</th><td>Statewise second best, Eq. (11)</td><td>0.0332</td><td>—</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">With one-third bank weight, expected loss exceeds the second best by <span class="key">0.000517</span>.</p>
+
+<h3 id="goal-assignment">Goal assignment</h3>
+<div class="table-wrap"><table class="data-table">
+  <caption>Printed Section 9 designs under Nash play and both leadership orders</caption>
+  <thead><tr><th scope="col">Design</th><th scope="col">Paper prescription</th><th scope="col">RISE outcome</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Identical goals</th><td>Both authorities include fiscal cost and use price target <i>π</i><sub>F</sub> − <i>d</i></td><td>Point C</td></tr>
+    <tr><th scope="row">Separate goals</th><td>Bank targets the social price. Fiscal authority adjusts its output target for fiscal cost and timing.</td><td>Point C</td></tr>
+    <tr class="best"><th scope="row">Both designs</th><td>Point C is the statewise second best in Eq. (11) when <i>d</i> is constant.</td><td>Point C within 2.4 × 10<sup>−10</sup> in six games</td></tr>
+  </tbody>
+</table></div>
+<p class="takeaway">With varying <i>d</i>, both designs match second-best mean output and prices, with <span class="key">0.00151875</span> more expected loss.</p>
 
 <h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
 <ol>
-  <li>The postprint’s prose after (14) gives the price bias as <i>δ</i>/(<i>ba</i>) instead of <i>d</i> = <i>bδ</i>/<i>a</i>, Section 6.1 reverses the signs of <i>c</i> and <i>a</i> + <i>bc</i> when explaining the slope of (20), and Appendices C.1, E.4 and H contain a sign error, an extra factor and a citation of (18) for (19), so the comparisons use the defining conditions (12), (13), (20) and (21).</li>
-  <li>Appendix G calls the expectation four-dimensional, while Section 3 and Appendix F identify the three structural parameters used for the reconstruction.</li>
-  <li>The paper presents the inequalities that make Nash outcomes more extreme than both ideal points as general, and footnote 7 states that its restrictions do not affect the qualitative results, but with a bank output target of −1 and a price target of 0.4, output exceeds the bank’s target by up to 0.625 and the price falls below the social target by up to 1.563.</li>
-  <li>The constant target in (18) leaves a mean price gap when the price weight covaries with the target correction and a mean output gap when the supply slope covaries with the price.</li>
-  <li>The constant target in (19) puts the bank’s reaction through point C in every state only when the target correction is constant across states.</li>
-  <li>Fiscal commitment reproduces (11) when the bank’s reaction passes through the statewise second best, a condition the stochastic one-third-weight calibration misses.</li>
-  <li>The Section 9 assignments reach the mean of the second best, with an expected loss penalty of Var(<i>d</i>)/2 when <i>d</i> varies across states.</li>
-  <li>The theory checks use an illustrative two-point distribution, so their numerical values have no printed counterpart.</li>
-  <li>Appendix F gives an output range of about ±6% but not the variances of the preference shocks, and the authors’ draws are not available, so the reconstruction chooses log standard deviations of 0.017, 0.005 and 0.01 that meet that range in rows 1–4 of the footnote 11 calibration, and the welfare magnitudes depend on that choice.</li>
-  <li>The mean loss comparisons in part 7 show that agreement on most welfare orders still leaves large differences in the estimated gains from changing regimes.</li>
-  <li>Fixing the subsidy at the value from (B.21) at the Appendix F means yields sample-average fiscal costs above both footnote 11 targets.</li>
-  <li>The appendix calibration redraws 31 inadmissible elasticity values, and the low-cost sample still approaches <i>κ</i> = 0, where unbounded welfare weights make the loss estimates sensitive to individual draws.</li>
-  <li>The Table 1 caption leaves its multiplier ambiguous, so the comparisons report RISE mean loss differences scaled by 10<sup>6</sup>.</li>
-  <li>The printed FL vs ML mean minus the FL vs N and N vs ML means is −0.6, −825.8 and +5.4 table units in rows 3, 5 and 6, respectively, beyond rounding at the displayed precision.</li>
-  <li>For the high-cost one-third-weight bank, RISE ranks Nash above fiscal leadership in all three tested variants (the footnote 11 expected and statewise targets and the appendix expected target) and obtains lower output and higher prices under fiscal leadership than under Nash, the opposite of the paper’s explanation.</li>
-  <li>Footnote 12 leaves the certainty-equivalent root unspecified, so the comparison uses the below-target root.</li>
-  <li>Four of the 156,039 Table 1 regime solves used a trust-region dogleg algorithm to meet the policy residual tolerance, all in appendix row 1.</li>
-  <li>The mixed-commitment comparisons rely on the equivalences described in part 6.</li>
+  <li>The comparisons use the defining policy conditions because the postprint contains algebra and citation errors.</li>
+  <li>Appendix F omits shock variances, so reconstructed welfare magnitudes depend on an assumed calibration.</li>
+  <li>The appendix subsidy yields average costs above both reported targets, with low-cost estimates sensitive to individual draws.</li>
+  <li>Table 1 leaves its scale ambiguous, and printed loss differences fail to add up in rows 3, 5 and 6.</li>
+  <li>Footnote 12 leaves the output-equivalent root unspecified, so the comparison uses the below-target root.</li>
+  <li>The mixed-commitment comparisons use the equivalences in <a href="#scope">part 6</a>.</li>
 </ol>
-</main><footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
+</main>
+<footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer>
+</div>
+</body>
+</html>
