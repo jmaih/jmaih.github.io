@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Junior Maih">
+  <title>Cyclical Fluctuations, Financial Frictions, and Productivity Differences across Firms | RISE replication</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .code { overflow-x: auto; padding: 1rem; background: var(--chip); }
+    .note { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<nav aria-label="Site navigation"><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
+    <main>
+      <p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+      <header>
+        <h1 class="page-title">Cyclical Fluctuations, Financial Frictions, and Productivity Differences across Firms</h1>
+        <p class="citation">Luca Guerrieri, Jinill Kim, and Arsenii Mishin. May 29, 2026 manuscript. <a href="https://doi.org/10.17016/FEDS.2026.047">June working-paper version</a>.</p>
+        <p class="lead">How much of the movement in aggregate total factor productivity (TFP) comes from changes in which firms obtain credit and produce?</p>
+      </header>
+      <nav class="contents" aria-label="On this page">
+        <a href="#findings">Paper findings</a>
+        <a href="#implementation">RISE implementation</a>
+        <a href="#evidence">Comparisons</a>
+        <a href="#differences">Weaknesses and where RISE deviates</a>
+      </nav>
+
+      <section aria-labelledby="why">
+        <h2 id="why">Why credit allocation matters for productivity</h2>
+        <p>In U.S. manufacturing, productivity differs widely across establishments in the same industry. The paper&rsquo;s regressions associate wider gaps with weaker annual GDP growth (Section 3 and Table 2). If tighter credit shifts production across firms with different efficiencies, the Solow residual moves even when aggregate technology is unchanged. A measure often used to infer technology shocks can therefore also reflect financing conditions.</p>
+      </section>
+
+      <section aria-labelledby="model">
+        <h2 id="model">How the model sorts firms</h2>
+        <p>Households initially fund firms equally because they cannot observe firms’ productivity. Each period firms draw productivity from a beta distribution. The interfirm loan market sorts them into lenders below the lower cutoff, strategic defaulters between the cutoffs, and producers above the upper cutoff. Defaulters borrow and divert some of the funds. In the model without default, a single cutoff separates lenders and producers.</p>
+        <p>Aggregate TFP equals exogenous technology times the average productivity of firms above the previous quarter’s production cutoff. With beta-distributed draws, that average and the other firm aggregates have closed forms. The authors solve the quarterly model by second-order perturbation with pruning.</p>
+      </section>
+
+      <section aria-labelledby="findings">
+        <h2 id="findings">What the paper finds</h2>
+        <ul class="public-results">
+          <li>Changing which firms produce accounts for about 30 percent of business-cycle TFP variance in the baseline and about 20 percent when strategic default is ruled out (Section 8.3 and Table 7).</li>
+          <li>Strategic default raises the endogenous share and dampens oscillations in the TFP response. Financial frictions also amplify some aggregate responses relative to the frictionless economy (Sections 7–8 and Figures 2–5).</li>
+          <li>The model matches the calibration target for the level of producer productivity dispersion, and the dispersion is countercyclical in the model and the data (Section 6.1 and Table 6). Table 4 reports the targeted business-cycle moments, and Table 5 decomposes the variance of these and other variables by shock.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="implementation">
+        <h2 id="implementation">How RISE implements the model</h2>
+        <p>The user supplies the nonlinear equilibrium equations, closed-form firm aggregates, and a steady-state routine. RISE differentiates the equations and computes a second-order perturbation solution. The simulations use pruning, as in the paper.</p>
+        <pre class="code" tabindex="0"><code>@endogenous Y wlo wup Z
+@exogenous EPS_Z EPS_I EPS_NU
+
+m = dsge_model(model_name, 'sstate_file', steady_state_routine, ...
+    'max_deriv_order', 2);
+m = set(m, 'parameters', calibration);
+m = solve(m, 'solve_order', 2);
+responses = irf(m, 'irf_periods', 20);
+paths = simulate(m, 'simul_periods', 500, 'simul_pruned', true);</code></pre>
+      </section>
+
+      <section aria-labelledby="coverage">
+        <h2 id="coverage">What the replication covers</h2>
+        <p>RISE implements the baseline in Appendix B, the no-default model in Appendix F, and the frictionless benchmark in Appendix E. The baseline and no-default conditions were mapped to the appendix equations. The replication checks the equilibrium residuals at the steady state and recovers the labor-disutility parameter that normalizes steady-state hours to one.</p>
+        <p>The replication takes the paper&rsquo;s estimates as inputs and leaves out the original estimation, the three cross-correlations marked in Table 4 and the calculation of sampling intervals, the investment-price row of Table 5, the annual regressions in Table 6, and the accuracy exercises in Appendix G.</p>
+      </section>
+
+      <section aria-labelledby="evidence">
+        <h2 id="evidence">The RISE evidence</h2>
+        <p>RISE uses the beta shape parameters 1.543 and 2.735 and the diversion parameter 0.0003 from Table 3. The paper calibrates these parameters with U.S. plant-level productivity and credit data and estimates shock processes and investment adjustment costs from quarterly U.S. aggregates. RISE obtains a baseline labor-disutility parameter of 0.84253, 0.00017 above the printed 0.84236. The steady-state lending and production cutoffs are 0.310 and 0.318.</p>
+
+        <h3>Endogenous share of TFP variance</h3>
+        <p>Following Section 8.3, RISE uses 50 simulations of 500 quarters for each model with financial frictions, with all three shocks active and a Hodrick&ndash;Prescott filter with smoothing parameter 1,600. The statistic is one minus the ratio of exogenous technology variance to measured log TFP variance. It includes the covariance between technology and the firm-selection component.</p>
+        <div class="table-wrap" role="region" aria-label="Endogenous TFP share comparison" tabindex="0">
+          <table>
+            <caption>Endogenous share of TFP variance, percent</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Paper, Table 7</th><th scope="col">RISE</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Frictionless benchmark</th><td>0.0</td><td>0 (by construction)</td></tr>
+              <tr><th scope="row">Baseline</th><td>28.5</td><td>27.7</td></tr>
+              <tr><th scope="row">No strategic default</th><td>21.2</td><td>22.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The frictionless benchmark has a fixed set of producers. RISE is 0.8 percentage points below the paper in the baseline and 1.1 points above it without strategic default.</p>
+
+        <h3>Default amplifies the endogenous share and smooths the response</h3>
+        <p>In the baseline, changes in default can absorb part of the adjustment while the production cutoff controls which firms produce next quarter. RISE recovers the resulting smoother path in Figure 5. Without default, the endogenous response oscillates around its path as the production effect of one quarter’s cutoff feeds back into the next quarter’s cutoff.</p>
+        <figure>
+          <a class="chart-link" href="figs/tfp-decomposition.png"><img class="chart" src="figs/gkm2026-tfp-decomposition.png" alt="Technology, preference, and investment shock responses for measured productivity, exogenous technology, and firm selection. The no-default responses oscillate more than the baseline responses."></a>
+          <figcaption>RISE responses for the Figure 5 comparison. Each row shares a vertical scale across models. Period zero precedes the one-standard-deviation shock. RISE sums the two plotted percent changes to approximate measured productivity. Figure 5 uses log-percent changes.</figcaption>
+        </figure>
+        <p>After the technology shock, firm selection initially adds to measured TFP in the baseline and offsets it without default, as in Figure 5. The largest positive selection response in RISE is 0.17 percent in the baseline and 0.19 percent without default. The preference shock produces a peak endogenous response of 0.49 percent without default in RISE, close to the plotted peak of about 0.49 percent in the paper. The investment technology shock produces peaks of 0.07 percent in the baseline and 0.08 percent without default in RISE, compared with about 0.04 percent in each of the paper&rsquo;s panels.</p>
+        <p>The three RISE charts start from deterministic steady states. The paper starts from stochastic steady states. After a technology shock, output and capital rise more in the baseline over the first several quarters. The baseline output response peaks at 1.09 percent in RISE and about 1.1 percent in Figure 2. After a preference shock, the baseline risk-free rate rises about 0.27 percentage points on impact in RISE and about 0.26 points in Figure 3. Both versions show a larger short-run rate increase in the baseline than in the frictionless model. The baseline output response to the investment technology shock peaks at 0.11 percent in RISE and about 0.055 percent in Figure 4. The shock still accounts for at most 5 percent of the variance of any variable compared in Table 5.</p>
+        <figure>
+          <a class="chart-link" href="figs/technology-shock.png"><img class="chart" loading="lazy" src="figs/gkm2026-technology-shock.png" alt="Eight response panels after a technology shock. Output and capital rise more in the baseline in the first several quarters. The defaulting share falls on impact."></a>
+          <figcaption>RISE paths for the Figure 2 experiment. The solid line is the baseline, the dashed line the frictionless benchmark, and the dotted line the deterministic steady state.</figcaption>
+        </figure>
+        <details>
+          <summary>Consumption preference shock (Figure 3)</summary>
+          <figure>
+            <a class="chart-link" href="figs/preference-shock.png"><img class="chart" loading="lazy" src="figs/gkm2026-preference-shock.png" alt="Eight response panels after a consumption preference shock, including a larger short-run increase in the baseline risk-free rate."></a>
+            <figcaption>RISE paths after a one-standard-deviation preference shock. The solid line is the baseline, the dashed line the frictionless benchmark, and the dotted line the deterministic steady state.</figcaption>
+          </figure>
+        </details>
+        <details>
+          <summary>Investment technology shock (Figure 4)</summary>
+          <figure>
+            <a class="chart-link" href="figs/investment-shock.png"><img class="chart" loading="lazy" src="figs/gkm2026-investment-shock.png" alt="Eight response panels after an investment technology shock, including a larger output response in the baseline."></a>
+            <figcaption>RISE paths after a one-standard-deviation investment technology shock. The solid line is the baseline, the dashed line the frictionless benchmark, and the dotted line the deterministic steady state.</figcaption>
+          </figure>
+        </details>
+
+        <h3>Productivity dispersion and business-cycle moments</h3>
+        <p>The RISE steady-state 90th-to-10th percentile ratio is about 2.10, calculated from the production cutoff using Appendix D. The paper&rsquo;s calibration target is 2.08. The paper measures producer productivity dispersion using the ratio of the 90th percentile to the 10th. RISE uses the absolute difference between those percentiles for its dynamic comparisons, including the dispersion panels for Figures 2–4. Table 6 reports annual GDP-growth slopes of &minus;0.68 in simulated data and &minus;2.85 in observed data. RISE&rsquo;s HP-filtered quarterly correlation of output with the producer productivity gap is −0.89. The comparison concerns the direction of the relationship.</p>
+        <p>The quarterly output and consumption variances are close to the paper&rsquo;s model values. The borrower default-rate variance is 0.28 in RISE and 0.34 in the paper. Eight of the eleven RISE moments fall within the paper&rsquo;s 5th&ndash;95th percentile bands for model moments. The three investment-price moments fall outside the bands. The investment-price variance is lower, its autocorrelation is higher, and its correlation with GDP changes sign.</p>
+        <div class="table-wrap" role="region" aria-label="Business-cycle moment comparison" tabindex="0">
+          <table class="moments">
+            <caption>Table 4. Quarterly business-cycle moments, 1987:Q1–2021:Q4</caption>
+            <thead><tr><th scope="col">Moment</th><th scope="col">Paper data</th><th scope="col">Paper model</th><th scope="col">RISE</th><th scope="col">RISE − paper model</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">GDP variance</th><td>1.70</td><td>2.29</td><td>2.14</td><td>−0.15</td></tr>
+              <tr><th scope="row">GDP, consumption correlation</th><td>0.91</td><td>0.84</td><td>0.84</td><td>0.00</td></tr>
+              <tr><th scope="row">GDP, investment price correlation</th><td>0.31</td><td>0.70</td><td>−0.09</td><td>−0.79</td></tr>
+              <tr><th scope="row">GDP, default rate correlation</th><td>−0.58</td><td>−0.59</td><td>−0.57</td><td>+0.02</td></tr>
+              <tr><th scope="row">Consumption variance</th><td>2.10</td><td>1.78</td><td>1.74</td><td>−0.04</td></tr>
+              <tr><th scope="row">Consumption, investment price correlation</th><td>0.22</td><td>0.46</td><td>Not computed</td><td>—</td></tr>
+              <tr><th scope="row">Consumption, default rate correlation</th><td>−0.42</td><td>−0.27</td><td>Not computed</td><td>—</td></tr>
+              <tr><th scope="row">Investment price variance</th><td>0.56</td><td>0.62</td><td>0.02</td><td>−0.60</td></tr>
+              <tr><th scope="row">Investment price, default rate correlation</th><td>−0.48</td><td>−0.94</td><td>Not computed</td><td>—</td></tr>
+              <tr><th scope="row">Default rate variance</th><td>0.34</td><td>0.34</td><td>0.28</td><td>−0.06</td></tr>
+              <tr><th scope="row">GDP autocorrelation</th><td>0.64</td><td>0.60</td><td>0.60</td><td>0.00</td></tr>
+              <tr><th scope="row">Consumption autocorrelation</th><td>0.57</td><td>0.63</td><td>0.63</td><td>0.00</td></tr>
+              <tr><th scope="row">Investment price autocorrelation</th><td>0.90</td><td>0.22</td><td>0.70</td><td>+0.48</td></tr>
+              <tr><th scope="row">Default rate autocorrelation</th><td>0.95</td><td>0.24</td><td>0.19</td><td>−0.05</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">RISE averages moments from 200 samples of 140 quarters, compared with 1,000 samples in the paper. RISE HP-filters each series at 1,600. Variances are in squared percent units, or squared percentage points for the default rate. In Tables 4 and 5, the default rate is the share of borrowing firms that default, as in Section 6.1.</p>
+        <p>Technology explains most of the output variance in both calculations, and preference shocks explain most of the consumption variance. Preference shocks also account for the largest share of producer dispersion, with 5.5 percentage points more in the RISE calculation and 7.3 points less assigned to technology.</p>
+        <div class="table-wrap" role="region" aria-label="Variance decomposition comparison" tabindex="0">
+          <table class="shares">
+            <caption>Table 5. Share of variance by shock, percent (paper / RISE)</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Technology</th><th scope="col">Consumption preference</th><th scope="col">Investment technology</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Output</th><td>73.9 / 71.9</td><td>25.0 / 27.3</td><td>1.1 / 0.9</td></tr>
+              <tr><th scope="row">Investment price</th><td>87.6 / —</td><td>11.5 / —</td><td>0.9 / —</td></tr>
+              <tr><th scope="row">Consumption</th><td>28.5 / 28.0</td><td>69.4 / 71.9</td><td>2.0 / 0.1</td></tr>
+              <tr><th scope="row">Default rate</th><td>68.4 / 67.6</td><td>29.1 / 31.8</td><td>2.5 / 0.5</td></tr>
+              <tr><th scope="row">Real rate</th><td>74.4 / 75.0</td><td>23.0 / 24.7</td><td>2.6 / 0.4</td></tr>
+              <tr><th scope="row">Producer productivity dispersion</th><td>44.1 / 36.8</td><td>52.7 / 58.2</td><td>3.2 / 5.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">RISE activates one shock at a time and normalizes the filtered variances across shocks. A dash marks a share the replication does not calculate.</p>
+      </section>
+
+      <section aria-labelledby="differences">
+        <h2 id="differences">Weaknesses and where RISE deviates</h2>
+        <ol class="public-results">
+          <li>RISE averages period-t capital returns over firms selected in period t&minus;1, as implied by B.45, F.4, and F.13&ndash;F.14, while B.48, F.15, and F.23 print the current cutoff, and the two cutoff values coincide in steady state.</li>
+          <li>The paper specifies the investment-price series for the data and leaves its model counterpart unspecified, so RISE uses the inverse of investment technology for the three investment-price moments in Table 4.</li>
+          <li>The RISE charts for Figures 2–4 plot defaults as a share of all firms, with a deterministic steady-state value of 1.30 percent, equivalent to 2.39 percent of borrowers, compared with about 2.6 percent of borrowers at the paper&rsquo;s stochastic reference in Figure 2.</li>
+          <li>See &ldquo;What the replication covers&rdquo; for the remaining limits.</li>
+        </ol>
+      </section>
+
+    </main>
+    <footer>RISE (Maih, 2015).</footer>
+  </div>
+</body>
+</html>
