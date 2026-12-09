@@ -1,47 +1,96 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Equilibrium capital taxation in open economies under commitment: replication with RISE</title><link rel="stylesheet" href="style.css"><style>pre{overflow:auto;padding:1rem;background:#f5f5f3;font-size:.84rem}td,th{vertical-align:top}.prose-table{table-layout:fixed;width:100%;min-width:38rem}.prose-table td,.prose-table th{text-align:left;white-space:normal;overflow-wrap:break-word}.prose-table th:first-child{width:22%}.data-table{font-size:.82rem}.data-table th[scope=row]{min-width:13rem}figure img{max-width:100%}</style></head><body><div class="wrap"><header>
-  <p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p>
-  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
-</header>
-<nav>
-  <a href="https://jmaih.github.io/#about">About</a>
-  <a href="https://jmaih.github.io/#rise">RISE</a>
-  <a href="https://jmaih.github.io/replications/">Replications</a>
-  <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
-  <a href="https://jmaih.github.io/#publications">Publications</a>
-  <a href="https://jmaih.github.io/#papers">Working papers</a>
-  <a href="https://jmaih.github.io/#talks">Talks</a>
-</nav><main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p><h1 class="page-title">Equilibrium capital taxation in open economies under commitment</h1><p class="citation">Gross, T. (2014). <i>European Economic Review</i> 70, 75&ndash;87. <a href="https://doi.org/10.1016/j.euroecorev.2014.04.002">Published paper</a>. Equations, propositions and page numbers below refer to the author manuscript dated April 24, 2014.</p>
-<p class="headline">RISE derives each government's optimality conditions from the model's equations and objectives. Across 19 converged steady-state cases, every capital tax chosen by a government was below 1.54 &times; 10<sup>&minus;8</sup> in absolute value. The cases cover country size, net foreign assets, asymmetry, cooperation, a fixed foreign tax, a foreign mixed strategy, adjustment costs and household heterogeneity, and each returned code 0. With fixed spending, the capital-tax condition allows nonzero taxes when the shadow value of government revenue is zero. The Proposition 7 attempts yielded one quasi-linear steady state and no transition.</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Junior Maih">
+  <title>Equilibrium capital taxation in open economies under commitment: replication with RISE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    pre { overflow: auto; padding: 1rem; background: var(--chip); font-size: .84rem; }
+    table { width: 100%; }
+    th, td { vertical-align: top; }
+    th[scope="row"] { font-weight: normal; }
+    .text-table th, .text-table td { text-align: left; white-space: normal; }
+    .rates th[scope="col"] { white-space: normal; }
+    :where(.keybox, .takeaway) { background: var(--chip); border-left: 3px solid var(--accent); padding: .65rem 1rem; }
+    .keybox h2 { margin-top: 0; }
+    :where(.keybox ul) { margin-bottom: 0; }
+    :where(.key) { color: var(--accent); font-weight: bold; }
+    :where(thead) { background: #183650; color: #fff; }
+    :where(tr.best) { background: var(--chip); }
+    :where(.takeaway) { margin: .5rem 0 1.5rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p>
+    <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+  </header>
+  <nav>
+    <a href="https://jmaih.github.io/#about">About</a>
+    <a href="https://jmaih.github.io/#rise">RISE</a>
+    <a href="https://jmaih.github.io/replications/">Replications</a>
+    <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
+    <a href="https://jmaih.github.io/#publications">Publications</a>
+    <a href="https://jmaih.github.io/#papers">Working papers</a>
+    <a href="https://jmaih.github.io/#talks">Talks</a>
+  </nav>
+  <main>
+    <p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+    <h1 class="page-title">Equilibrium capital taxation in open economies under commitment</h1>
+    <p class="citation">Gross, T. (2014). <i>European Economic Review</i> 70, 75&ndash;87. <a href="https://doi.org/10.1016/j.euroecorev.2014.04.002">Published paper</a>. References below use the April 24, 2014 author manuscript.</p>
+    <div class="keybox">
+      <h2>Key findings</h2>
+      <ul>
+        <li>Gross finds a <span class="key">zero</span> steady-state tax on capital under commitment.</li>
+        <li>In <span class="key">19</span> RISE steady states, every capital tax chosen by a government was below <span class="key">1.54 &times; 10<sup>&minus;8</sup></span> in absolute value.</li>
+        <li>With spending fixed, the tax condition allows nonzero taxes when the shadow value of revenue is <span class="key">zero</span>.</li>
+        <li>RISE derives each government&rsquo;s optimality conditions from its objective and the model equations.</li>
+      </ul>
+    </div>
 
-<section id="part-1"><h2>1. The problem the paper solves</h2>
-<p>A government can commit to its entire future path of taxes, and capital can move freely across borders. Is a zero long-run tax on capital income still optimal? The closed-economy answer of Chamley and Judd assumes away two motives present in an open economy. A government may want to tax capital owned by foreigners, and it may want to cut the tax to attract capital and raise wages. Gross asks whether competition among such governments changes the long-run tax.</p></section>
+    <section id="part-1">
+      <h2>1. The problem the paper solves</h2>
+      <p>Gross asks whether the long-run capital tax is still zero when capital can move across borders and governments can commit to their entire future tax paths.</p>
+    </section>
 
-<section id="part-2"><h2>2. Why it matters</h2>
-<p>The tax competition literature attributes low capital taxes to a race to the bottom among countries. The paper argues instead that, under commitment, the zero steady-state tax holds for countries of different sizes and for the symmetric capital adjustment costs the paper studies. It also holds when countries cooperate. The low tax therefore reflects the efficiency of undistorted accumulation, not competition (pp. 2&ndash;3).</p></section>
+    <section id="part-2">
+      <h2>2. Why it matters</h2>
+      <p>Governments may tax capital owned by foreigners or cut taxes to attract investment and raise wages. Gross shows why efficient capital accumulation can lead to zero long-run taxes even when governments cooperate.</p>
+    </section>
 
-<section id="part-3"><h2>3. How the paper solves it</h2>
-<p>Two countries, extendable to any number, produce with constant returns to scale from capital and immobile labor. Households in each country own capital at home and abroad, supply labor, and save; perfect capital mobility equalizes after-tax returns. Each government finances spending with taxes on labor income and on capital used in its territory, plus debt. Capital taxes are announced one period ahead.</p>
-<p>Governments choose their whole policy paths simultaneously, before private agents act, and take the private equilibrium conditions, prices included, as constraints. This is the dual approach, chosen because foreign taxes and bonds cannot be influenced, so not all prices can be eliminated (p. 4). The results are proved analytically from the governments' first-order conditions. At a steady state, the household Euler equation reduces the capital-tax condition to &psi;r&tau;<sup>k</sup> = 0, where &psi; is the shadow value of government revenue. A positive &psi; then gives &tau;<sup>k</sup> = 0. Optimal behavior by households abroad and the existence of a steady state, which requires a common discount factor across countries, are essential (p. 11; footnote 4, p. 3).</p></section>
+    <section id="part-3">
+      <h2>3. How the paper solves it</h2>
+      <p>Governments choose tax paths simultaneously, subject to private equilibrium. Capital moves freely, labor is immobile, and governments announce capital taxes one period ahead. Given a steady state, a common discount factor, and optimizing households abroad, combining the household Euler equation with the government&rsquo;s capital-tax condition gives &psi;r&tau;<sup>k</sup> = 0, where &psi; is the shadow value of revenue.</p>
+    </section>
 
-<section id="part-4"><h2>4. The results</h2>
-<ul>
-<li><strong>Noncooperative equilibrium.</strong> Steady-state capital taxes are zero in any open economy (Proposition 1, p. 11, from equations (14)&ndash;(20)).</li>
-<li><strong>Size, number and differences of countries.</strong> The result does not depend on the size of the country relative to the rest of the world, on the number of countries, or on cross-country differences in technology, spending and preferences other than the discount factor (pp. 3&ndash;4, footnote 4).</li>
-<li><strong>Cooperation.</strong> When the governments cooperate, steady-state capital taxes are again zero (Corollary 1, p. 12, equations (21)&ndash;(22)).</li>
-<li><strong>Off-equilibrium foreign policy.</strong> When labor taxes adjust to balance both budgets, the best-response capital tax is zero in any steady state, including after the foreign policy is observed (Section 3.2, Proposition 2, p. 15).</li>
-<li><strong>Mixed strategies.</strong> Every mixed-strategy equilibrium of that game also has zero steady-state capital taxes (Section 3.3, Proposition 3, p. 16).</li>
-<li><strong>Endogenous spending.</strong> With zero initial public debt and marginal benefits of spending that diverge at zero and tend to zero as spending grows, the government can reduce spending enough to keep a feasible policy available for every foreign strategy, while preserving the zero-tax result (Section 3.4, pp. 16&ndash;17).</li>
-<li><strong>Barriers to capital mobility.</strong> With symmetric capital adjustment costs, steady-state capital taxes are still zero (Section 3.5, Proposition 4, p. 17, Appendix A.1).</li>
-<li><strong>Heterogeneous households.</strong> With differences in initial capital and time-invariant labor productivity, equilibrium steady-state capital taxes are zero for a polynomial labor-income tax of any positive degree and a linear capital-income tax, regardless of household welfare weights (Section 3.6, Proposition 5, pp. 17&ndash;18).</li>
-<li><strong>Long-run average.</strong> Proposition 6 states that the average return distortion over an interval is zero when the marginal social value of government wealth has zero average growth over that interval. It also states that the average distortion approaches zero over long intervals if that value remains uniformly bounded above and below (Section 3.7, p. 18, Appendix A.3).</li>
-<li><strong>Quasi-linear utility.</strong> With utility linear in consumption, capital taxes announced one period ahead are zero from period 1 onward, and the policy is time-consistent (Proposition 7, p. 18).</li>
-</ul></section>
+    <section id="part-4">
+      <h2>4. The results</h2>
+      <ol>
+        <li><a href="#nash">Steady-state capital taxes are zero under Nash competition (Prop. 1).</a></li>
+        <li><a href="#nash">The result survives differences in country size, number, technology, spending, and preferences with common discounting (Sec. 2).</a></li>
+        <li><a href="#cooperation">Steady-state capital taxes are zero under cooperation (Cor. 1).</a></li>
+        <li><a href="#foreign-policy">With labor taxes balancing both budgets, zero remains the steady-state capital-tax best response to observed foreign policy (Prop. 2).</a></li>
+        <li><a href="#foreign-policy">In that game, every mixed-strategy equilibrium has zero steady-state capital taxes (Prop. 3).</a></li>
+        <li><a href="#spending">Under Section 3.4&rsquo;s assumptions, flexible spending ensures feasibility for every foreign strategy and preserves zero steady-state capital taxes.</a></li>
+        <li><a href="#variants">Symmetric capital adjustment costs preserve the zero-tax result (Prop. 4).</a></li>
+        <li><a href="#variants">Under Proposition 5&rsquo;s instruments, initial wealth and time-invariant labor productivity differences preserve zero steady-state capital taxes for any welfare weights.</a></li>
+        <li><a href="#transition">Average return distortion is zero when government wealth&rsquo;s marginal value has zero average growth (Prop. 6).</a></li>
+        <li><a href="#quasi-linear">With utility linear in consumption and one-period notice, capital taxes vanish from period 1, yielding time consistency (Prop. 7).</a></li>
+      </ol>
+    </section>
 
-<section id="part-5"><h2>5. How RISE implements the paper</h2>
-<p>The paper proves its results analytically. RISE solves selected cases numerically to measure how closely the computed taxes satisfy Gross's analytical conditions. The user writes the private equilibrium (production, factor prices, household budgets, Euler and labor-supply equations, government budgets, and asset-market clearing) and declares each government's objective, instruments and discount factor. RISE derives the governments' first-order conditions from these primitive equations. No policy condition is written by hand.</p>
-<p>The steady-state helper solves only the private block for given taxes and spending. RISE's steady-state solver then finds the capital taxes, spending levels and all Lagrange multipliers from the conditions it derived. The usual starting guesses were 0.20 at home and &minus;0.10 abroad. The second household-heterogeneity case started the home tax at 0.10, and the symmetric-parameter Nash case with negative home net foreign assets started the foreign tax at 0.10. Foreign taxes were fixed in the best-response and mixed-strategy cases. In the Nash game, each government takes the other's instruments as given, and labor taxes adjust to balance both budgets. Gross shows that this closure preserves the conditions used to prove Proposition 1 (pp. 14&ndash;15). Each optimizing government also chooses its spending, as in Section 3.4. Transitions use RISE's perfect-foresight solver.</p>
-<pre><code>@optimization_problem[@no_u_turn=true]{
+    <section id="part-5">
+      <h2>5. How RISE implements the paper</h2>
+      <ul>
+        <li>Gross proves the results analytically. RISE solves selected cases numerically.</li>
+        <li>The user writes the private equilibrium and declares each government&rsquo;s objective, instruments, and discount factor.</li>
+        <li>RISE derives the policy conditions and solves them for steady-state taxes, spending, and multipliers.</li>
+        <li>Labor taxes balance the budgets in the Nash game. A perfect-foresight solve gives the transition.</li>
+      </ul>
+      <pre><code>@optimization_problem[@no_u_turn=true]{
  Home:    @objective=log(C)+omega*log(1-N)+chi*log(G),
           @instrument=[TAUK,G],   @discount=betta, @order=1;
  Foreign: @objective=log(CS)+omegas*log(1-NS)+chis*log(GS),
@@ -51,109 +100,181 @@ m  = dsge_model('gross_nash_g.rs');
 [m,~,rc] = sstate(m,'sstate_file',helper,'sstate_loop',true,'sstate_bounds',starts);
 mp = sstate(dsge_model('gross_nash_gp.rs'),'sstate_file',helper_p,'sstate_loop',true,'sstate_bounds',starts);
 sims = perfect_foresight(mp,'simul_historical_data',plan,'simul_periods',250);</code></pre>
-<p>The transition uses the same game with the net-foreign-asset premium of Part 8. A cooperative arrangement declares one planner with all four instruments and the welfare-weighted sum of the two objectives.</p></section>
+    </section>
 
-<section id="part-6"><h2>6. What is implemented</h2>
-<p>Six specifications with endogenous spending supply the 19 steady-state cases below. Their largest absolute equation residual is bounded by 7.8 &times; 10<sup>&minus;10</sup>. RISE also solves a fixed-spending Nash grid and a separate Nash transition. Eight RISE models were written for the paper's results. Seven of them use the paper's endogenous public good of Section 3.4:</p>
-<ul>
-<li>the Nash game;</li>
-<li>cooperation;</li>
-<li>the best response to a fixed foreign tax;</li>
-<li>a foreign mixed strategy over two tax levels;</li>
-<li>capital adjustment costs with separate home and foreign holdings;</li>
-<li>two household types with a quadratic labor-income tax;</li>
-<li>the Nash game with quasi-linear home utility (the Proposition 7 attempt).</li>
-</ul>
-<p>The eighth model is the Nash game with fixed spending. The transition uses the Nash model with the net-foreign-asset premium of Part 8. As in the paper, capital taxes are announced one period ahead, and each country's capital stock and spending are per capita, with the foreign country of relative size &phi;.</p>
-<p>The private block of each model was checked against the paper's household budget (2), labor supply (4), Euler equation (5) and government budget. Every reported steady state satisfies all model equations, including the conditions RISE derived. Where a government chooses its own spending, its budget multiplier equals the marginal public-good utility &chi;/G at the displayed precision. The mixed-strategy multipliers include their state probabilities. Under cooperation the foreign multiplier includes its per-capita welfare weight times relative population. The best-response table also reports the home government's multiplier on the fixed foreign budget.</p>
-<p>Omissions: The RISE models omit government debt. Gross's zero-tax steady-state result also holds without government bonds (p. 11), and the omission removes the bond condition used in the proof of Proposition 6. All reported cases have two countries. The Proposition 7 attempts produced no transition (see Part 7).</p></section>
+    <section id="part-6">
+      <h2>6. What is implemented</h2>
+      <div class="table-wrap">
+        <table class="text-table">
+          <caption>Coverage and limits. Two-country models were checked against Gross&rsquo;s household budget (2), labor supply (4), Euler equation (5), and government budget.</caption>
+          <thead><tr><th scope="col">Case</th><th scope="col">Paper</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr class="best"><th scope="row">Nash</th><td>Prop. 1, Sec. 2</td><td><a href="#nash">Nash taxes</a></td><td>Matches in two-country steady states</td></tr>
+            <tr><th scope="row">Cooperation</th><td>Cor. 1</td><td><a href="#cooperation">Cooperative taxes</a></td><td>Matches with endogenous spending</td></tr>
+            <tr><th scope="row">Fixed and mixed foreign policies</th><td>Props. 2&ndash;3</td><td><a href="#foreign-policy">Home responses</a></td><td>Home best responses to fixed foreign rates and a prescribed foreign mixture.</td></tr>
+            <tr><th scope="row">Public spending</th><td>Sec. 3.4</td><td><a href="#spending">Spending condition and Nash grid</a></td><td>Checks the tax condition. General feasibility is analytical.</td></tr>
+            <tr><th scope="row">Adjustment costs and household differences</th><td>Props. 4&ndash;5</td><td><a href="#variants">Steady-state taxes</a></td><td>Matches in selected cases, with a quadratic labor tax for heterogeneous households</td></tr>
+            <tr><th scope="row">Long-run distortion</th><td>Prop. 6</td><td><a href="#transition">Transition</a></td><td>The models omit government debt and the proof uses a bond condition.</td></tr>
+            <tr><th scope="row">Quasi-linear utility</th><td>Prop. 7</td><td><a href="#quasi-linear">Solver attempts</a></td><td>One steady state, no transition</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">The largest absolute equation residual across the <span class="key">19</span> main steady states was bounded by <span class="key">7.8 &times; 10<sup>&minus;10</sup></span>.</p>
+    </section>
 
-<section id="part-7"><h2>7. The implementation and the evidence</h2>
-<p><strong>Settings.</strong> The runs use the following settings.</p>
-<ul>
-<li>discount factor 0.96 in both countries;</li>
-<li>capital share 0.36;</li>
-<li>leisure weight 2;</li>
-<li>public-good weight 0.3;</li>
-<li>log utility, Cobb&ndash;Douglas production;</li>
-<li>no depreciation of capital.</li>
-</ul>
-<p>Case-specific changes are named in the table. The asymmetric cases set the foreign capital share to 0.30, leisure weight to 1.5, public-good weight to 0.2 and size to 2, with home net foreign assets of &minus;0.3. The heterogeneous cases have labor productivities 1.4 and 0.6 and welfare weights 0.7 and 1.3 (1.5 and 0.5 in the second case). In the steady state the high-productivity type holds 1.5 times and the low-productivity type 0.5 times average home wealth (0.7 and 1.3 times in the second case), so the two cases differ in both wealth shares and welfare weights. The steady-state comparisons use the paper's analytical conditions as benchmarks.</p>
+    <section id="part-7">
+      <h2>7. The implementation and the evidence</h2>
+      <div class="table-wrap">
+        <table class="text-table">
+          <caption>Calibration</caption>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr class="best"><th scope="row">Discount factor</th><td>0.96 in both countries</td></tr>
+            <tr><th scope="row">Capital share</th><td>0.36</td></tr>
+            <tr><th scope="row">Utility weights</th><td>Leisure 2, public good 0.3</td></tr>
+            <tr><th scope="row">Baseline model</th><td>Log utility, Cobb&ndash;Douglas production, no capital depreciation</td></tr>
+            <tr><th scope="row">Asymmetric cases</th><td>Foreign capital share 0.30, leisure weight 1.5, public-good weight 0.2, relative size 2, home net foreign assets &minus;0.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">Both countries use <span class="key">0.96</span>, satisfying Gross&rsquo;s common discount factor assumption.</p>
 
-<div class="table-wrap"><table class="data-table"><caption>Steady states found by RISE. The capital taxes are fractions; &psi; is the shadow value of government revenue (for cooperation, the planner's values of the home and foreign budgets; for the best response, the home government's value of the foreign budget; for the mixed strategy, the home budget in each foreign state). G, K and N are home spending, capital and hours (for the mixed strategy, spending in the 0.15 and &minus;0.10 states, and capital and hours in the 0.15 state). The residual is the largest absolute residual over all model equations.</caption>
-<thead><tr><th scope="col">Case</th><th scope="col">Paper</th><th scope="col">Return code</th><th scope="col">Home capital tax</th><th scope="col">Other capital tax</th><th scope="col">&psi; home</th><th scope="col">&psi; other</th><th scope="col">G</th><th scope="col">K</th><th scope="col">N</th><th scope="col">Residual</th></tr></thead><tbody>
-<tr><th scope="row">Nash, symmetric countries</th><td>Prop. 1</td><td>0</td><td>&minus;2.5 &times; 10<sup>&minus;9</sup></td><td>&minus;3.6 &times; 10<sup>&minus;9</sup></td><td>1.398</td><td>1.556</td><td>0.215</td><td>5.30</td><td>0.183</td><td>3.1 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Nash, foreign size 0.01 (home close to a closed economy)</th><td>Prop. 1, Sec. 2</td><td>0</td><td>1.5 &times; 10<sup>&minus;8</sup></td><td>1.3 &times; 10<sup>&minus;10</sup></td><td>1.639</td><td>1.444</td><td>0.183</td><td>5.88</td><td>0.202</td><td>5.0 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Nash, foreign size 0.25</th><td>Prop. 1</td><td>0</td><td>4.6 &times; 10<sup>&minus;9</sup></td><td>1.4 &times; 10<sup>&minus;9</sup></td><td>1.482</td><td>1.474</td><td>0.202</td><td>5.59</td><td>0.192</td><td>3.4 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Nash, foreign size 4</th><td>Prop. 1</td><td>0</td><td>1.8 &times; 10<sup>&minus;9</sup></td><td>1.4 &times; 10<sup>&minus;12</sup></td><td>1.692</td><td>1.575</td><td>0.177</td><td>5.95</td><td>0.205</td><td>2.8 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Nash, foreign size 100 (home close to the small-open-economy limit)</th><td>Prop. 1, Sec. 2</td><td>0</td><td>&minus;7.6 &times; 10<sup>&minus;11</sup></td><td>&minus;6.0 &times; 10<sup>&minus;9</sup></td><td>1.489</td><td>1.583</td><td>0.201</td><td>5.60</td><td>0.193</td><td>3.1 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Nash, home net foreign assets 0.5</th><td>Prop. 1</td><td>0</td><td>8.7 &times; 10<sup>&minus;10</sup></td><td>&minus;1.4 &times; 10<sup>&minus;10</sup></td><td>1.494</td><td>1.461</td><td>0.201</td><td>5.23</td><td>0.180</td><td>1.1 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Nash, home net foreign assets &minus;0.3</th><td>Prop. 1</td><td>0</td><td>&minus;7.1 &times; 10<sup>&minus;11</sup></td><td>2.9 &times; 10<sup>&minus;9</sup></td><td>1.350</td><td>1.617</td><td>0.222</td><td>5.38</td><td>0.185</td><td>2.2 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Nash, asymmetric technology, preferences, size and assets</th><td>Prop. 1, fn. 4</td><td>0</td><td>2.7 &times; 10<sup>&minus;11</sup></td><td>&minus;7.8 &times; 10<sup>&minus;10</sup></td><td>1.813</td><td>1.029</td><td>0.165</td><td>6.22</td><td>0.214</td><td>1.3 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Cooperation, foreign weight 0.5</th><td>Cor. 1</td><td>0</td><td>&minus;4.4 &times; 10<sup>&minus;10</sup></td><td>&minus;1.2 &times; 10<sup>&minus;9</sup></td><td>1.913</td><td>0.848</td><td>0.157</td><td>6.17</td><td>0.212</td><td>1.0 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Cooperation, foreign weight 1</th><td>Cor. 1</td><td>0</td><td>1.8 &times; 10<sup>&minus;9</sup></td><td>&minus;9.7 &times; 10<sup>&minus;10</sup></td><td>1.931</td><td>1.750</td><td>0.155</td><td>6.18</td><td>0.213</td><td>1.2 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Cooperation, foreign weight 2</th><td>Cor. 1</td><td>0</td><td>&minus;4.6 &times; 10<sup>&minus;10</sup></td><td>&minus;2.9 &times; 10<sup>&minus;9</sup></td><td>1.931</td><td>3.589</td><td>0.155</td><td>6.18</td><td>0.213</td><td>3.9 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Cooperation, asymmetric countries</th><td>Cor. 1</td><td>0</td><td>&minus;1.5 &times; 10<sup>&minus;9</sup></td><td>&minus;1.9 &times; 10<sup>&minus;9</sup></td><td>1.967</td><td>3.282</td><td>0.153</td><td>6.33</td><td>0.218</td><td>7.8 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Home best response, foreign capital tax fixed at 0.15</th><td>Prop. 2</td><td>0</td><td>3.4 &times; 10<sup>&minus;9</sup></td><td>0.15 (fixed)</td><td>1.518</td><td>0.568</td><td>0.198</td><td>5.67</td><td>0.195</td><td>1.9 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Home best response, foreign capital tax fixed at &minus;0.10</th><td>Prop. 2</td><td>0</td><td>1.3 &times; 10<sup>&minus;9</sup></td><td>&minus;0.10 (fixed)</td><td>1.538</td><td>0.779</td><td>0.195</td><td>5.71</td><td>0.197</td><td>2.2 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Foreign tax 0.15 with probability 0.4, &minus;0.10 otherwise</th><td>Prop. 3</td><td>0</td><td>4.3 &times; 10<sup>&minus;10</sup></td><td>0.15 or &minus;0.10 (fixed)</td><td>0.584</td><td>0.909</td><td>0.205 / 0.198</td><td>5.53</td><td>0.190</td><td>7.1 &times; 10<sup>&minus;11</sup></td></tr>
-<tr><th scope="row">Capital adjustment costs, coefficient 2</th><td>Prop. 4</td><td>0</td><td>4.9 &times; 10<sup>&minus;9</sup></td><td>&minus;8.1 &times; 10<sup>&minus;10</sup></td><td>1.413</td><td>1.406</td><td>0.212</td><td>5.37</td><td>0.185</td><td>2.2 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Capital adjustment costs, coefficient 10, home net foreign assets 0.4, foreign size 2</th><td>Prop. 4</td><td>0</td><td>1.8 &times; 10<sup>&minus;9</sup></td><td>1.4 &times; 10<sup>&minus;9</sup></td><td>1.440</td><td>1.632</td><td>0.208</td><td>5.08</td><td>0.175</td><td>2.1 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Two household types, quadratic labor tax</th><td>Prop. 5</td><td>0</td><td>5.8 &times; 10<sup>&minus;12</sup></td><td>4.1 &times; 10<sup>&minus;11</sup></td><td>1.418</td><td>1.588</td><td>0.212</td><td>4.83</td><td>&mdash;</td><td>3.3 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">Two household types, other welfare weights and wealth gap</th><td>Prop. 5</td><td>0</td><td>&minus;3.2 &times; 10<sup>&minus;12</sup></td><td>&minus;2.1 &times; 10<sup>&minus;9</sup></td><td>1.491</td><td>1.362</td><td>0.201</td><td>5.65</td><td>&mdash;</td><td>9.1 &times; 10<sup>&minus;11</sup></td></tr>
-</tbody></table></div>
+      <div class="table-wrap" id="nash">
+        <table class="rates">
+          <caption>Nash steady states. Rates are fractions. Gross&rsquo;s tax condition has no size or country-count term (Prop. 1, Sec. 2). RISE uses two-country cases.</caption>
+          <thead><tr><th scope="col">Case</th><th scope="col">Home tax</th><th scope="col">Foreign tax</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Symmetric countries</th><td>&minus;2.5 &times; 10<sup>&minus;9</sup></td><td>&minus;3.6 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr class="best"><th scope="row">Foreign size 0.01 (home close to a closed economy)</th><td>1.5 &times; 10<sup>&minus;8</sup></td><td>1.3 &times; 10<sup>&minus;10</sup></td></tr>
+            <tr><th scope="row">Foreign size 0.25</th><td>4.6 &times; 10<sup>&minus;9</sup></td><td>1.4 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr><th scope="row">Foreign size 4</th><td>1.8 &times; 10<sup>&minus;9</sup></td><td>1.4 &times; 10<sup>&minus;12</sup></td></tr>
+            <tr><th scope="row">Foreign size 100 (home close to the small-open-economy limit)</th><td>&minus;7.6 &times; 10<sup>&minus;11</sup></td><td>&minus;6.0 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr><th scope="row">Home net foreign assets 0.5</th><td>8.7 &times; 10<sup>&minus;10</sup></td><td>&minus;1.4 &times; 10<sup>&minus;10</sup></td></tr>
+            <tr><th scope="row">Home net foreign assets &minus;0.3</th><td>&minus;7.1 &times; 10<sup>&minus;11</sup></td><td>2.9 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr><th scope="row">Asymmetric technology, preferences, size and assets</th><td>2.7 &times; 10<sup>&minus;11</sup></td><td>&minus;7.8 &times; 10<sup>&minus;10</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">The largest gap from zero was about <span class="key">1.53 &times; 10<sup>&minus;8</sup></span>, in the near-closed-economy case.</p>
 
-<h3>Noncooperative steady state (Proposition 1)</h3>
-<p>The paper's equation (18), combined with the Euler equation (5) at a steady state, gives &psi;r&tau;<sup>k</sup> = 0 (equation (20)), so a positive shadow value of revenue implies a zero capital tax. In the symmetric Nash case RISE moves both taxes from 0.20 and &minus;0.10 to below 4 &times; 10<sup>&minus;9</sup> in absolute value, with &psi; = 1.398 and 1.556 in the two countries. The comparison is exact up to solver tolerance. The tax is zero because each government's own first-order conditions, derived by RISE, require it.</p>
-<p>In the symmetric Nash case, two solver starts select different spending allocations with capital taxes near zero, and the third fails to solve. From the starting values used in the table RISE stops at spending of 0.215 and 0.193; from equal starting values it stops at 0.214 and 0.183, with both taxes below 10<sup>&minus;9</sup>; from a third start it returns code 1. The allocations in the other cases are the ones found in those runs.</p>
+      <div class="table-wrap" id="cooperation">
+        <table class="rates">
+          <caption>Cooperative steady states. Gross&rsquo;s benchmark is zero (Cor. 1). Rates are fractions. Per capita welfare weights are scaled by relative population.</caption>
+          <thead><tr><th scope="col">Foreign welfare weight</th><th scope="col">Home tax</th><th scope="col">Foreign tax</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.5</th><td>&minus;4.4 &times; 10<sup>&minus;10</sup></td><td>&minus;1.2 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr><th scope="row">1</th><td>1.8 &times; 10<sup>&minus;9</sup></td><td>&minus;9.7 &times; 10<sup>&minus;10</sup></td></tr>
+            <tr class="best"><th scope="row">2</th><td>&minus;4.6 &times; 10<sup>&minus;10</sup></td><td>&minus;2.9 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr><th scope="row">Asymmetric countries</th><td>&minus;1.5 &times; 10<sup>&minus;9</sup></td><td>&minus;1.9 &times; 10<sup>&minus;9</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">Both taxes are within <span class="key">3 &times; 10<sup>&minus;9</sup></span> of zero under welfare weights that correspond to Gross&rsquo;s promised-utility multiplier.</p>
 
-<h3>Country size, assets and asymmetry (Section 2, footnote 4)</h3>
-<p>The zero-tax condition contains no relative size. Foreign sizes of 0.01 and 100 approximate the closed-economy and small-open-economy limits, respectively, and RISE finds a zero tax at both and in between. It does so for a capital exporter and a capital importer, with home net foreign assets set to 0.5 and &minus;0.3 in the steady state, and for countries that differ in technology, preferences, size and assets. Across the eight Nash cases, the largest absolute tax was about 1.53 &times; 10<sup>&minus;8</sup>. Equal discount factors, which the paper requires, are kept throughout.</p>
+      <div class="table-wrap" id="foreign-policy">
+        <table class="rates">
+          <caption>Home responses to fixed and mixed foreign taxes. Gross&rsquo;s benchmark is zero (Props. 2&ndash;3). Rates are fractions.</caption>
+          <thead><tr><th scope="col">Foreign capital tax</th><th scope="col">Home capital tax</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fixed at 0.15</th><td>3.4 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr><th scope="row">Fixed at &minus;0.10</th><td>1.3 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr class="best"><th scope="row">0.15 (probability 0.4) or &minus;0.10</th><td>4.3 &times; 10<sup>&minus;10</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">With the prescribed foreign mix, home commits to a tax of <span class="key">4.3 &times; 10<sup>&minus;10</sup></span> before the foreign rate is known.</p>
 
-<h3>Cooperation (Corollary 1)</h3>
-<p>The paper adds the foreign budget and a promised foreign utility level to the home problem. The multiplier on the promised utility plays the role of an effective welfare weight on foreign utility. RISE's cooperative planner uses per-capita weights of 0.5, 1 and 2 times relative population, and so traces the same conditions. Both capital taxes are zero to 3 &times; 10<sup>&minus;9</sup> in all four cases, with symmetric or asymmetric countries.</p>
+      <p id="spending">Section 3.4 assumes zero initial public debt. The marginal benefit of spending diverges as spending approaches zero and tends to zero as spending grows. When governments choose spending in RISE, &psi; = &chi;/G &gt; 0 implies a zero capital tax at a positive rental rate.</p>
+      <div class="table-wrap">
+        <table class="rates">
+          <caption>Nash grid with spending fixed at 0.20 and a common capital tax. RISE warns that the zero-tax multipliers are nonunique.</caption>
+          <thead><tr><th scope="col">Prescribed tax</th><th scope="col">Home &psi;</th><th scope="col">Foreign &psi;</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">&minus;0.10</th><td>&minus;9.0 &times; 10<sup>&minus;13</sup></td><td>1.1 &times; 10<sup>&minus;13</sup></td></tr>
+            <tr><th scope="row">0</th><td>1.161</td><td>1.161</td></tr>
+            <tr><th scope="row">0.10</th><td>3.7 &times; 10<sup>&minus;14</sup></td><td>1.6 &times; 10<sup>&minus;13</sup></td></tr>
+            <tr class="best"><th scope="row">0.20</th><td>4.8 &times; 10<sup>&minus;14</sup></td><td>&minus;3.1 &times; 10<sup>&minus;13</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">At the three nonzero rates, both revenue multipliers are within <span class="key">10<sup>&minus;12</sup></span> of zero, so the stationary tax condition can hold.</p>
 
-<h3>A fixed foreign policy and mixed strategies (Propositions 2 and 3)</h3>
-<p>In the best-response and mixed-strategy cases, foreign spending is fixed at 0.20 and the foreign labor tax adjusts. With the foreign capital tax held at 0.15 or at &minus;0.10, the home government's best response has a capital tax of 3.4 &times; 10<sup>&minus;9</sup> and 1.3 &times; 10<sup>&minus;9</sup>. In the mixed-strategy case, the home government commits to one capital tax before learning whether the foreign tax is 0.15 (probability 0.4) or &minus;0.10. It can set spending in each state. RISE weights the conditions of the two states by their probabilities, as in Proposition 3, and finds a home tax of 4.3 &times; 10<sup>&minus;10</sup>. These runs check the steady-state tax in selected cases. The paper's feasibility claim for all foreign policies is analytical.</p>
+      <div class="table-wrap" id="variants">
+        <table class="rates">
+          <caption>Zero benchmark (Props. 4&ndash;5). Rates are fractions. Prop. 5 allows initial wealth and permanent labor productivity differences, positive-degree polynomial labor taxes, and linear capital taxes.</caption>
+          <thead><tr><th scope="col">Case</th><th scope="col">Home tax</th><th scope="col">Foreign tax</th></tr></thead>
+          <tbody>
+            <tr class="best"><th scope="row">Capital adjustment costs, coefficient 2</th><td>4.9 &times; 10<sup>&minus;9</sup></td><td>&minus;8.1 &times; 10<sup>&minus;10</sup></td></tr>
+            <tr><th scope="row">Capital adjustment costs, coefficient 10, home net foreign assets 0.4, foreign size 2</th><td>1.8 &times; 10<sup>&minus;9</sup></td><td>1.4 &times; 10<sup>&minus;9</sup></td></tr>
+            <tr><th scope="row">Two household types, quadratic labor tax</th><td>5.8 &times; 10<sup>&minus;12</sup></td><td>4.1 &times; 10<sup>&minus;11</sup></td></tr>
+            <tr><th scope="row">Two household types, other welfare weights and wealth gap</th><td>&minus;3.2 &times; 10<sup>&minus;12</sup></td><td>&minus;2.1 &times; 10<sup>&minus;9</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">With symmetric adjustment costs, both taxes stay below <span class="key">5 &times; 10<sup>&minus;9</sup></span> in absolute value. Both household calibrations also yield near-zero rates.</p>
 
-<h3>Endogenous spending and the shadow value of revenue (Section 3.4)</h3>
-<p>The fixed-spending Nash game satisfies the stationary equations at each of the four prescribed common tax rates. At the three nonzero rates, both revenue multipliers are within 10<sup>&minus;12</sup> of zero. At zero tax, RISE finds multipliers of 1.161 and warns they are nonunique. With endogenous public-good spending, the first-order condition gives a positive marginal value of revenue: the public-good condition pins &psi; = &chi;/G &gt; 0 (footnote 19, p. 18), and the zero tax follows. Section 3.4 states that endogenous spending leaves the relevant first-order conditions unchanged (p. 17).</p>
-<div class="table-wrap"><table class="data-table"><caption>Nash game with fixed spending of 0.20: both capital taxes held at the stated value, everything else solved by RISE.</caption><thead><tr><th scope="col">Capital tax</th><th scope="col">Return code</th><th scope="col">&psi; home</th><th scope="col">&psi; foreign</th><th scope="col">Residual</th></tr></thead><tbody>
-<tr><th scope="row">&minus;0.10</th><td>0</td><td>&minus;9.0 &times; 10<sup>&minus;13</sup></td><td>1.1 &times; 10<sup>&minus;13</sup></td><td>1.1 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">0</th><td>0</td><td>1.161</td><td>1.161</td><td>1.6 &times; 10<sup>&minus;10</sup></td></tr>
-<tr><th scope="row">0.10</th><td>0</td><td>3.7 &times; 10<sup>&minus;14</sup></td><td>1.6 &times; 10<sup>&minus;13</sup></td><td>3.2 &times; 10<sup>&minus;11</sup></td></tr>
-<tr><th scope="row">0.20</th><td>0</td><td>4.8 &times; 10<sup>&minus;14</sup></td><td>&minus;3.1 &times; 10<sup>&minus;13</sup></td><td>2.1 &times; 10<sup>&minus;10</sup></td></tr>
-</tbody></table></div>
+      <p id="transition">Proposition 6 measures distortion using the after-tax to pretax gross return ratio in equation (42). Gross claims the average distortion vanishes over long intervals if the marginal social value of government wealth stays uniformly bounded above and below. RISE omits the bond condition used to derive the ratio, so its finite tax path leaves Proposition 6 unverified.</p>
+      <figure>
+        <img src="figs/transition_tax.png" alt="Home capital tax by announcement date, rising from an initial subsidy toward zero" loading="lazy">
+        <figcaption>Home capital tax (%), announcement dates 1&ndash;150 of the 250-period solve. Gross attributes high early taxes to the incentive to tax initial capital (p. 18).</figcaption>
+      </figure>
+      <p class="takeaway">The first optimized tax is <span class="key">&minus;2.59%</span>, a subsidy that takes effect one period after announcement.</p>
 
-<h3>Adjustment costs (Proposition 4)</h3>
-<p>Each household holds home and foreign capital separately and pays a quadratic cost on changes in each holding, minimized when the holding is unchanged. At unchanged holdings the first derivatives vanish and the second-derivative terms cancel. This leaves the paper's zero-tax condition in both cases (Appendix A.1). RISE finds home and foreign taxes below 5 &times; 10<sup>&minus;9</sup> with cost coefficients of 2 and 10. The coefficient-10 case also changes foreign size to 2 and home net foreign assets to 0.4.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Average home capital tax by announcement window in the 250-period solve.</caption>
+          <thead><tr><th scope="col">Announcement dates</th><th scope="col">Average tax</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1&ndash;10</th><td>&minus;2.1%</td></tr>
+            <tr><th scope="row">1&ndash;50</th><td>&minus;0.97%</td></tr>
+            <tr><th scope="row">1&ndash;150</th><td>&minus;0.35%</td></tr>
+            <tr class="best"><th scope="row">1&ndash;249</th><td>&minus;0.21%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">The average moves toward zero and reaches <span class="key">&minus;0.21%</span> in the longest window shown.</p>
 
-<h3>Heterogeneous households (Proposition 5)</h3>
-<p>The home country has two household types that differ in labor productivity and wealth. Its labor-income tax is T(y) = T<sub>1</sub>y + T<sub>2</sub>y<sup>2</sup>, with T<sub>2</sub> chosen by the government and T<sub>1</sub> balancing the budget. The home capital tax RISE finds is 5.8 &times; 10<sup>&minus;12</sup> and &minus;3.2 &times; 10<sup>&minus;12</sup> in the two cases.</p>
+      <div class="table-wrap" id="transition-checks">
+        <table class="text-table">
+          <caption>Transition checks. Capital starts 10% below each model&rsquo;s own steady state.</caption>
+          <thead><tr><th scope="col">Horizon</th><th scope="col">Return premium</th><th scope="col">Outcome</th><th scope="col">First optimized tax</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">150 periods</th><td>With premium</td><td>Converged</td><td>&minus;2.71%</td></tr>
+            <tr class="best"><th scope="row">250 periods</th><td>With premium</td><td>Converged</td><td>&minus;2.59%</td></tr>
+            <tr><th scope="row">150 periods</th><td>Without premium</td><td>Solver stopped</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">Across the two premium horizons, the largest gap in the first <span class="key">100</span> announcements is about <span class="key">0.123 percentage points</span>.</p>
 
-<h3>Long-run average distortions (Proposition 6)</h3>
-<p>Proposition 6 links the average distortion of the return to capital, (1 + (1 &minus; &tau;<sup>k</sup>)r)/(1 + r) in equation (42), to the growth of the marginal social value of government wealth (equations (41)&ndash;(43)). The bond condition behind equation (42) is outside the RISE model. In a commitment transition of the Nash game with the premium, both countries start with capital 10% below the symmetric steady state RISE finds for that model from the same starting values (capital 6.38), and the preset capital tax is zero. The first optimized announcement is &minus;2.59% and applies one period later. The countries' announcements agree to the precision shown.</p>
-<figure><img src="figs/transition_tax.png" alt="Home capital tax by announcement date along the commitment transition, rising from about minus 2.6 percent toward zero"><figcaption>Home capital tax (percent) by announcement date. The figure shows announcement dates 1&ndash;150 of a 250-period solve with return code 0 and a reported residual norm of 7.1 &times; 10<sup>&minus;15</sup>.</figcaption></figure>
-<p>The tax is &minus;2.6% at the first announcement and dies out as capital accumulates. The paper attributes the nonzero taxes of the first periods to the government's aim to tax the initial capital stock (p. 18), which calls for high early taxes; the RISE transition, without government debt, has a subsidy instead. The tax-rate averages over announcement dates 1&ndash;10, 1&ndash;50, 1&ndash;150 and 1&ndash;249 are &minus;2.1%, &minus;0.97%, &minus;0.35% and &minus;0.21%. They describe the modified model's finite transition, so Proposition 6 remains unverified by this run.</p>
+      <div class="table-wrap" id="quasi-linear">
+        <table class="text-table">
+          <caption>At an interior allocation, Proposition 7 gives &psi;<sub>t+1</sub>&tau;<sup>k</sup><sub>t+1</sub>r<sub>t+1</sub> = 0 (Appendix A.3, fn. 22). RISE uses quasi-linear home utility and the return premium.</caption>
+          <thead><tr><th scope="col">Specification</th><th scope="col">Outcome</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lead-only Euler equation</th><td>Stopped during parsing</td></tr>
+            <tr class="best"><th scope="row">Auxiliary return variable</th><td>Steady state converged. Transition stopped on a nonsquare matrix.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="takeaway">RISE found <span class="key">one</span> quasi-linear steady state. The zero-tax transition remains unverified.</p>
+    </section>
 
-<h3>Quasi-linear utility (Proposition 7)</h3>
-<p>When the household Euler equation holds at an interior allocation, it fixes the after-tax return for each date after the initial period, and equation (18) becomes &psi;<sub>t+1</sub>&tau;<sup>k</sup><sub>t+1</sub>r<sub>t+1</sub> = 0 for all t &ge; 0 (Appendix A.3, footnote 22). RISE did not obtain a Proposition 7 transition. Both attempts use quasi-linear home utility and the return adjustment described in Part 8. The specification with a lead-only Euler equation stops during parsing. With an auxiliary return variable, the steady state converges, and the perfect-foresight Newton step fails on a nonsquare matrix.</p></section>
-
-<section id="part-8"><h2>8. Weaknesses and where RISE deviates</h2>
-<ol>
-<li>The paper provides no calibration, so the numerical comparisons use illustrative parameter values.</li>
-<li>With fixed spending, the capital-tax condition allows nonzero taxes when the shadow value of revenue is zero, as the Nash grid demonstrates.</li>
-<li>The fixed-spending cooperative steady-state solver stopped when both capital taxes were fixed, so the reported fixed-spending grid covers the Nash game.</li>
-<li>Cooperation is represented by welfare weights rather than the paper's promised foreign utility level, which yields the same first-order conditions when the effective foreign weight equals that constraint's multiplier.</li>
-<li>The mixed-strategy run checks the home government's best-response condition for one prescribed foreign distribution over two tax rates.</li>
-<li>The heterogeneous-household runs use a quadratic labor tax, so the numerical comparison for Proposition 5 covers degree two.</li>
-<li>The paper's example cost divides the squared change in holdings by the square of existing holdings, and the RISE cost divides it by existing holdings; both have the derivative symmetry that Proposition 4 requires at unchanged holdings, so the zero-tax condition applies to both.</li>
-<li>Equation (30) prints an extra rental-rate factor in the household-budget multiplier's return term, so the comparison uses the stationary condition in equation (31).</li>
-<li>Appendix A.3 uses arithmetic averages of gross growth ratios, for which boundedness of the marginal social value alone does not imply convergence to one.</li>
-<li>The 150-period run without the premium, which starts with capital 10% below that model's steady state, failed with code 404 and residual norm 0.151; the converged illustration starts 10% below the premium model's steady state and subtracts 0.01 times each country's lagged net foreign assets from the return its households earn, an adjustment that vanishes at zero net foreign assets.</li>
-<li>The first optimized announcement is &minus;2.71% in the 150-period solve and &minus;2.59% in the 250-period solve, and the largest gap over the first 100 announcements is about 0.123 percentage points.</li>
-<li>Starting guesses affect the spending allocation found in the symmetric Nash steady state without the premium.</li>
-<li>Gross assumes a steady state exists for the baseline result, and the RISE steady-state runs check the stationary conditions at the reported allocations.</li>
-<li>The omissions listed in Part 6 limit the comparisons to the cases reported in Part 7.</li>
-</ol></section>
-<footer><p>RISE (Maih, 2015).</p></footer></main></div></body></html>
+    <section id="part-8">
+      <h2>8. Weaknesses and where RISE deviates</h2>
+      <ol>
+        <li>Gross provides no calibration, so the runs use illustrative values.</li>
+        <li>The fixed-spending cooperative solve stopped with both capital taxes fixed, leaving only the Nash grid.</li>
+        <li>Gross and RISE scale adjustment costs differently, preserving the same derivative symmetry at unchanged holdings.</li>
+        <li>Equation (30) prints an extra rental-rate factor, so the adjustment-cost comparison uses equation (31).</li>
+        <li>In Appendix A.3, boundedness alone fails to establish convergence of the arithmetic mean of gross growth ratios to one.</li>
+        <li>The <a href="#transition-checks">return adjustment</a> subtracts 0.01 times lagged net foreign assets from household returns and vanishes at zero net assets.</li>
+        <li>The symmetric Nash solve without the premium can converge to different spending allocations depending on its starting guesses.</li>
+        <li>The limits in Part 6 restrict the comparisons to the cases shown.</li>
+      </ol>
+    </section>
+    <footer><p>RISE (Maih, 2015).</p></footer>
+  </main>
+</div>
+</body>
+</html>
