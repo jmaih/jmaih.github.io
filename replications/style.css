@@ -99,3 +99,31 @@
   th:first-child, td:first-child { text-align: left; }
   thead th { border-bottom: 1px solid var(--muted); font-weight: normal; }
   .closing { margin-top: 2.5rem; font-style: italic; }
+
+/* Report style for replication pages (key findings, takeaways, highlighted rows). */
+  .keybox {
+    background: #e8f1fa;
+    border: 1px solid #003e74;
+    border-radius: 4px;
+    padding: 0.6rem 1rem 0.4rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .keybox h2 { margin: 0 0 0.3rem; font-size: 1.05rem; color: #003e74; border: 0; }
+  .keybox ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+  .key { color: #d6600c; font-weight: bold; }
+  .takeaway {
+    background: #fef2e0;
+    border-left: 4px solid #d6600c;
+    padding: 0.35rem 0.8rem;
+    margin: 0.6rem 0 1.4rem;
+  }
+  table thead th { background: #003e74; color: #ffffff; }
+  tr.best td { background: #fef2e0; font-weight: bold; }
+  @media (prefers-color-scheme: dark) {
+    .keybox { background: #16283a; border-color: #7fb3d3; }
+    .keybox h2 { color: #7fb3d3; }
+    .key { color: #f0a060; }
+    .takeaway { background: #2e2416; border-left-color: #f0a060; }
+    table thead th { background: #1f4e79; }
+    tr.best td { background: #2e2416; }
+  }

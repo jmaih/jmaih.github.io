@@ -1,8 +1,186 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Computing DSGE models with recursive preferences and stochastic volatility: replication with RISE</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header><p class="name"><a href="../">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header><nav>
-  <a href="../#about">About</a>
-  <a href="../#rise">RISE</a>
-  <a href="index.html">Replications</a>
-  <a href="../#teaching">Invited teaching</a>
-  <a href="../#publications">Publications</a>
-  <a href="../#papers">Working papers</a>
-  <a href="../#talks">Talks</a>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Computing DSGE models with recursive preferences and stochastic volatility: replication with RISE</title><link rel="stylesheet" href="style.css"><style>pre{overflow:auto;padding:1rem;background:#f5f5f3;font-size:.84rem}td,th{vertical-align:top}.prose-table{table-layout:fixed;width:100%;min-width:38rem}.prose-table td,.prose-table th{text-align:left;white-space:normal;overflow-wrap:break-word}.prose-table th:first-child{width:25%} .equation{overflow:auto;padding:.5rem 0;font-family:Georgia,serif}</style></head><body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header><nav>
+  <a href="https://jmaih.github.io/#about">About</a>
+  <a href="https://jmaih.github.io/#rise">RISE</a>
+  <a href="https://jmaih.github.io/replications/">Replications</a>
+  <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
+  <a href="https://jmaih.github.io/#publications">Publications</a>
+  <a href="https://jmaih.github.io/#papers">Working papers</a>
+  <a href="https://jmaih.github.io/#talks">Talks</a>
+</nav><main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p><h1 class="page-title">Computing DSGE models with recursive preferences and stochastic volatility</h1><p class="citation">Caldara, D., J. Fern&aacute;ndez-Villaverde, J. F. Rubio-Ram&iacute;rez, and W. Yao (2012). <i>Review of Economic Dynamics</i> 15, 188&ndash;206. <a href="https://doi.org/10.1016/j.red.2011.10.001">Published paper</a>.</p>
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>The paper finds second- and third-order perturbation accurate where the economy spends its time, at a fraction of the global methods&rsquo; cost.</li>
+<li>RISE matches the printed perturbation welfare costs to every displayed digit: <span class="key">&minus;2.0864 &times; 10<sup>&minus;5</sup></span> (benchmark) and <span class="key">1.1278 &times; 10<sup>&minus;2</sup></span> (extreme).</li>
+<li>On RISE&rsquo;s benchmark sample, the log<sub>10</sub> of the mean absolute Euler error is <span class="key">&minus;5.16</span> at order two and <span class="key">&minus;6.03</span> at order three.</li>
+<li>The user writes the equilibrium conditions. Third-order solves take <span class="key">0.024&ndash;0.030 s</span> after setup on this machine.</li>
+</ul></div>
+
+<section id="part-1"><h2>1. The problem the paper solves</h2>
+<p>Which solution methods handle a growth model with recursive preferences and stochastic volatility accurately and cheaply? Recursive preferences separate risk aversion from intertemporal substitution; stochastic volatility lets shock sizes change over time.</p></section>
+
+<section id="part-2"><h2>2. Why it matters</h2>
+<p>Such models are popular in business-cycle and asset-pricing work. Linearization cannot be used, because its rules ignore risk aversion and volatility, and estimation needs reliable, fast methods (pp. 188&ndash;190).</p></section>
+
+<section id="part-3"><h2>3. How the paper solves it</h2>
+<p>A household with recursive utility works and owns capital; log productivity is AR(1) with AR(1) log volatility. The authors compare second- and third-order perturbation, Chebyshev projection and value-function iteration in a benchmark and an extreme calibration (Section 4). Welfare costs come from the value function&rsquo;s quadratic term in the shock-scale parameter (p. 192).</p></section>
+
+<section id="part-4"><h2>4. The results</h2>
+<ol>
+<li>Benchmark decision rules nearly coincide across methods; extreme rules diverge away from the steady state (Exhibits 1&ndash;2).</li>
+<li>At zero log productivity, order two is flat, order three nearly flat, and global rules show precautionary behavior (Exhibit 3).</li>
+<li>In the paper, benchmark moments nearly coincide. Third order narrows most extreme variance gaps against global methods (Tables 2&ndash;3).</li>
+<li>Welfare cost: &minus;2.0864 &times; 10<sup>&minus;5</sup> (benchmark perturbation); extreme about 1.13% (perturbation), 1.29% (Chebyshev), 1.28% (value function) (Table 5).</li>
+<li>Benchmark perturbation errors are about &minus;7 near steady state; third order improves accuracy away from it (Exhibit 6, Table 7).</li>
+<li>Benchmark average errors about &minus;5.3 (perturbation), &minus;6.4 (value function), &minus;10.4 (Chebyshev); maxima &minus;2.7, &minus;3.1, &minus;9.8 (Table 6).</li>
+<li>Raising the elasticity of intertemporal substitution to 1.5 leaves the paper&rsquo;s broad accuracy pattern similar (Table 6).</li>
+<li>Perturbation is accurate for its speed; Chebyshev suits small, accuracy-critical problems; value-function iteration suits non-differentiabilities (Tables 6, 8).</li>
+</ol></section>
+
+<section id="part-5"><h2>5. How RISE implements the paper</h2>
+<ul>
+<li>The user writes the utility recursion, the expected future value, the optimality conditions, the resource constraint and the two shock processes; RISE differentiates and solves.</li>
+<li>RISE order n keeps Taylor terms through total degree n in states, current innovations and the shock-scale parameter around the deterministic steady state, as the paper&rsquo;s main method; its Appendix A.2 alternative uses an order n+1 value function.</li>
+<li>Simulations, decision-rule cuts and Euler-error forecasts use RISE&rsquo;s unpruned order-n simulation; expectations use its Gaussian quadrature.</li>
+</ul>
+<pre><code>"Recursive utility"
+V=((1-beta)*(C^nu*(1-L)^(1-nu))^((1-gamma)/theta)+beta*S^(1/theta))^(theta/(1-gamma));
+"Conditional expectation of future value power"
+S=V{+1}^(1-gamma);
+m = dsge_model('caldara','max_deriv_order',3);
+[m,rc] = solve(set(m,'parameters',p),'solve_order',3);
+[d,~,rc] = simulate(m,'simul_historical_data',plan,'simul_pruned',false);</code></pre></section>
+
+<section id="part-6"><h2>6. What is implemented</h2>
+<p>RISE&rsquo;s model was checked against equations (1) and (2), the labor condition, resource constraint and shock processes.</p>
+<div class="table-wrap"><table class="data-table"><caption>Coverage, both calibrations, orders two and three.</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Paper</th><th scope="col">RISE</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Rules along capital</th><td>Figures 1&ndash;2, top</td><td>Exhibits 1&ndash;2</td><td>computed</td></tr>
+<tr><th scope="row">Rules along volatility</th><td>Figures 1&ndash;2, bottom</td><td>Exhibit 3, Table 1</td><td>computed</td></tr>
+<tr><th scope="row">Moments</th><td>Tables 2, 4</td><td>Tables 2&ndash;4</td><td>computed</td></tr>
+<tr><th scope="row">Distributions</th><td>Figures 3&ndash;4</td><td>Exhibits 4&ndash;5</td><td>computed</td></tr>
+<tr><th scope="row">Welfare</th><td>Tables 3, 5</td><td>Table 5</td><td>computed</td></tr>
+<tr><th scope="row">Euler errors along capital</th><td>Figure 5</td><td>Exhibit 6, Table 7</td><td>computed</td></tr>
+<tr><th scope="row">Average and maximum errors, elasticities 0.5 and 1.5</th><td>Figure 6</td><td>Table 6</td><td>computed</td></tr>
+<tr><th scope="row">Solve times</th><td>Section 5.5</td><td>Table 8</td><td>computed (RISE only)</td></tr>
+<tr><th scope="row">Expansion near the ergodic mode</th><td>Section 5.4</td><td>&mdash;</td><td>not computed</td></tr>
+<tr><th scope="row">Risk aversion 2 and 10</th><td>not reported</td><td>&mdash;</td><td>not reported, as in the paper</td></tr>
+</tbody></table></div></section>
+
+<section id="part-7"><h2>7. The implementation and the evidence</h2>
+<div class="table-wrap"><table class="data-table"><caption>Settings. All reported solves and simulations under these conventions return code 0.</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Risk aversion and elasticity</th><td>risk aversion 5 (benchmark) and 40 (extreme); elasticity 0.5, with 1.5 for the Euler robustness check</td></tr>
+<tr><th scope="row">Paper&rsquo;s Table 1 values</th><td>discount 0.991, capital share 0.3, depreciation 0.0196, persistence 0.95 (productivity), 0.9 (volatility)</td></tr>
+<tr><th scope="row">Volatility, archive convention</th><td>mean log volatility log(0.007), innovation scale 0.06 (benchmark); log(0.021), 0.10 (extreme)</td></tr>
+<tr><th scope="row">Consumption weight</th><td>0.362184 (labor of one-third)</td></tr>
+<tr><th scope="row">Simulation</th><td>10,000 quarters from the steady state, first 1,000 dropped, common normal draws (seed 2012), population variances</td></tr>
+</tbody></table></div>
+<p class="takeaway">The extreme case raises risk aversion from 5 to 40 and triples steady-state productivity volatility.</p>
+
+<figure><img src="figs/slices_benchmark.png" alt="Consumption and labor decision rules against capital, benchmark calibration, orders two and three"><figcaption>Exhibit 1. RISE capital cuts, benchmark (Figure 1, top), technology 0, volatility at its mean.</figcaption></figure>
+<p class="takeaway">The orders differ by at most 0.0025 (consumption) and 0.00070 (labor).</p>
+<figure><img src="figs/slices_extreme.png" alt="Consumption and labor decision rules against capital, extreme calibration, orders two and three"><figcaption>Exhibit 2. RISE capital cuts, extreme calibration (Figure 2, top), capital 3 to 32.</figcaption></figure>
+<p class="takeaway">The third-order consumption rule turns convex around capital of 16, as the paper reports above 15.</p>
+
+<figure><img src="figs/volatility_cuts.png" alt="Consumption and labor decision rules against volatility at steady-state capital and zero technology, both calibrations, orders two and three"><figcaption>Exhibit 3. RISE volatility cuts at steady-state capital and zero technology (Figures 1&ndash;2, bottom), volatility in levels.</figcaption></figure>
+<p class="takeaway">RISE order two is flat. In the extreme case, order-three consumption falls 0.0037 and labor rises 0.0021, as in the paper&rsquo;s global curves. The paper&rsquo;s third-order curves are nearly flat.</p>
+<div class="table-wrap"><table class="data-table"><caption>Table 1. Extreme cut at steady-state capital and volatility 0.021. Paper values read from Figure 2: bottom panels to about 0.001, top to about 0.01.</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">Paper bottom, order 2</th><th scope="col">Paper bottom, order 3</th><th scope="col">Paper top panels, capital 9.54</th><th scope="col">RISE, orders 2 and 3</th></tr></thead><tbody>
+<tr><th scope="row">Consumption</th><td>0.929</td><td>0.950</td><td>about 0.73</td><td>0.720</td></tr>
+<tr><th scope="row">Labor</th><td>0.304</td><td>0.298</td><td>about 0.34</td><td>0.336</td></tr>
+</tbody></table></div>
+<p class="takeaway">Figure 2&rsquo;s bottom panels put consumption 0.21&ndash;0.23 above RISE and labor 0.03&ndash;0.04 below it.</p>
+
+<div class="table-wrap"><table class="data-table"><caption>Table 2. Benchmark moments (paper Table 2). Returns: quarterly net percent. Variances: 100 times variances of levels or fractional returns. RISE: expected net capital return.</caption>
+<thead><tr><th scope="col">Statistic</th><th scope="col">Paper, order 2</th><th scope="col">Paper, order 3</th><th scope="col">Paper, Chebyshev</th><th scope="col">Paper, value function</th><th scope="col">RISE, order 2</th><th scope="col">RISE, order 3</th></tr></thead><tbody>
+<tr><th scope="row">Mean c</th><td>0.7253</td><td>0.7257</td><td>0.7256</td><td>0.7256</td><td>0.7225</td><td>0.7225</td></tr>
+<tr><th scope="row">Mean y</th><td>0.9128</td><td>0.9133</td><td>0.9130</td><td>0.9130</td><td>0.9086</td><td>0.9086</td></tr>
+<tr><th scope="row">Mean i</th><td>0.1873</td><td>0.1875</td><td>0.1875</td><td>0.1875</td><td>0.1861</td><td>0.1861</td></tr>
+<tr><th scope="row">Mean R<sup>f</sup></th><td>0.9070</td><td>0.9062</td><td>0.9063</td><td>0.9063</td><td>0.9130</td><td>0.9130</td></tr>
+<tr><th scope="row">Mean capital return</th><td>0.9078</td><td>0.9069</td><td>0.9066</td><td>0.9066</td><td>0.9131</td><td>0.9132</td></tr>
+<tr class="best"><th scope="row">Variance c</th><td>0.0331</td><td>0.0330</td><td>0.0347</td><td>0.0347</td><td>0.0391</td><td>0.0398</td></tr>
+<tr class="best"><th scope="row">Variance y</th><td>0.1084</td><td>0.1079</td><td>0.1117</td><td>0.1117</td><td>0.1212</td><td>0.1234</td></tr>
+<tr class="best"><th scope="row">Variance i</th><td>0.0293</td><td>0.0288</td><td>0.0313</td><td>0.0313</td><td>0.0323</td><td>0.0330</td></tr>
+<tr><th scope="row">Variance R<sup>f</sup></th><td>0.0001</td><td>0.0001</td><td>0.0001</td><td>0.0001</td><td>0.0001</td><td>0.0001</td></tr>
+<tr><th scope="row">Variance of capital return</th><td>0.0001</td><td>0.0001</td><td>0.0001</td><td>0.0001</td><td>0.0001</td><td>0.0001</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE quantity means are 0.0012 to 0.0047 below every printed method, which differ by at most 0.0005; its c, y and i variances exceed all printed values.</p>
+
+<div class="table-wrap"><table class="data-table"><caption>Table 3. Extreme moments (paper Table 4). Same units; RISE: expected net capital return. Parentheses give gaps against paper order three.</caption>
+<thead><tr><th scope="col">Statistic</th><th scope="col">Paper, order 2</th><th scope="col">Paper, order 3</th><th scope="col">Paper, Chebyshev</th><th scope="col">Paper, value function</th><th scope="col">RISE, order 2</th><th scope="col">RISE, order 3</th></tr></thead><tbody>
+<tr><th scope="row">Mean c</th><td>0.7338</td><td>0.7344</td><td>0.7359</td><td>0.7359</td><td>0.7254</td><td>0.7256</td></tr>
+<tr><th scope="row">Mean y</th><td>0.9297</td><td>0.9311</td><td>0.9329</td><td>0.9329</td><td>0.9172</td><td>0.9174</td></tr>
+<tr><th scope="row">Mean i</th><td>0.1950</td><td>0.1955</td><td>0.1970</td><td>0.1970</td><td>0.1918</td><td>0.1919</td></tr>
+<tr><th scope="row">Mean R<sup>f</sup></th><td>0.8432</td><td>0.8416</td><td>0.8331</td><td>0.8352</td><td>0.8651</td><td>0.8626</td></tr>
+<tr><th scope="row">Mean capital return</th><td>0.8562</td><td>0.8529</td><td>0.8402</td><td>0.8403</td><td>0.8708</td><td>0.8682</td></tr>
+<tr class="best"><th scope="row">Variance c</th><td>0.2956</td><td>0.3634</td><td>0.3413</td><td>0.3414</td><td>0.3538</td><td>0.3775 (+0.0141)</td></tr>
+<tr class="best"><th scope="row">Variance y</th><td>1.0575</td><td>1.2178</td><td>1.1523</td><td>1.1528</td><td>1.1181</td><td>1.2041 (&minus;0.0137)</td></tr>
+<tr class="best"><th scope="row">Variance i</th><td>0.2718</td><td>0.3113</td><td>0.3425</td><td>0.3427</td><td>0.3041</td><td>0.3318 (+0.0205)</td></tr>
+<tr><th scope="row">Variance R<sup>f</sup></th><td>0.0004</td><td>0.0004</td><td>0.0005</td><td>0.0005</td><td>0.0005</td><td>0.0006</td></tr>
+<tr><th scope="row">Variance of capital return</th><td>0.0004</td><td>0.0005</td><td>0.0006</td><td>0.0006</td><td>0.0005</td><td>0.0006</td></tr>
+</tbody></table></div>
+<p class="takeaway">Against the paper&rsquo;s global columns, order three narrows the investment variance gap and widens the consumption and output gaps.</p>
+
+<div class="table-wrap"><table class="data-table"><caption>Table 4. Simulated capital and risk premium.</caption>
+<thead><tr><th scope="col">Statistic</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead><tbody>
+<tr><th scope="row">Benchmark: capital in 8.5&ndash;10.5</th><td>nearly all</td><td>about 99%</td></tr>
+<tr><th scope="row">Benchmark: capital mean vs steady state</th><td>+0.2%</td><td>&minus;0.43%</td></tr>
+<tr><th scope="row">Extreme: capital in 6&ndash;15</th><td>nearly all</td><td>100%</td></tr>
+<tr><th scope="row">Extreme: capital mean vs steady state</th><td>&mdash;</td><td>+2.53% to +2.59%</td></tr>
+<tr><th scope="row">Extreme: risk-premium std. dev., order 2 / order 3 (pp)</th><td>constant / time-varying</td><td>below 0.000001 / 0.00239</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE&rsquo;s extreme risk premium is nearly constant at order two. Its standard deviation rises to 0.00239 percentage points at order three.</p>
+
+<figure><img src="figs/densities_benchmark.png" alt="Histograms of simulated consumption, output, labor, capital and returns, benchmark calibration"><figcaption>Exhibit 4. RISE distributions, benchmark (Figure 3). Histograms of 9,000 retained quarters; expected net capital returns.</figcaption></figure>
+<p class="takeaway">About 99% of benchmark capital draws fall in the paper&rsquo;s 8.5&ndash;10.5 interval.</p>
+<figure><img src="figs/densities_extreme.png" alt="Histograms of simulated consumption, output, labor, capital and returns, extreme calibration"><figcaption>Exhibit 5. RISE distributions, extreme calibration (Figure 4); expected net capital returns.</figcaption></figure>
+<p class="takeaway">Extreme capital shifts right, toward the paper&rsquo;s 6&ndash;15 range.</p>
+
+<div class="table-wrap"><table class="data-table"><caption>Table 5. Welfare cost of the business cycle, consumption-equivalent fraction, at the deterministic state.</caption>
+<thead><tr><th scope="col">Calibration</th><th scope="col">Paper, order 2</th><th scope="col">Paper, order 3</th><th scope="col">Paper, Chebyshev</th><th scope="col">Paper, value function</th><th scope="col">RISE, orders 2 and 3</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Benchmark (Table 3)</th><td>&minus;2.0864 &times; 10<sup>&minus;5</sup></td><td>&minus;2.0864 &times; 10<sup>&minus;5</sup></td><td>&minus;3.2849 &times; 10<sup>&minus;5</sup></td><td>&minus;3.2849 &times; 10<sup>&minus;5</sup></td><td>&minus;2.0864 &times; 10<sup>&minus;5</sup></td></tr>
+<tr class="best"><th scope="row">Extreme (Table 5)</th><td>1.1278 &times; 10<sup>&minus;2</sup></td><td>1.1278 &times; 10<sup>&minus;2</sup></td><td>1.2855 &times; 10<sup>&minus;2</sup></td><td>1.2838 &times; 10<sup>&minus;2</sup></td><td>1.1278 &times; 10<sup>&minus;2</sup></td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE matches both printed perturbation values at both orders; the gap to the global methods is the paper's own.</p>
+
+<figure><img src="figs/euler_cuts.png" alt="Log10 absolute Euler error along capital at zero technology and mean volatility, both calibrations, orders two and three"><figcaption>Exhibit 6. RISE consumption-equivalent Euler errors along capital (Figure 5 and its extreme counterpart), technology 0, volatility at its mean.</figcaption></figure>
+<p class="takeaway">At the lower edge, benchmark Euler errors exceed &minus;4 at both orders.</p>
+
+
+<div class="table-wrap"><table class="data-table"><caption>Table 6. Log<sub>10</sub> absolute Euler errors. RISE uses 120 simulated states for averages and 135 grid states for maxima. Figure 6 readings are approximate.</caption>
+<thead><tr><th scope="col">Calibration, elasticity</th><th scope="col">RISE log of mean, orders 2; 3</th><th scope="col">RISE mean of logs, orders 2; 3</th><th scope="col">RISE maximum, orders 2; 3</th><th scope="col">Paper average: perturbation 2 / 3 / Chebyshev / value function (pp. 202&ndash;203 prose, with &asymp; for Figure 6 readings to 0.1)</th><th scope="col">Paper maximum, same order (pp. 202&ndash;203 prose, with &asymp; for Figure 6 readings to 0.1)</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Benchmark, 0.5</th><td>&minus;5.16; &minus;6.03</td><td>&minus;5.51; &minus;6.47</td><td>&minus;3.12; &minus;3.58</td><td>about &minus;5.3 / &minus;5.3 / &minus;10.4 / &minus;6.4</td><td>about &minus;2.7 / &minus;2.7 / &minus;9.8 / &minus;3.1</td></tr>
+<tr><th scope="row">Extreme, 0.5</th><td>&minus;3.74; &minus;4.29</td><td>&minus;3.97; &minus;4.56</td><td>&minus;1.62; &minus;1.70</td><td>&minus;4.02 / &minus;4.12 / &asymp;&minus;5.9 / &asymp;&minus;6.3</td><td>&asymp;&minus;1.5 / &asymp;&minus;1.7 / &asymp;&minus;4.9 / &asymp;&minus;2.5</td></tr>
+<tr><th scope="row">Benchmark, 1.5</th><td>&minus;5.46; &minus;6.31</td><td>&minus;5.74; &minus;6.65</td><td>&minus;3.21; &minus;3.68</td><td>&asymp;&minus;5.1 / &asymp;&minus;5.2 / &asymp;&minus;10.1 / &asymp;&minus;6.5</td><td>&asymp;&minus;2.5 / &asymp;&minus;3.0 / &asymp;&minus;9.5 / &asymp;&minus;3.4</td></tr>
+<tr><th scope="row">Extreme, 1.5</th><td>&minus;3.70; &minus;4.25</td><td>&minus;3.87; &minus;4.56</td><td>&minus;2.03; &minus;2.31</td><td>&asymp;&minus;3.8 / &asymp;&minus;4.0 / &asymp;&minus;5.6 / &asymp;&minus;5.5</td><td>&asymp;&minus;1.5 / &asymp;&minus;1.6 / &asymp;&minus;4.6 / &asymp;&minus;2.3</td></tr>
+</tbody></table></div>
+<p class="takeaway">Order three lowers RISE&rsquo;s averages and maxima in every row. Raising elasticity lowers the extreme RISE maxima by 0.41 and 0.61 log units.</p>
+<div class="table-wrap"><table class="data-table"><caption>Table 7. Benchmark Euler errors along capital (log<sub>10</sub>), RISE against Figure 5 and the text of p. 202.</caption>
+<thead><tr><th scope="col">Point</th><th scope="col">Paper</th><th scope="col">RISE, order 2</th><th scope="col">RISE, order 3</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Capital 9.54 (steady state)</th><td>about &minus;7</td><td>&minus;7.22</td><td>&minus;6.95</td></tr>
+<tr><th scope="row">Largest at the three points in 8.5&ndash;10.5</th><td>at most &minus;5 over the interval</td><td>&minus;5.29</td><td>&minus;6.25</td></tr>
+<tr><th scope="row">Lower edge, capital 5.72</th><td>&mdash;</td><td>&minus;3.24</td><td>&minus;3.70</td></tr>
+<tr><th scope="row">Order-three gain at the eight points away from steady state</th><td>about half an order</td><td colspan="2">0.46&ndash;0.96</td></tr>
+</tbody></table></div>
+<p class="takeaway">Both RISE orders give errors below &minus;5 at all three sampled points in the paper&rsquo;s usual capital range.</p>
+<div class="table-wrap"><table class="data-table"><caption>Table 8. Benchmark solve times (paper Section 5.5; RISE medians of five solves after model construction).</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Paper, authors&rsquo; machine</th><th scope="col">RISE, replication machine</th></tr></thead><tbody>
+<tr><th scope="row">Second-order perturbation</th><td>0.02 s</td><td>0.025 s</td></tr>
+<tr class="best"><th scope="row">Third-order perturbation</th><td>0.05 s</td><td>0.024 s</td></tr>
+<tr><th scope="row">Chebyshev projection</th><td>about 300 s</td><td>Not computed</td></tr>
+<tr><th scope="row">Value-function iteration</th><td>about 10 hours</td><td>Not computed</td></tr>
+</tbody></table></div>
+<p class="takeaway">The RISE benchmark third-order solve takes 0.024 s after setup.</p></section>
+
+<section id="part-8"><h2>8. Weaknesses and where RISE deviates</h2>
+<ol>
+<li>The paper prints log &sigma;&#772; = 0.007 and 0.021 (p. 197); the archive and RISE use log 0.007, log 0.021.</li>
+<li>The printed consumption weight 0.357 gives labor 0.328, not one-third; RISE uses 0.362184.</li>
+<li>The augmented system on p. 194 drops terms of equations (1) and (2); RISE follows equations (1) and (2).</li>
+<li>The paper&rsquo;s Table 4 carries a benchmark title for the extreme calibration; its risk-free variances tie across perturbation orders.</li>
+<li>RISE uses different draws and expected capital returns, while the archived global runs use realized returns and average logged errors.</li>
+<li>The maximum-error grids share capital bounds and differ in productivity and log volatility, affecting the comparison.</li>
+<li>At steady-state capital, Figure 2&rsquo;s bottom panels give consumption 0.93&ndash;0.95, its top panels about 0.73, close to RISE&rsquo;s 0.720.</li>
+<li>Part 6 lists the omitted cases.</li>
+</ol></section>
+<footer><p>RISE (Maih, 2015).</p></footer></main></div></body></html>
