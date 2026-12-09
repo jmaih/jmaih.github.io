@@ -1,48 +1,123 @@
-<!DOCTYPE html>
-<html lang="en-US">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Junior Maih">
-<title>Optimal Monetary and Prudential Policies — Replication</title>
-<link rel="stylesheet" href="style.css">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Optimal Monetary and Prudential Policies | Replication with RISE</title><link rel="stylesheet" href="style.css"><style>
+pre { overflow-x: auto; padding: 0.75rem 1rem; background: var(--chip); font-size: 0.84rem; }
+details { margin: 0.9rem 0; }
+summary { cursor: pointer; color: var(--accent); }
+</style>
 </head>
-<body>
-<div class="wrap">
-<header>
-  <p class="name"><a href="../">Junior Maih</a></p>
-  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
-</header>
-<nav>
-  <a href="../#about">About</a>
-  <a href="../#rise">RISE</a>
-  <a href="index.html">Replications</a>
-  <a href="../#teaching">Invited teaching</a>
-  <a href="../#publications">Publications</a>
-  <a href="../#papers">Working papers</a>
-  <a href="../#talks">Talks</a>
-</nav>
-<main>
-<p class="crumb"><a href="index.html">Replications</a></p>
+<body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<nav><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
+<main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
 <h1 class="page-title">Optimal Monetary and Prudential Policies</h1>
-<p class="citation" data-claim="CDDL-CIT">Collard, F., H. Dellas, B. Diba, and O. Loisel (2017). <i>American Economic Journal: Macroeconomics</i> 9(1), 40–87.</p>
-<h2>What was replicated</h2>
-<p data-claim="CDDL-SCOPE">The replication evaluates 40 capital requirements from 12% to 30% along the safe-banking branch at zero steady-state inflation. Figure 1 shows that branch from 12% to 24%. The replication extends it to 30%.</p>
-<h2>Results</h2>
-<p data-claim="CDDL-RESULTS">Lifetime utility falls from −146.51 to −151.09 over the grid. Capital falls from 5.973 to 4.990, consumption from 0.6334 to 0.6044, and hours from 0.2975 to 0.2915. All four series fall at every step, matching the direction of the paper’s safe branch over 12%–24%. At 12%, the paper’s welfare curve is lower, at about −151.6 by visual reading of Figure 1, panel A.</p>
-<figure data-claim="CDDL-FIG">
-  <img src="figs/r15-safe-corner.png" width="1425" height="499" alt="Steady-state utility, capital, consumption, and hours decrease as the capital requirement rises along the safe-banking branch.">
-  <figcaption>Safe-banking steady states. The horizontal axis shows the capital requirement as a fraction. Capital, consumption, and hours are in model units.</figcaption>
-</figure>
-<h2>Weaknesses of the replication</h2>
+<p class="citation">Collard, F., H. Dellas, B. Diba, and O. Loisel (2017). <i>American Economic Journal: Macroeconomics</i> 9(1), 40–87. <a href="https://www.aeaweb.org/articles?id=10.1257/mac.20140139">Published article</a>.</p>
+<p class="headline">RISE solves both lending branches and derives the optimal deposit-rate policy conditional on the capital requirement. The results reproduce the switch to safe lending at the calibrated threshold, the negative welfare derivative at the boundary, and the much larger steady-state component of welfare costs. The comparison measures how closely the welfare levels and responses agree with the published figures.</p>
+
+<h2 id="problem">1. The problem the paper solves</h2>
+<p>How should a policymaker who can commit set the deposit rate and bank capital requirements together? The paper asks when the instruments should move in the same direction and when monetary policy should offset the effects of a tighter capital requirement. The replication uses the published journal article.</p>
+
+<h2 id="importance">2. Why it matters</h2>
+<p>The financial crisis brought monetary stabilization and bank regulation into the same policy debate. Banks can take more risk by changing the composition of their loans, not only by lending more. The paper asks which policy instrument should address that choice and which should stabilize the wider economy. <cite>Introduction and Section VIII.</cite></p>
+
+<h2 id="method">3. How the paper solves it</h2>
+<p>The authors add competitive banks to a New Keynesian model with sticky prices and capital. Risky projects produce more capital when they succeed, and the paper assumes their expected output is below the safe payoff after monitoring costs. Limited liability and insured deposits let banks shift losses to the insurer. Regulators observe total loans, but banks can conceal risky loans up to a fraction of their safe loans. A tax advantage for debt makes banks hold only the required equity.</p>
+<p>The authors derive the capital requirement at which a bank is indifferent between safe and maximum-risk lending. With constant monitoring costs, the deposit rate cancels from this condition. The authors solve for the optimal deposit rate conditional on the capital rule, then evaluate the welfare derivative at the threshold. They use first-order perturbation for the responses and second-order perturbation for the welfare comparison. <cite>Eqs. (11), (23)–(27), and Sections IV–VI.</cite></p>
+
+<h2 id="results">4. The results</h2>
+<ul>
+  <li>Each bank funds at most one risky project. In equilibrium, banks either lend only to safe projects or take as much risk as they can conceal, and they hold only the required equity. The least requirement that deters risk lies below the requirement that ensures a deviating bank can repay even if the risky project fails. Welfare jumps at the switch to safety. <cite>Propositions 1–5 and Figure 1.</cite></li>
+  <li>At the baseline, a tighter requirement at the safe boundary lowers welfare and the threshold beats the best risky steady state. Steady-state consumption costs dominate fluctuations costs. A higher markup can reverse the threshold’s welfare advantage. <cite>Proposition 6, Section IV.C, Figure 2, and Section VI.</cite></li>
+  <li>A favorable final-goods shock raises the deposit rate and leaves the threshold unchanged. A favorable risky-technology shock raises the threshold and lowers the deposit rate to cushion a contraction. <cite>Figures 3–4.</cite> In the benchmark, the authors assign risk deterrence to the capital requirement and macroeconomic stabilization to the deposit rate. They show that this assignment can still implement optimal policy in the monitoring-cost extension. <cite>Sections VI, VII.A, and VIII.</cite></li>
+  <li>When monitoring costs rise with safe lending, both instruments rise after a final-goods shock. Stronger monitoring-cost sensitivity dampens the response of output to either shock. With correlated technology innovations, both instruments can rise after a risky-technology shock. <cite>Figures 5–7 and Section VII.</cite></li>
+</ul>
+
+<h2 id="rise">5. How RISE implements the paper</h2>
+<p>RISE uses the paper’s conditional commitment problem and the same perturbation orders. The model declares the private-sector equilibrium, household objective, and deposit-rate instrument. RISE derives the commitment conditions and the multiplier on the capital-requirement equation. With the threshold calibration supplied in <code>parameters</code>, the following declarations and commands give the benchmark final-goods response.</p>
+<pre><code>@endogenous C "Consumption" H "Hours" RD "Gross nominal deposit rate"
+@optimization_problem[@commitment=1,@no_u_turn=true]{
+    @objective = log(C)-xi*H^(1+chi)/(1+chi), @discount = beta, @instrument = RD
+}
+model = dsge_model('cddl','rise_flags',struct('ramsey',true),'solve_order',1);
+model = set(model,'parameters',parameters);
+model = solve(model,'solve_policy_type','ramsey');
+response = irf(model,'irf_type','irf','irf_order',1,'irf_periods',20,'irf_shock_list',{'EF'});</code></pre>
+
+<h2 id="scope">6. What is implemented</h2>
+<p>The replication covers both lending corners, threshold and fixed capital rules, steady-state and fluctuations costs, and the monitoring-cost and correlated-shock extensions. The aggregate model uses the portfolio choices established in the paper’s proofs. The model checks cover loan and funding identities, the lending wedges in Eqs. (23)–(24), the deviation gain underlying Eq. (27), and the zero-inflation steady state in Appendix A.1. The largest reported steady-state equation residual is 6.63 × 10<sup>−11</sup>. An analytical check verifies the multiplier sign convention.</p>
+<p>Each fixed-requirement solution keeps its assigned banking corner throughout the experiment. The separate 0.24% transition cost in footnote 36 is not evaluated on this page.</p>
+
+<h2 id="evidence">7. The implementation and the evidence</h2>
+<p>Table 1 and Section V supply the quarterly calibration. The authors estimate final-goods technology from utilization-adjusted total factor productivity and infer risky technology from the Gilchrist–Zakrajšek spread. The replication takes the published shock processes as inputs. It also uses the paper’s deposit rate, equity return and tax rates, safe-loan spread, charge-off increase, and risk-deterrence target to reconstruct parameters whose printed values are rounded.</p>
+
+<h3>Lending branches and the switching threshold</h3>
+<p>At the fixed 10% requirement, the risky share of total lending is 27.80%, as implied by the printed ratio of 0.385 risky loans per safe loan. The risky share falls to zero at the safe threshold. Eq. (27) evaluated with rounded Table 1 inputs gives a threshold of 11.47156%, 0.52844 percentage point below the paper’s stated 12%. The reconstruction holds the exposure ratio fixed and calibrates mean risky productivity to the 12% target.</p>
+<p>In the reconstructed calibration, the gain from a risky deviation per unit of safe loans moves from +0.000467 at 11% to zero at 12% and −0.000467 at 13%. The safe branch applies at equality. The sufficient solvency requirement in Proposition 4 is 27.11451% at the safe lending quote, above the risk-deterrence boundary.</p>
+<p>All four quantities in Figure 1 fall along each branch. At the switch to safety, lifetime utility rises by 5.98251 units, against about 5.85 from the two plotted levels. Consumption rises as capital and hours fall. The ratio of gross safe-loan and deposit rates is continuous, and effective depreciation falls from 3.33% to 2.81%. All 12 sampled capital, consumption, and hours values lie within their reading intervals. The four lifetime utility levels exceed the central readings by 0.24 to 0.40 units, outside the intervals of ±0.20.</p>
+<figure><img src="figs/cddl-figure-1.png" width="1413" height="560" loading="lazy" alt="Utility and consumption jump upward at the switch to safe lending. Capital and hours jump downward."><figcaption>RISE results for Figure 1. Blue lines show the maximum-risk branch and orange lines the safe branch. The dot marks the safe outcome at the 12% requirement. The horizontal axis shows the capital requirement as a fraction.</figcaption></figure>
+
+<h3>Joint policy and the welfare decomposition</h3>
+<p>The commitment multiplier on the risk-deterrence boundary has mean −0.11051 and standard deviation 0.00157, versus −0.110 and 0.002 in footnote 35. The differences are −0.00051 and −0.00043. The multiplier remains negative along both benchmark impulse paths, supporting the local condition in Proposition 6. The comparison across policies near their respective steady states uses the small-fluctuation condition in Section IV.C.</p>
+<p>The best baseline risky steady state is at a zero requirement. The cost relative to the threshold is 0.52053% of consumption, consistent with the approximately half-percent cost in Section VI. At the paper’s roughly 30% markup, the zero requirement instead has a 1.84156% advantage. At the baseline calibration, raising the fixed requirement from zero to 8% raises funding costs while lending stays at maximum risk. A fixed 16% requirement lowers fluctuations costs and raises steady-state funding costs relative to threshold policy.</p>
+<p>Figure 2A converts changes in steady-state utility into consumption costs. Figure 2B uses a quadratic loss based on the variance of log hours. The welfare solutions are second order, and the quadratic loss uses first-order hours variance. The two solution orders give the same displayed variance at the threshold.</p>
+<div class="table-wrap"><table>
+  <caption>RISE and approximate Figure 2 readings with their reading tolerances. All costs are percent of consumption relative to the threshold policy. A negative cost is a gain.</caption>
+  <thead><tr><th scope="col">Fixed requirement</th><th scope="col">Steady state, RISE / paper</th><th scope="col">Fluctuations, RISE / paper</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">0%</th><td>0.52053 / 0.50 ± 0.12</td><td>+0.00341210 / +0.00430 ± 0.00020</td></tr>
+    <tr><th scope="row">8%</th><td>2.75071 / 2.70 ± 0.14</td><td>+0.00114109 / +0.00150 ± 0.00025</td></tr>
+    <tr><th scope="row">16%</th><td>0.70978 / 0.76 ± 0.09</td><td>−0.00034786 / −0.00040 ± 0.00015</td></tr>
+    <tr><th scope="row">24%</th><td>2.14371 / 2.15 ± 0.12</td><td>−0.00078943 / −0.00080 ± 0.00015</td></tr>
+  </tbody>
+</table></div>
+<p>All four steady-state costs and both safe-branch fluctuations costs agree within reading precision. RISE understates the risky-branch fluctuations costs by 0.00089 and 0.00036 percentage point at 0% and 8%. Raising the fixed requirement from 14% to 16% costs 0.35435% across steady states, 0.04565 percentage point below the 0.40% printed in footnote 36.</p>
+<figure><img src="figs/cddl-figure-2.png" width="1378" height="693" loading="lazy" alt="The steady-state consumption cost is much larger than the fluctuations cost across fixed capital requirements."><figcaption>RISE results for Figure 2. The dot marks threshold policy. Dotted segments flag the 10%–14% range where shocks make the fixed-corner assumption less reliable. Each curve holds the lending corner fixed.</figcaption></figure>
+<p>At baseline volatility the stationary probability that the threshold lies between 10% and 14% is 0.92652, versus 0.927 printed in Section V. Rounded inputs give 0.89626. At the higher risky innovation standard deviation of 0.0015, the reconstructed probability falls to 0.52597. The wider 8%–16% band gives 0.84782 against the 0.865 printed in footnote 31, a gap of 1.72 percentage points. Fluctuations costs remain small relative to steady-state costs in the matched high-volatility cases, consistent with footnote 37.</p>
+
+<h3>Lifetime utility at the safe threshold</h3>
+<p>The printed annual deposit-rate target of 2.76% implies a quarterly discount factor of 0.993216615 under compounding, compared with 0.993 in rounded Table 1. At the common 12% safe point, changing the discount denominator at the original allocation closes 4.67865 of the initial 5.03645 lifetime utility units. Re-solving and matching the remaining calibration targets leaves a gap of 0.37341 above the Figure 1 reading of −151.55.</p>
+<div class="table-wrap"><table>
+  <caption>Welfare-level bridge at the 12% safe requirement. Gaps are RISE minus the Figure 1 reading.</caption>
+  <thead><tr><th scope="col">Inputs and allocation</th><th scope="col">Lifetime utility</th><th scope="col">Change from preceding row</th><th scope="col">Gap from Figure 1</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Rounded Table 1, solved</th><td>−146.51355</td><td>—</td><td>+5.03645</td></tr>
+    <tr><th scope="row">Implied discount factor, original allocation</th><td>−151.19219</td><td>−4.67865</td><td>+0.35781</td></tr>
+    <tr><th scope="row">Implied discount factor, re-solved allocation</th><td>−150.94726</td><td>+0.24493</td><td>+0.60274</td></tr>
+    <tr><th scope="row">Also match the tax and safe-spread targets</th><td>−151.17659</td><td>−0.22932</td><td>+0.37341</td></tr>
+    <tr><th scope="row">Also match the charge-off and risk-deterrence targets</th><td>−151.17659</td><td>0.00000</td><td>+0.37341</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Benchmark technology shocks in Figures 3–4</h3>
+<p>Each response runs for 20 quarters after a positive one-standard-deviation innovation, 0.0068 for final-goods technology and 0.0006 for risky technology. Real quantities are percent deviations from each policy’s steady state. Deposit rates and inflation are quarterly net rates multiplied by 400. Capital requirements are percent levels. The comparison uses published figure readings, with tolerance for tick spacing, line width, and overlapping traces.</p>
+<p>After a final-goods shock the threshold stays at 12% and the annualized deposit rate rises from 2.7319% to 2.8756%. The impact rate reading is 2.875% ± 0.014. Impact output rises 1.037%, 1.036%, and 1.030% at the threshold, fixed 14%, and fixed 10%, against readings of about 0.92% for each. At the threshold, hours and investment rise by 0.533% and 3.901% on impact, above the readings of 0.36% ± 0.035 and 3.35% ± 0.20. By quarter 20, threshold-policy output is up 0.633%, within the reading of 0.64% ± 0.035.</p>
+<figure><img src="figs/cddl-figure-3.png" width="1514" height="1002" loading="lazy" alt="The final-goods shock initially raises the deposit rate while capital requirements stay flat under all three rules."><figcaption>RISE results for Figure 3. Impact is quarter 1. The dashed rate line marks the steady state.</figcaption></figure>
+<p>After a risky-technology shock the threshold rises to 12.4754% and the deposit rate falls to 2.6918%. The corresponding readings are 12.48% ± 0.09 and 2.690% ± 0.012. Output falls 0.0299%, 0.0201 percentage point less than the approximately 0.05% decline reported in Section VI. Hours and investment fall 0.0447% and 0.4126%, versus readings of 0.080% ± 0.013 and 0.53% ± 0.09.</p>
+<p>The shock has no effect under the fixed 14% rule. Under the fixed 10% rule, output and investment rise by 0.049% and 0.346% and consumption falls by 0.046% on impact. The published figure gives increases of 0.053% ± 0.010 and 0.38% ± 0.08 and a decline of 0.045% ± 0.013, respectively. Both fixed rules stay on their assigned sides of the threshold throughout the response.</p>
+<figure><img src="figs/cddl-figure-4.png" width="1532" height="1001" loading="lazy" alt="After a risky-technology shock, threshold policy raises the capital requirement and cuts the deposit rate. Output is flat at fixed 14% and rises at fixed 10%."><figcaption>RISE results for Figure 4.</figcaption></figure>
+<p>Under threshold policy, the deposit rate stabilizes inflation after both benchmark shocks. Annualized inflation stays within 0.0152 percentage point of zero across the two responses, consistent with the nearly flat inflation paths in Figures 3 and 4.</p>
+
+<h3>Monitoring costs and correlated technologies in Figures 5–7</h3>
+<p>With positive monitoring elasticities, both instruments rise on impact after the final-goods shock. Greater elasticity dampens the output response. At elasticity 5, quarter-20 output rises 0.547%, against 0.55% ± 0.04 read from Figure 5. Quarter-20 requirements at elasticities 0, 1, and 5 are 12.0000%, 12.0155%, and 12.0578%, versus readings of 12.000%, 12.015%, and 12.060% with tolerances of 0.010, 0.012, and 0.012 percentage point.</p>
+<figure><img src="figs/cddl-figure-5.png" width="1514" height="1001" loading="lazy" alt="A final-goods shock raises the requirement when monitoring costs respond to safe lending. The deposit-rate increase is smaller at higher monitoring elasticity."><figcaption>RISE results for Figure 5. The curves vary the elasticity of monitoring cost to safe lending.</figcaption></figure>
+<p>After the risky-technology shock the requirement rises and the deposit rate falls at all three elasticities. At elasticity 5, both adjustments are smaller and output falls by 0.0151%, against a 0.01% ± 0.012 decline read from Figure 6. The requirement and rate reach 12.4745% and 2.6980%, against 12.48% ± 0.06 and 2.698% ± 0.008. At zero elasticity, these paths agree to numerical precision with the RISE benchmark paths. At positive elasticities, the capital requirement still rises to deter risky lending and the rate still falls to cushion the contraction.</p>
+<figure><img src="figs/cddl-figure-6.png" width="1543" height="1001" loading="lazy" alt="Higher monitoring elasticity reduces the output decline and rate cut following a risky-technology shock. The requirement paths nearly overlap."><figcaption>RISE results for Figure 6.</figcaption></figure>
+<p>Both instruments rise on impact after the risky-technology shock at all three correlations. As the correlation rises, output and the deposit rate rise more on impact and the capital requirement rises less. The three requirement levels are within reading precision. Deposit rates exceed their reading intervals, and the output increase at each of the two higher correlations falls short.</p>
+<div class="table-wrap"><table>
+  <caption>RISE and Figure 7 readings at impact. Output reading tolerances by row are ±0.013, ±0.015, and ±0.015 percentage point. The tolerances are ±0.014 for the deposit rate and ±0.04 for the capital requirement.</caption>
+  <thead><tr><th scope="col">Correlation</th><th scope="col">Output (%)</th><th scope="col">Deposit rate (%)</th><th scope="col">Capital requirement (%)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">0.25</th><td>0.0212 / 0.024</td><td>2.7651 / 2.75</td><td>12.3565 / 12.36</td></tr>
+    <tr><th scope="row">0.50</th><td>0.0723 / 0.10</td><td>2.8384 / 2.82</td><td>12.2377 / 12.25</td></tr>
+    <tr><th scope="row">0.75</th><td>0.1234 / 0.175</td><td>2.9117 / 2.88</td><td>12.1188 / 12.12</td></tr>
+  </tbody>
+</table></div>
+<figure><img src="figs/cddl-figure-7.png" width="1525" height="1001" loading="lazy" alt="Output, the deposit rate, and the capital requirement rise on impact at each positive technology correlation."><figcaption>RISE results for Figure 7. The correlations are between safe and risky technology innovations.</figcaption></figure>
+
+<h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
 <ol>
-  <li data-claim="CDDL-W1">The exercise imposes the safe branch and starts at the paper’s 12% switching threshold. It leaves the threshold itself, the risky branch, and the welfare comparison across branches unresolved.</li>
-  <li data-claim="CDDL-W2">The comparison with Figure 1 uses the printed curves. The joint policy optimum, the steady-state and fluctuations components of welfare cost in Figure 2, and the dynamic responses fall outside this exercise.</li>
+  <li>Rounded Table 1 inputs change the location of the switching threshold, and the calibration reconstruction and its effects on the threshold probability and lifetime utility are reported above.</li>
+  <li>The authors’ archive lists numerical files, whose contents were unavailable for checking full-precision inputs or using stored curves in place of figure readings.</li>
+  <li>The multiplier check covers the benchmark shocks, and its sign under larger disturbances remains unresolved.</li>
+  <li>Section VII.B leaves the safe process’s persistence, innovation scale, and shock ordering unspecified, so the replication uses persistence 0.905 and innovation standard deviation 0.0006 for both technologies and orders the risky innovation first, allowing the safe technology to respond on impact.</li>
+  <li>The coverage limits are stated in <a href="#scope">What is implemented</a>.</li>
 </ol>
-</main>
-<footer>
-  <p>Junior Maih</p>
-</footer>
-</div>
-</body>
-</html>
+</main><footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
