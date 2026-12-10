@@ -1,109 +1,170 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monetary policy in the euro area: Active or passive? (Albonico, Ascari and Haque, 2025): replication with RISE</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="name"><a href="../">Junior Maih</a></p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Monetary policy in the euro area: Active or passive?: replication with RISE</title><link rel="stylesheet" href="style.css"><style>pre{overflow:auto;padding:1rem;background:#f5f5f3;font-size:.84rem}td,th{vertical-align:top}.prose-table{table-layout:fixed;width:100%;min-width:38rem}.prose-table td,.prose-table th{text-align:left;white-space:normal;overflow-wrap:break-word}.prose-table th:first-child{width:25%} .equation{overflow:auto;padding:.5rem 0;font-family:Georgia,serif}</style></head><body><div class="wrap"><header>
+  <p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p>
   <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
 </header>
 
 <nav>
-  <a href="../#about">About</a>
-  <a href="../#rise">RISE</a>
-  <a href="index.html">Replications</a>
-  <a href="../#teaching">Invited teaching</a>
-  <a href="../#publications">Publications</a>
-  <a href="../#papers">Working papers</a>
-  <a href="../#talks">Talks</a>
-</nav>
+  <a href="https://jmaih.github.io/#about">About</a>
+  <a href="https://jmaih.github.io/#rise">RISE</a>
+  <a href="https://jmaih.github.io/replications/">Replications</a>
+  <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
+  <a href="https://jmaih.github.io/#publications">Publications</a>
+  <a href="https://jmaih.github.io/#papers">Working papers</a>
+  <a href="https://jmaih.github.io/#talks">Talks</a>
+</nav><main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p><h1 class="page-title">Monetary policy in the euro area: Active or passive?</h1><p class="citation">Albonico, A., G. Ascari, and Q. Haque (2025). <i>European Economic Review</i> 177, 105050. <a href="https://doi.org/10.1016/j.euroecorev.2025.105050">Published paper</a>.</p>
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>The paper concludes that euro area monetary policy was active enough to rule out self-fulfilling inflation; unrestricted indeterminacy fits the baseline data best, but the paper shows this is fragile.</li>
+<li>RISE's baseline comparisons differ from the authors' stored log posteriors by at most <span class="key">2.1 &times; 10<sup>&minus;6</sup></span> log units. The searches gain less than 10<sup>&minus;5</sup> log units over the Table 1 evaluations.</li>
+<li>Risk-premium and monetary shocks explain <span class="key">72%</span> and <span class="key">50%</span> of headline-inflation variance under the two indeterminate models in RISE, against 74% and 51% in the paper.</li>
+<li>One RISE model per specification handles the three known 2020 volatility regimes. One determinacy run averaged <span class="key">0.68 seconds</span> per reported evaluation, including optimizer overhead.</li>
+</ul></div>
 
-<main>
-<p class="crumb"><a href="index.html">Replications</a></p>
-<h1 class="page-title">Monetary policy in the euro area: Active or passive?</h1>
-<p class="citation">Albonico, A., G. Ascari and Q. Haque (2025). Monetary policy in the euro area: Active or passive? <i>European Economic Review</i> 177, 105050.</p>
+<section id="part-1"><h2>1. The problem the paper solves</h2>
+<p>Did the European Central Bank respond strongly enough to inflation, from 1999 to mid-2023, to rule out self-fulfilling expectations? The paper estimates a euro area model under active and passive policy.</p></section>
 
-<h2>What the paper is about</h2>
-<p>The paper asks whether the European Central Bank responded strongly enough to inflation to prevent self-fulfilling inflation expectations from the introduction of the euro to mid-2023. The authors estimate a medium-scale New Keynesian model with energy and international trade. Active policy produces a unique stable equilibrium (determinacy); passive policy permits multiple equilibria (indeterminacy). Under indeterminacy, a sunspot shock captures expectations unrelated to fundamentals, with correlations with fundamental shocks either estimated or set to zero.</p>
-<p>Although indeterminacy sometimes fits the data better, the paper finds that this advantage is fragile and sensitive to technical assumptions. Inflation responses under indeterminacy conflict with standard theory and external empirical evidence, while the determinacy model aligns with both, especially for monetary policy shocks. The authors conclude that euro area monetary policy has been sufficiently active to stabilize inflation and prevent self-fulfilling inflationary expectations.</p>
+<section id="part-2"><h2>2. Why it matters</h2>
+<p>A passive rule lets expectations unrelated to fundamentals move inflation and activity. The paper asks whether statistical support for passivity survives other treatments of expectations and a comparison with independently identified policy shocks.</p></section>
 
-<h2>What is replicated</h2>
-<p>The paper estimates a medium-scale model of the euro area on data from 1999Q1 to 2023Q2, under determinacy and under indeterminacy, with and without correlation between the sunspot shock and the fundamental shocks. RISE evaluates the three baseline models at the authors' posterior modes and means, without re-estimating them:</p>
+<section id="part-3"><h2>3. How the paper solves it</h2>
+<p>A medium-scale New Keynesian model with energy imports, sticky prices and real wage rigidity is estimated by Bayesian methods on 1999Q1&ndash;2023Q2. Both indeterminate baselines add an auxiliary equation for the core-inflation forecast error, with sunspot correlations free or fixed to zero. Higher volatility in 2020Q1&ndash;Q3 is modeled with fixed scales.</p></section>
+
+<section id="part-4"><h2>4. The results</h2>
+<ol>
+<li>Full-sample indeterminacy leads only with core or headline inflation forecast errors and free correlations (paper Tables 2&ndash;3; baseline Table 3).</li>
+<li>The baseline ranking survives alternative rates and passive fiscal variants, with shorter-sample exceptions (paper Table 5; fiscal Table 3b).</li>
+<li>Under zero correlations, core inflation cannot jump on impact after fundamental shocks (Table 4).</li>
+<li>A sunspot shock raises output and inflation, like a demand shock (Exhibit 1, Table 4).</li>
+<li>After a monetary tightening, inflation falls under determinacy and rises under indeterminacy (Exhibit 4, Table 4).</li>
+<li>Under indeterminacy, inflation rises after positive supply and negative demand shocks, contradicting standard theory (Exhibits 2, 3, 5).</li>
+<li>Inflation variance is mainly supply-driven under determinacy and demand-driven under indeterminacy (Table 5).</li>
+<li>Monthly local projections show output and inflation falling after tightening, as under determinacy (paper Figure 7; Exhibit 4).</li>
+<li>The output gap differs across specifications (Exhibit 7).</li>
+<li>Policy was active enough to prevent self-fulfilling inflation expectations (paper Sections 4.4&ndash;6; Exhibit 4, Table 4).</li>
+</ol></section>
+
+<section id="part-5"><h2>5. How RISE implements the paper</h2>
 <ul>
-<li>the log posterior at the three posterior modes;</li>
-<li>the impulse responses of Figures 1&ndash;6 (sunspot, technology, risk premium, monetary policy, labor supply and energy price shocks), at the posterior mean;</li>
-<li>the smoothed natural real rate and output gap of Online Appendix Figures B.1&ndash;B.2, at the posterior mean.</li>
+<li>The three baseline models, priors and data enter RISE once, with the paper's linear auxiliary-equation method.</li>
+<li>The published 2020 volatility dates are known regimes, filtered with RISE's known-regime filter.</li>
+<li>RISE searches for posterior modes and checks curvature at the returned points.</li>
+<li>RISE computes variance shares from squared impulse responses and uses its smoother for the natural rate and output gap.</li>
 </ul>
-<p>The higher shock volatility of 2020Q1&ndash;2020Q3 is treated in RISE as a sequence of regimes with known dates. The other specifications of Table 2, Table 5 and the local projections of Figure 7 are not covered.</p>
+<pre><code>m = dsge_model('EuroArea_DET_rs');
+m = set(m,'parameters',p,'estim_priors',priors,'data',db, ...
+    'solve_linear',true,'kf_user_algo', ...
+    {@rise.engine.filtering.myKnownRegimesFilter,regimes});
+[m,~,post] = estimate(m,'estim_hessian_type','none');
+[m,H,issue] = hessian(m,'estim_hessian_checkpoint','ck.mat');
+responses = irf(m,'irf_periods',20);
+smoothed = filter(m);</code></pre></section>
 
-<h2>RISE results</h2>
+<section id="part-6"><h2>6. What is implemented</h2>
+<p>The three baseline implementations match the released models' policy, observation and auxiliary forecast-error equations, with posterior comparisons in Table 1.</p>
+<div class="table-wrap"><table class="data-table"><caption>Coverage.</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Paper</th><th scope="col">RISE</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Baseline log posterior</th><td>stored mode files</td><td>Table 1</td><td>computed</td></tr>
+<tr><th scope="row">Posterior modes and curvature</th><td>Table 3</td><td>Table 2</td><td>searches completed, curvature unstable</td></tr>
+<tr><th scope="row">Posterior sampling, posterior means and marginal densities</th><td>Table 3</td><td>Table 3</td><td>not computed (no posterior sampling; Laplace needs the curvature)</td></tr>
+<tr><th scope="row">Responses</th><td>Figures 1&ndash;6</td><td>Exhibits 1&ndash;6, Table 4</td><td>computed at posterior means</td></tr>
+<tr><th scope="row">Variance decomposition</th><td>Table 4</td><td>Table 5</td><td>computed at posterior means</td></tr>
+<tr><th scope="row">Natural rate and output gap</th><td>Online Appendix B.1&ndash;B.2</td><td>Exhibit 7</td><td>computed</td></tr>
+<tr><th scope="row">Fiscal variants at stored modes</th><td>Paper Table 5</td><td>Part 7 fiscal comparison</td><td>Three log posteriors agree within 9.4 &times; 10<sup>&minus;6</sup> log units. The stored active-monetary, passive-fiscal point has no unique stable solution.</td></tr>
+<tr><th scope="row">Forecast-error alternatives; other robustness</th><td>Tables 2, 5; Appendix C</td><td>&mdash;</td><td>not computed</td></tr>
+<tr><th scope="row">Local projections</th><td>Figure 7</td><td>&mdash;</td><td>not computed</td></tr>
+</tbody></table></div></section>
 
-<p>Each row evaluates one baseline specification at the authors' posterior mode. The columns compare minus the log posterior in the authors' files with RISE and report the absolute difference in log units. A smaller score means higher posterior density at that parameter vector. The near equality checks reproduction of each stored objective value; the paper's model comparison uses marginal data densities.</p>
-<div class="table-wrap">
-<table>
-<caption>Minus the log posterior at the posterior mode, in log units.</caption>
-<thead>
-<tr><th scope="col">Model</th><th scope="col">Authors' replication files</th><th scope="col">RISE</th><th scope="col">Absolute difference</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Determinacy</th><td>970.0664</td><td>970.0664</td><td>2.0 &times; 10<sup>&minus;6</sup></td></tr>
-<tr><th scope="row">Indeterminacy, unrestricted correlations</th><td>936.7275</td><td>936.7275</td><td>7.9 &times; 10<sup>&minus;9</sup></td></tr>
-<tr><th scope="row">Indeterminacy, restricted correlations</th><td>973.9917</td><td>973.9917</td><td>7.6 &times; 10<sup>&minus;7</sup></td></tr>
-</tbody>
-</table>
-</div>
+<section id="part-7"><h2>7. The implementation and the evidence</h2>
+<div class="table-wrap"><table class="data-table"><caption>Settings.</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Sample</th><td>1999Q1&ndash;2023Q2, 98 quarters, the authors' released data (12 observables)</td></tr>
+<tr><th scope="row">2020 volatility</th><td>scale 1 in normal quarters; regimes 2&ndash;4 at observations 85&ndash;87, scales 3.34, 5.26, 4.71</td></tr>
+<tr><th scope="row">Priors</th><td>the authors' baseline priors (Table 1); 45, 54 and 46 estimated parameters</td></tr>
+<tr><th scope="row">Search</th><td>Starts at the authors' modes. Each interior-point call specifies 150 seconds. The chain stops at a positive flag, two consecutive absolute log-posterior changes of at most 10<sup>&minus;4</sup>, or the configured run limit.</td></tr>
+<tr><th scope="row">Responses</th><td>one standard deviation at normal volatility, 20 quarters; activity in percent deviations, rates and inflation in quarterly percentage points</td></tr>
+<tr><th scope="row">Exhibit parameters</th><td>the authors' posterior means; responses, variance shares and smoothed series come from an earlier RISE version, whose maximum differences from the current version at the authors' modes are 6.54 &times; 10<sup>&minus;13</sup> (responses) and 5.04 &times; 10<sup>&minus;12</sup> (smoothed series)</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE uses the authors' 98 quarters of data and the published volatility scales unchanged.</p>
 
-<p>A one-standard-deviation contractionary monetary policy shock is followed for 20 quarters, with impact in quarter 1, at each model's posterior mean parameters and normal shock volatility. Red solid lines show determinacy, blue dashed lines unrestricted indeterminacy, and black dash-dotted lines restricted indeterminacy. The first five panels show real activity and wages, the middle-right panel the policy rate, and the bottom row the three inflation measures. Under determinacy, output and inflation initially fall together. Under indeterminacy, inflation rises despite the contraction in activity, reflecting the self-fulfilling expectations emphasized in the paper.</p>
-<figure>
-<img src="figs/aah_fig4_monetary_policy_shock.png" alt="RISE impulse responses to a one standard deviation monetary policy shock under determinacy and under indeterminacy with unrestricted and restricted correlations: output, hours, investment, consumption, real wage, policy rate, and headline, core and GDP deflator inflation." width="1369" height="1008">
-<figcaption>Responses to a one standard deviation monetary policy shock at the posterior mean, 20 quarters. Real variables: percent deviations from steady state; policy rate and inflation: percentage-point deviations at quarterly rates. Compare with Figure 4 of the paper.</figcaption>
-</figure>
+<div class="table-wrap"><table class="data-table"><caption>Table 1. Minus log posterior (log units). Evaluations start at the authors' modes. For unrestricted indeterminacy, RISE reports a nearby accepted point.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Authors' stored value</th><th scope="col">RISE</th><th scope="col">Absolute gap</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Determinacy</th><td>970.0664</td><td>970.0664</td><td>2.04 &times; 10<sup>&minus;6</sup></td></tr>
+<tr class="best"><th scope="row">Indeterminacy, unrestricted</th><td>936.7275</td><td>936.7275</td><td>7.51 &times; 10<sup>&minus;8</sup></td></tr>
+<tr class="best"><th scope="row">Indeterminacy, restricted</th><td>973.9917</td><td>973.9917</td><td>7.59 &times; 10<sup>&minus;7</sup></td></tr>
+</tbody></table></div>
+<p class="takeaway">The largest absolute log-posterior gap is 2.04 &times; 10<sup>&minus;6</sup> log units.</p>
 
-<p>A one-standard-deviation positive sunspot shock is followed for 20 quarters, with impact in quarter 1, at the posterior mean parameters and normal shock volatility. Blue dashed lines show unrestricted indeterminacy; black dash-dotted lines show restricted indeterminacy. The panels show the same nine variables as above, in the same units. The shock raises output and inflation, behaving like a positive demand or sentiment shock in the paper. Determinacy has no sunspot shock.</p>
-<figure>
-<img src="figs/aah_fig1_sunspot_shock.png" alt="RISE impulse responses to a one standard deviation sunspot shock under indeterminacy with unrestricted and restricted correlations." width="1364" height="1008">
-<figcaption>Responses to a one standard deviation sunspot shock at the posterior mean, 20 quarters. Real variables: percent deviations from steady state; policy rate and inflation: percentage-point deviations at quarterly rates. Compare with Figure 1 of the paper.</figcaption>
-</figure>
+<div class="table-wrap"><table class="data-table"><caption>Table 2. RISE mode searches from the authors' modes, and RISE curvature. First-order measure at the final search's last iterate.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Search status</th><th scope="col">Last optimizer first-order measure</th><th scope="col">Log posterior (gain over Table 1 evaluation)</th><th scope="col">&phi;<sub>&pi;</sub> (paper's Table 3 mean)</th><th scope="col">Curvature</th><th scope="col">Laplace density</th></tr></thead><tbody>
+<tr><th scope="row">Determinacy</th><td>step below tolerance (flag 2)</td><td>8.1 &times; 10<sup>&minus;3</sup></td><td>&minus;970.066416 (+7.8 &times; 10<sup>&minus;6</sup>)</td><td>1.42 (1.59)</td><td>unstable for &phi;<sub>gy</sub>, near its 0.01 bound</td><td>not available</td></tr>
+<tr><th scope="row">Indeterminacy, unrestricted</th><td>step below tolerance (flag 2)</td><td>6.6 &times; 10<sup>27</sup></td><td>&minus;936.727461 (below 10<sup>&minus;9</sup>)</td><td>0.76 (0.58)</td><td>unstable for &phi;<sub>gy</sub> near its 0.01 bound; no admissible step for the eight sunspot correlations</td><td>not available</td></tr>
+<tr><th scope="row">Indeterminacy, restricted</th><td>time limit (flag &minus;1), three chained searches</td><td>1.19</td><td>&minus;973.991651 (+3.5 &times; 10<sup>&minus;6</sup>)</td><td>0.86 (0.78)</td><td>unstable for &phi;<sub>gy</sub>, near its 0.01 bound</td><td>not available</td></tr>
+</tbody></table></div>
+<p class="takeaway">The searches gain less than 10<sup>&minus;5</sup> log units over the Table 1 evaluations. Curvature is unstable near the 0.01 lower bound.</p>
 
-<p>This exercise smooths the full 1999Q1&ndash;2023Q2 sample at the posterior mean parameters. The left panel shows the natural real rate implied by flexible prices and wages; the right shows actual output relative to that model's natural output. Red solid, blue dashed, and black dash-dotted lines identify determinacy, unrestricted indeterminacy, and restricted indeterminacy. The natural rate turns negative after the financial crisis, and the determinacy output gap lies below the indeterminacy estimates. The appendix explains that differences across the natural allocations reflect separately estimated parameters and fundamental shocks.</p>
-<figure>
-<img src="figs/aah_figB_smoothed.png" alt="RISE smoothed natural real rate and output gap, 1999Q1 to 2023Q2, for the three models." width="1353" height="482">
-<figcaption>Smoothed natural real rate (percent per quarter) and output gap (percent deviation from natural output), 1999Q1&ndash;2023Q2, at the posterior mean. Compare with Online Appendix Figures B.1&ndash;B.2 of the paper.</figcaption>
-</figure>
+<div class="table-wrap"><table class="data-table"><caption>Table 3. Log marginal data densities.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Paper, Table 3 (posterior sampling)</th><th scope="col">Laplace at the authors' stored mode and Hessian</th><th scope="col">RISE Laplace at the search endpoints</th></tr></thead><tbody>
+<tr><th scope="row">Determinacy</th><td>&minus;1068.3</td><td>&minus;1070.3774</td><td>Unavailable (Table 2)</td></tr>
+<tr class="best"><th scope="row">Indeterminacy, unrestricted</th><td>&minus;1050.5</td><td>&minus;1070.7549</td><td>Unavailable (Table 2)</td></tr>
+<tr><th scope="row">Indeterminacy, restricted</th><td>&minus;1073.0</td><td>&minus;1074.1676</td><td>Unavailable (Table 2)</td></tr>
+</tbody></table></div>
+<p class="takeaway">The published densities put unrestricted indeterminacy 17.8 log units ahead of determinacy. Laplace values at the stored modes rank determinacy first.</p>
 
-<h2>How closely the results match</h2>
-<ul>
-<li>Log posterior: RISE matches the values in the authors' replication files to within 2.1 &times; 10<sup>&minus;6</sup> at all three posterior modes. This one number is a joint check on the model, the data, the priors, the treatment of 2020 and the correlated sunspot.</li>
-<li>Smoothed series: the largest absolute difference from the smoothed series in the authors' replication files is 1.2 &times; 10<sup>&minus;5</sup> under determinacy and below 10<sup>&minus;7</sup> under indeterminacy.</li>
-<li>Impulse responses: across the 120 to 130 responses of each model, the median difference from the posterior-mean responses in the authors' replication files is 2.1 percent of the response's peak under determinacy, 2.8 percent under unrestricted correlations and 2.6 percent under restricted correlations.</li>
-</ul>
+<div class="table-wrap"><table class="data-table"><caption>Table 3b. Fiscal variants at the authors' stored modes. RISE evaluations use an earlier version.</caption>
+<thead><tr><th scope="col">Fiscal specification</th><th scope="col">Authors' stored minus log posterior</th><th scope="col">Absolute RISE gap (log units)</th><th scope="col">Paper log marginal data density (Table 5)</th></tr></thead><tbody>
+<tr><th scope="row">Passive monetary, active fiscal (determinacy)</th><td>973.5858</td><td>2.6 &times; 10<sup>&minus;7</sup></td><td>&minus;1076.1</td></tr>
+<tr><th scope="row">Indeterminacy, unrestricted</th><td>934.0840</td><td>9.3 &times; 10<sup>&minus;6</sup></td><td>&minus;1051.5</td></tr>
+<tr><th scope="row">Indeterminacy, restricted</th><td>970.8790</td><td>4.5 &times; 10<sup>&minus;8</sup></td><td>&minus;1074.7</td></tr>
+<tr><th scope="row">Active monetary, passive fiscal (determinacy)</th><td>962.6908</td><td>no unique stable solution</td><td>&minus;1071.0</td></tr>
+</tbody></table></div>
+<p class="takeaway">The stored active-monetary, passive-fiscal mode has &phi;<sub>&pi;</sub> = 0.83, against a posterior mean of 1.27 in the paper's Online Appendix Table C.7.</p>
 
-<h2>Differences from the paper</h2>
-<ul>
-<li>The paper's impulse responses average over posterior draws, while the RISE responses are computed at the posterior mean of the parameters; outside the case below, the largest difference is 13 percent of the response's peak under determinacy, 20 percent under unrestricted correlations and 11 percent under restricted correlations.</li>
-<li>Under unrestricted correlations, the RISE responses to the sunspot shock are larger than in the authors' replication files, by 69 to 80 percent of their peak (inflation on impact: 0.069 against 0.039; Figure 1).</li>
-</ul>
+<figure><img src="figs/aah_fig1_sunspot_shock.png" alt="RISE sunspot responses under both indeterminate specifications"><figcaption>Exhibit 1. Sunspot shock (Figure 1), posterior means. Blue dashed: unrestricted; black dash-dotted: restricted.</figcaption></figure>
+<p class="takeaway">Output and inflation rise on impact in both indeterminate models (output 0.28 and 0.38 percent).</p>
+<figure><img src="figs/aah_fig2.png" alt="RISE responses to a technology shock"><figcaption>Exhibit 2. Technology shock (Figure 2). Red solid: determinacy; blue dashed: unrestricted; black dash-dotted: restricted indeterminacy.</figcaption></figure>
+<p class="takeaway">After a technology shock, inflation initially falls under determinacy. Under restricted indeterminacy it peaks at 0.122 quarterly percentage points, versus the authors' 0.118.</p>
+<figure><img src="figs/aah_fig3.png" alt="RISE responses to a risk premium shock"><figcaption>Exhibit 3. Risk-premium shock (Figure 3). Same line styles.</figcaption></figure>
+<p class="takeaway">A risk-premium shock initially lowers output in all three models. Inflation rises under indeterminacy, reaching 0.204 quarterly percentage points in the restricted case versus the authors' 0.193.</p>
+<figure><img src="figs/aah_fig4_monetary_policy_shock.png" alt="RISE responses to a contractionary monetary policy shock"><figcaption>Exhibit 4. Monetary policy shock (Figure 4). Same line styles.</figcaption></figure>
+<p class="takeaway">Output and inflation fall after tightening in the paper's monthly projections and under RISE determinacy. Restricted inflation rises 0.0163 percentage points in quarter 2.</p>
+<figure><img src="figs/aah_fig5.png" alt="RISE responses to a labor supply shock"><figcaption>Exhibit 5. Labor supply shock (Figure 5). Same line styles.</figcaption></figure>
+<p class="takeaway">A labor-supply shock lowers output in all three models. Inflation falls under indeterminacy and peaks under determinacy at 0.0205 quarterly percentage points, versus the authors' 0.0196.</p>
+<figure><img src="figs/aah_fig6.png" alt="RISE responses to an energy price shock"><figcaption>Exhibit 6. Energy price shock (Figure 6). Same line styles.</figcaption></figure>
+<p class="takeaway">Headline inflation rises 0.32&ndash;0.36 on impact in all three models, while GDP-deflator inflation falls.</p>
 
-</main>
+<div class="table-wrap"><table class="data-table"><caption>Table 4. Impact responses at posterior means, authors&rsquo; posterior averages in parentheses; last column: largest path gap across nine panels.</caption>
+<thead><tr><th scope="col">Shock, model</th><th scope="col">Output (%)</th><th scope="col">Core inflation (quarterly pp)</th><th scope="col">Largest gap (% of authors&rsquo; peak)</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Monetary, determinacy</th><td>&minus;0.4810 (&minus;0.4877)</td><td>&minus;0.0330 (&minus;0.0337)</td><td>4.0</td></tr>
+<tr class="best"><th scope="row">Monetary, unrestricted</th><td>&minus;0.2158 (&minus;0.2171)</td><td>0.0555 (0.0559)</td><td>3.4</td></tr>
+<tr class="best"><th scope="row">Monetary, restricted</th><td>&minus;0.2277 (&minus;0.2355)</td><td>0.0000 (0.0000)</td><td>7.4</td></tr>
+<tr><th scope="row">Sunspot, unrestricted</th><td>0.2783 (0.1605)</td><td>0.0689 (0.0387)</td><td>80.0</td></tr>
+<tr><th scope="row">Sunspot, restricted</th><td>0.3841 (0.3933)</td><td>0.2282 (0.2276)</td><td>5.4</td></tr>
+<tr><th scope="row">Technology, determinacy / unrestricted / restricted</th><td>0.4932 / 0.4793 / 0.7095</td><td>&minus;0.0249 / &minus;0.0377 / 0.0000</td><td>4.9 / 5.6 / 6.4</td></tr>
+<tr><th scope="row">Risk premium, same order</th><td>&minus;0.6966 / &minus;0.3564 / &minus;0.2430</td><td>&minus;0.0683 / 0.0639 / 0.0000</td><td>1.9 / 7.2 / 6.5</td></tr>
+<tr><th scope="row">Labor supply, same order</th><td>&minus;0.2333 / &minus;0.3883 / &minus;0.3242</td><td>0.0137 / &minus;0.0253 / 0.0000</td><td>5.4 / 7.5 / 10.7</td></tr>
+<tr><th scope="row">Energy price, same order</th><td>&minus;0.1646 / 0.0119 / &minus;0.2047</td><td>0.0061 / 0.0483 / 0.0000</td><td>7.7 / 3.5 / 2.7</td></tr>
+</tbody></table></div>
+<p class="takeaway">Restricted core inflation stays at zero on impact after every fundamental shock. An unrestricted sunspot shock raises core inflation 0.0689 quarterly percentage points on impact versus the authors' 0.0387. The largest sunspot gap across the nine panels reaches 80% of the authors' peak.</p>
 
-<footer>
-  <p>Results computed with RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway &middot; <a href="#" data-email-link>junior.maih [AT] gmail.com</a></p>
-</footer>
+<div class="table-wrap"><table class="data-table"><caption>Table 5. Variance shares (%), paper Table 4 posterior averages and RISE long-run shares at the authors' posterior-mean parameters.</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Risk premium + monetary, inflation (headline / core / deflator): paper</th><th scope="col">Same: RISE</th><th scope="col">Supply shocks (markup, labor supply, technology, energy), headline (paper / RISE)</th><th scope="col">Sunspot, headline (paper / RISE)</th><th scope="col">Demand (risk premium, investment, monetary, government spending, sunspot), output (paper / RISE)</th></tr></thead><tbody>
+<tr><th scope="row">Determinacy</th><td>25.2 / 38.0 / 27.5</td><td>23.5 / 36.7 / 25.8</td><td>74.2 / 76.0</td><td>&mdash;</td><td>39.7 / 40.5</td></tr>
+<tr class="best"><th scope="row">Indeterminacy, unrestricted</th><td>73.7 / 78.1 / 76.0</td><td>72.3 / 77.3 / 74.9</td><td>15.7 / 15.1</td><td>1.3 / 3.6</td><td>20.1 / 19.3</td></tr>
+<tr class="best"><th scope="row">Indeterminacy, restricted</th><td>50.6 / 52.0 / 51.1</td><td>49.5 / 51.0 / 50.1</td><td>39.1 / 39.2</td><td>9.2 / 10.2</td><td>13.7 / 13.9</td></tr>
+</tbody></table></div>
+<p class="takeaway">Both indeterminate models assign a larger inflation share to risk-premium and monetary shocks; the restricted headline share is 49.5% in RISE and 50.6% in the paper.</p>
 
-</div>
-<script>
-  (function () {
-    var addr = ['junior', 'maih'].join('.') + '@' + ['gmail', 'com'].join('.');
-    document.querySelectorAll('[data-email-link]').forEach(function (el) {
-      el.href = 'mailto:' + addr;
-    });
-  })();
-</script>
-</body>
-</html>
+<figure><img src="figs/aah_figB_smoothed.png" alt="RISE smoothed natural real rate and output gap"><figcaption>Exhibit 7. Natural real rate (percent per quarter) and output gap (percent), 1999Q1&ndash;2023Q2. Online Appendix Figures B.1 and B.2(a).</figcaption></figure>
+<p class="takeaway">Natural-rate paths mostly move together, as in the appendix. The unrestricted output gap exceeds determinacy's by 0.94 percentage points initially and 3.05 at the end. The plotted paths match the authors' stored series within 1.02 &times; 10<sup>&minus;5</sup> percentage points.</p></section>
+
+<section id="part-8"><h2>8. Weaknesses and where RISE deviates</h2>
+<ol>
+<li>RISE finds unstable curvature near the 0.01 lower bound of the output-growth response in all three specifications.</li>
+<li>With a shock-correlation determinant of 1.8 &times; 10<sup>&minus;11</sup>, RISE found no admissible step for any sunspot correlation.</li>
+<li>No first-order measure reaches 10<sup>&minus;7</sup>, so the search endpoints are not certified modes.</li>
+<li>Responses and variance shares use posterior-mean parameters, not averages over draws (Tables 4 and 5).</li>
+<li>The paper's Table 4 states no horizon; Table 5 compares it with RISE's unconditional (infinite-horizon) shares.</li>
+<li>The published densities rest on posterior sampling, which is not run here.</li>
+<li>See Part 6 for the estimation scope.</li>
+</ol></section>
+<footer><p>RISE (Maih, 2015).</p></footer></main></div></body></html>
