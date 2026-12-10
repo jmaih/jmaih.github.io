@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Nuño, Renner and Scheidegger (2024): replication with RISE</title><link rel="stylesheet" href="style.css">
+<style>
+/* Report style for replication pages (key findings, takeaways, highlighted rows). */
+  .keybox {
+    background: #e8f1fa;
+    border: 1px solid #003e74;
+    border-radius: 4px;
+    padding: 0.6rem 1rem 0.4rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .keybox h2 { margin: 0 0 0.3rem; font-size: 1.05rem; color: #003e74; border: 0; }
+  .keybox ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+  .key { color: #d6600c; font-weight: bold; }
+  .takeaway {
+    background: #fef2e0;
+    border-left: 4px solid #d6600c;
+    padding: 0.35rem 0.8rem;
+    margin: 0.6rem 0 1.4rem;
+  }
+  table thead th { background: #003e74; color: #ffffff; }
+  tr.best > * { background: #fef2e0; font-weight: bold; }
+  .text-table td {
+    text-align: left;
+    white-space: normal;
+  }
+  #coverage-table td:last-child {
+    min-width: 14rem;
+    text-align: left;
+    white-space: normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    .keybox { background: #16283a; border-color: #7fb3d3; }
+    .keybox h2 { color: #7fb3d3; }
+    .key { color: #f0a060; }
+    .takeaway { background: #2e2416; border-left-color: #f0a060; }
+    table thead th { background: #1f4e79; }
+    tr.best > * { background: #2e2416; }
+  }
+</style></head>
+<body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<nav><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
+<main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+<h1 class="page-title">Nuño, Renner and Scheidegger (2024): monetary policy with persistent supply shocks</h1>
+<p class="citation">Nuño, G., P. Renner, and S. Scheidegger (2024). <i>Monetary Policy with Persistent Supply Shocks.</i> <a href="https://ideas.repec.org/p/cpr/ceprdp/19678.html">CEPR Discussion Paper 19678</a>. This page concerns the version dated October 30, 2024.</p>
+
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>RISE solves the model by perturbation: building and solving the order-two commitment model took <span class="key">33 seconds</span>, with no neural networks to train, unlike the paper&rsquo;s global method.</li>
+<li>Without the bound, displayed steady-state gaps reach <span class="key">0.06</span> percentage point under the order-two fixed-intercept Taylor rule and order-three commitment. Order-two commitment impact inflation is <span class="key">1.87%</span> versus about 1.9% in the paper.</li>
+<li>Over 10,000 simulated quarters, annualized RISE inflation averages <span class="key">+1.83%</span> entering bad times and <span class="key">&minus;1.54%</span> leaving. Prices trend up, as in the paper&rsquo;s Figure 12.</li>
+<li>Three lower-bound results differ: adding the bound lowers normal-times Taylor-rule inflation (paper: raises it), commitment shows no preemptive easing at order two, and the bound adds about <span class="key">1.5%</span> to the 20-quarter price rise (paper: about 9%).</li>
+</ul></div>
+
+<h2 id="problem">1. The problem the paper solves</h2>
+<p>Standard policy advice assumes supply shocks that fade within quarters. The paper asks what survives when costs stay high for years. It compares a fixed-intercept Taylor rule, discretion and commitment, with and without a lower bound on the nominal rate.</p>
+
+<h2 id="importance">2. Why it matters</h2>
+<p>Frameworks anchor a rule&rsquo;s intercept on the natural rate and, under commitment, return the price level to its path. A regime that moves the natural rate biases a fixed intercept, with a sign that depends on the regime. Section 4.2 links this to the post-pandemic rise in inflation expectations and natural-rate estimates.</p>
+
+<h2 id="method">3. How the paper solves it</h2>
+<p>The cost-push wedge follows a two-state Markov chain in a nonlinear New Keynesian model. Normal times average 48 quarters and bad times 24, with flexible-price consumption about 5.5 log points below efficient in bad times. The authors solve globally with deep equilibrium nets and find each stochastic steady state with zero innovations and the regime held fixed.</p>
+
+<h2 id="results">4. The results</h2>
+<ol>
+<li>A fixed-intercept Taylor rule misses its target: inflation &minus;0.9% in normal times, 1.6% in bad times (<a href="#taylor">Table 2</a>).</li>
+<li>The regime-contingent rule brings steady-state inflation to target in both regimes (<a href="#taylor">Table 2</a>).</li>
+<li>Under discretion, an inflation bias of 2.6% appears only in bad times (<a href="#discretion">Table 3</a>).</li>
+<li>Under commitment, prices return after a temporary shock and stay higher after a regime switch (<a href="#other">Figure 7</a>, <a href="#commitment">Figure 8</a>).</li>
+<li>Price rises on entering bad times exceed the falls on leaving them, so prices trend up (<a href="#trend">Figure 12</a>).</li>
+<li>Under commitment, a lower bound brings preemptive easing, limits the initial cut and raises prices further (<a href="#bound">Table 4, Figure 11</a>).</li>
+</ol>
+
+<h2 id="rise">5. How RISE implements the paper</h2>
+<ul>
+<li>RISE uses native Markov-switching perturbation (Chang, Maih and Tan, 2021) at orders 1&ndash;3 for comparison with the paper&rsquo;s global solution. Order one incorporates expected switches.</li>
+<li>The user writes the objective and the private-sector conditions; RISE derives the commitment and discretion conditions. The lower bound is an instrument constraint under optimal policy; the Taylor rules apply a zero floor to the prescribed rate.</li>
+<li>Under discretion, RISE at solve order n sets the derivatives of order n+1 of the future policies to zero and reports the whole order-n solution, without pruning; Dennis (2022) obtains a solution accurate to order k by solving at order k+1 and discarding the terms of order k+1, so his first-order accurate solution corresponds to RISE at order 2 with the quadratic terms dropped.</li>
+</ul>
+<pre tabindex="0" style="overflow-x: auto;"><code>@parameters(pss,2) eta_bar rbar_rule         % regime-specific wedge and intercept
+ETA{t} = eta_bar ;
+@optimization_problem{ @discount = beta,
+    @objective = C{t}^(1-gamma)/(1-gamma) - H{t}^(1+omega)/(1+omega),
+    @instrument = I, @constraint = I{t}>0 }
+m  = dsge_model({'nrs2024','rise_flags',flags,'max_deriv_order',3});
+ms = solve(m,'solve_policy_type','ramsey');       % commitment
+ms = solve(m,'solve_policy_type','discretion');   % discretion</code></pre>
+
+<h2 id="scope">6. What is implemented</h2>
+<p>The model follows the paper&rsquo;s equilibrium equations and reproduces the flexible-price column of Table 2 at the printed precision.</p>
+<div class="table-wrap"><table id="coverage-table"><caption>Coverage. RISE at order 2 unless stated; paper values as printed or read from the figure.</caption><thead><tr><th scope="col">Case</th><th scope="col">Paper exhibit</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Taylor and modified rules, steady states</th><td>Table 2</td><td><a href="#taylor">Tables</a></td><td>Largest displayed gaps: 0.06 point for the fixed rule, 0.08 for the modified rule</td></tr>
+<tr><th scope="row">Flexible-price natural rates</th><td>Table 2</td><td>Closed-form comparison</td><td>RISE 0.04% and 2.74%, versus printed 0.0% and 2.7%</td></tr>
+<tr><th scope="row">Length of bad times</th><td>Figure 4</td><td><a href="#other">Other comparisons</a></td><td>Real rate agrees at 24 quarters; inflation matches Table 2 and equation (20) but differs from panel (a) by about 0.18 point. Unpruned order-two paths diverge at the tested durations of 1&ndash;3 quarters</td></tr>
+<tr><th scope="row">Regime change, Taylor rule</th><td>Figure 3</td><td><a href="#other">Other comparisons</a></td><td>About 32 paper points over quarters 0&ndash;19, versus 32.20 summing annualized RISE inflation</td></tr>
+<tr><th scope="row">Commitment, steady states</th><td>Table 3</td><td><a href="#commitment">Table</a></td><td>Largest displayed gap of 0.06 point (order 3)</td></tr>
+<tr><th scope="row">Regime change, commitment</th><td>Figure 8</td><td><a href="#commitment">Figure</a></td><td>Impact 1.87% against about 1.9%; no deflation</td></tr>
+<tr><th scope="row">Temporary cost-push shock</th><td>Figure 7</td><td><a href="#other">Other comparisons</a></td><td>Commitment price level returns; the rule leaves it higher</td></tr>
+<tr><th scope="row">Price trend under commitment</th><td>Figure 12</td><td><a href="#trend">Figure</a></td><td>Upward trend reproduced; level not comparable (no vertical units, seed not given)</td></tr>
+<tr><th scope="row">Discretion, steady states</th><td>Table 3</td><td><a href="#discretion">Table</a></td><td>Near zero in normal times. In bad times, 3.01% versus 2.6% (order 3)</td></tr>
+<tr><th scope="row">Lower bound, steady states</th><td>Table 4</td><td><a href="#bound">Table</a></td><td>In bad times the gaps reach 0.03 point for the fixed rule, 0.12 for commitment and 0.39 for discretionary inflation. With the bound, normal-times Taylor inflation falls (paper: rises) and commitment is unchanged (paper: preemptive easing)</td></tr>
+<tr><th scope="row">Modified rule with the lower bound</th><td>Table 4</td><td>None</td><td>Not computed: no admissible deterministic steady state in bad times</td></tr>
+<tr><th scope="row">Time at the bound</th><td>Figure 10</td><td><a href="#other">Other comparisons</a></td><td>58% in RISE; no share printed</td></tr>
+<tr><th scope="row">Regime change with the bound</th><td>Figure 11</td><td><a href="#bound">Figure</a></td><td>In both the paper and RISE, the bound lowers inflation on impact and raises it one quarter later. The bound adds about 1.5% to the 20-quarter price rise in RISE and about 9% in the paper.</td></tr>
+<tr><th scope="row">Ergodic distributions, persistence, larger shock; discretion and modified-rule transitions</th><td>Figures 2, 5, 6, 9, 13, 14; Figure 10 beyond the share at zero; Figure 8 (discretion), Figure 3 (modified rule)</td><td>None</td><td>Not compared</td></tr>
+</tbody></table></div>
+
+<h2 id="evidence">7. The implementation and the evidence</h2>
+<div class="table-wrap"><table class="text-table"><caption>Settings. Calibration from Table 1; temporary shocks from Coibion et al. (2012), as in Section 3.1.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Discount factor, risk aversion, inverse Frisch elasticity</th><td>0.9975, 2, 1</td></tr>
+<tr><th scope="row">Substitution elasticity, Calvo probability</th><td>7, 0.75</td></tr>
+<tr><th scope="row">Rule response, inflation target, government spending constant</th><td>2, 0, 0.2</td></tr>
+<tr><th scope="row">Switching probabilities, normal to bad and back</th><td>1/48, 1/24</td></tr>
+<tr><th scope="row">Units</th><td>RISE rates in annualized percent, real rate computed as nominal rate minus contemporaneous inflation, output gap in log percent relative to efficient consumption</td></tr>
+</tbody></table></div>
+<p class="takeaway">The bad-times wedge of 7/6 offsets the labor subsidy.</p>
+
+<h3 id="taylor">The fixed-intercept rule</h3>
+<div class="table-wrap"><table><caption>Table 2: stochastic steady state under the Taylor rule. RISE at order 2; paper values as printed.</caption><thead><tr><th scope="col">Variable</th><th scope="col">Normal times, paper</th><th scope="col">Normal times, RISE</th><th scope="col">Bad times, paper</th><th scope="col">Bad times, RISE</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Inflation</th><td>&minus;0.9</td><td>&minus;0.93</td><td>1.6</td><td>1.61</td></tr>
+<tr><th scope="row">Output gap</th><td>&minus;0.1</td><td>&minus;0.08</td><td>&minus;5.4</td><td>&minus;5.40</td></tr>
+<tr><th scope="row">Real interest rate</th><td>0.1</td><td>0.07</td><td>2.6</td><td>2.62</td></tr>
+<tr><th scope="row">Nominal interest rate</th><td>&minus;0.8</td><td>&minus;0.86</td><td>4.2</td><td>4.23</td></tr></tbody></table></div>
+<p class="takeaway">The largest displayed gap is 0.06 point. The rule misses in the paper&rsquo;s direction.</p>
+<div class="table-wrap"><table><caption>Table 2: stochastic steady state under the modified rule, with a regime-contingent intercept. RISE at order 2; paper values as printed.</caption><thead><tr><th scope="col">Variable</th><th scope="col">Normal times, paper</th><th scope="col">Normal times, RISE</th><th scope="col">Bad times, paper</th><th scope="col">Bad times, RISE</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Inflation</th><td>0.0</td><td>&minus;0.06</td><td>0.0</td><td>0.01</td></tr>
+<tr><th scope="row">Output gap</th><td>0.0</td><td>&minus;0.00</td><td>&minus;5.5</td><td>&minus;5.46</td></tr>
+<tr><th scope="row">Real interest rate</th><td>0.0</td><td>&minus;0.02</td><td>2.7</td><td>2.75</td></tr>
+<tr><th scope="row">Nominal interest rate</th><td>0.0</td><td>&minus;0.08</td><td>2.7</td><td>2.76</td></tr></tbody></table></div>
+<p class="takeaway">The regime-contingent intercept brings inflation within 0.06 point of target in both regimes.</p>
+
+<h3 id="commitment">Commitment without later compensation</h3>
+<div class="table-wrap"><table><caption>Table 3: stochastic steady state under commitment. RISE at order 3; paper values as printed.</caption><thead><tr><th scope="col">Variable</th><th scope="col">Normal times, paper</th><th scope="col">Normal times, RISE</th><th scope="col">Bad times, paper</th><th scope="col">Bad times, RISE</th></tr></thead><tbody>
+<tr><th scope="row">Inflation</th><td>0.0</td><td>&minus;0.00</td><td>0.0</td><td>&minus;0.00</td></tr>
+<tr><th scope="row">Output gap</th><td>0.0</td><td>&minus;0.05</td><td>&minus;5.4</td><td>&minus;5.41</td></tr>
+<tr class="best"><th scope="row">Real interest rate</th><td>0.4</td><td>0.35</td><td>2.2</td><td>2.26</td></tr>
+<tr><th scope="row">Nominal interest rate</th><td>0.4</td><td>0.35</td><td>2.2</td><td>2.25</td></tr></tbody></table></div>
+<p class="takeaway">The largest displayed gap is 0.06 point. The normal-times real rate rises from 0.04% (order one) to 0.35% (order three), toward 0.4%.</p>
+<figure><img src="figs/nrs-regime-change.svg" alt="Inflation, output gap, real rate and price level after a change to bad times, under commitment and under the Taylor rule." loading="lazy"><figcaption>RISE, order 2: change from normal to bad times at quarter 0, zero innovations, from the normal-times stochastic steady state.</figcaption></figure>
+<p class="takeaway">Commitment inflation is below 0.02% by quarter 4; prices rise 0.66% through quarter 19.</p>
+
+<h3 id="trend">The price trend under commitment</h3>
+<figure><img src="figs/nrs-price-level-commitment.png" alt="Two measures of cumulative RISE inflation over 10,000 quarters under commitment." loading="lazy"><figcaption>RISE commitment simulation at order two, 10,000 quarters after 500 burn-in quarters, with stochastic shocks and regime changes.</figcaption></figure>
+<p class="takeaway">Over 135 switches each way, impact inflation averages +1.83% entering bad times and &minus;1.54% leaving. The fitted log price trend is +0.002% per quarter.</p>
+
+<h3 id="discretion">The discretionary inflation bias</h3>
+<div class="table-wrap"><table><caption>Table 3: stochastic steady state under discretion, bad times. RISE at order 3; paper values as printed.</caption><thead><tr><th scope="col">Variable</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Inflation</th><td>2.6</td><td>3.01</td></tr>
+<tr><th scope="row">Output gap</th><td>&minus;5.5</td><td>&minus;5.49</td></tr>
+<tr><th scope="row">Real interest rate</th><td>2.6</td><td>2.53</td></tr>
+<tr><th scope="row">Nominal interest rate</th><td>5.2</td><td>5.53</td></tr></tbody></table></div>
+<p class="takeaway">RISE inflation is 0.05% in normal times at order three. In bad times it exceeds 2.6% by about 0.4 point across orders.</p>
+
+<h3 id="bound">The lower bound</h3>
+<div class="table-wrap"><table><caption>Table 4: stochastic steady state with the lower bound. RISE at order 2; paper values as printed.</caption><thead><tr><th scope="col">Policy and variable</th><th scope="col">Normal times, paper</th><th scope="col">Normal times, RISE</th><th scope="col">Bad times, paper</th><th scope="col">Bad times, RISE</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Taylor rule, inflation</th><td>&minus;0.4</td><td>&minus;1.04</td><td>1.6</td><td>1.61</td></tr>
+<tr><th scope="row">Taylor rule, output gap</th><td>&minus;0.2</td><td>&minus;0.19</td><td>&minus;5.4</td><td>&minus;5.40</td></tr>
+<tr><th scope="row">Taylor rule, real interest rate</th><td>0.6</td><td>1.04</td><td>2.6</td><td>2.62</td></tr>
+<tr><th scope="row">Taylor rule, nominal interest rate</th><td>0.1</td><td>0.00</td><td>4.2</td><td>4.23</td></tr>
+<tr><th scope="row">Commitment, inflation</th><td>0.0</td><td>0.00</td><td>0.0</td><td>0.00</td></tr>
+<tr><th scope="row">Commitment, output gap</th><td>&minus;0.1</td><td>&minus;0.03</td><td>&minus;5.4</td><td>&minus;5.38</td></tr>
+<tr><th scope="row">Commitment, real interest rate</th><td>0.3</td><td>0.28</td><td>2.3</td><td>2.18</td></tr>
+<tr><th scope="row">Commitment, nominal interest rate</th><td>0.3</td><td>0.28</td><td>2.3</td><td>2.18</td></tr>
+<tr><th scope="row">Discretion, inflation</th><td>0.0</td><td>0.05</td><td>2.6</td><td>2.99</td></tr></tbody></table></div>
+<p class="takeaway">In normal times the bound raises the Taylor-rule real rate in both. Inflation rises from &minus;0.9% to &minus;0.4% in the paper and falls from &minus;0.93% to &minus;1.04% in RISE.</p>
+<figure><img src="figs/nrs-lower-bound.svg" alt="Inflation, nominal rate and price level after a change to bad times under commitment, with and without the lower bound." loading="lazy"><figcaption>RISE, order 2, from the normal-times steady state, zero innovations, without the bound (solid) and with it (dashed).</figcaption></figure>
+<p class="takeaway">The real rate on impact is &minus;1.76% with the bound and &minus;7.86% without it. The bound delays nominal tightening.</p>
+
+<h3 id="other">Other comparisons</h3>
+<div class="table-wrap"><table class="text-table"><caption>Paper values read from the figures unless stated. RISE at order 2.</caption><thead><tr><th scope="col">Exhibit and quantity</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead><tbody>
+<tr><th scope="row">Figure 3, Taylor rule: log price level rise over 20 quarters</th><td>About 32 points</td><td>8.03% (32.20 cumulating annualized inflation)</td></tr>
+<tr><th scope="row">Figure 4, 24-quarter bad times: normal-times inflation, real rate</th><td>About &minus;0.75%, 0.07%</td><td>&minus;0.93%, 0.07%</td></tr>
+<tr><th scope="row">Figure 7(d), price-level deviation from the bad-times steady-state path after 100 quarters, commitment and modified rule</th><td>About 0 and 0.33 points. The figure note gives no shock size.</td><td>&minus;0.0001% and 0.085% for a one-standard-deviation shock.</td></tr>
+<tr><th scope="row">Figure 10, Taylor rule with the bound: share of quarters at zero</th><td>At-zero mass in panel (d), discussed in Section 6.1, with no numerical share</td><td>58%</td></tr>
+<tr><th scope="row">Figure 11, inflation one quarter after the switch, with and without the bound</th><td>About 1.1% and 0.5%</td><td>0.72% and 0.54%</td></tr>
+<tr><th scope="row">Figure 11(a), impact inflation, with and without the bound</th><td>About 1.8% and 1.9%</td><td>1.76% and 1.87%</td></tr>
+<tr><th scope="row">Figure 11(d), price rise over quarters 0&ndash;19 from quarter &minus;1, with and without the bound</th><td>About 2.95 and 2.7 on the paper&rsquo;s scale</td><td>0.674% and 0.664% in quarterly log units</td></tr>
+<tr><th scope="row">Tables 3 and 4, commitment real-rate change when the bound is added, normal and bad times</th><td>0.4% to 0.3% and 2.2% to 2.3% (printed)</td><td>Less than 0.0001 point in either regime at order 2</td></tr>
+</tbody></table></div>
+<p class="takeaway">Figure 4(b)&rsquo;s 0.07% implies &minus;0.93% inflation by equation (20), in line with RISE and Table 2.</p>
+
+<h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
+<ol>
+<li>The paper reports no accuracy diagnostics for its global solution, so small gaps remain unattributed.</li>
+<li>Figures 3(d) and 7(d) are consistent with cumulated annualized inflation, roughly four times the quarterly log price changes.</li>
+<li>Figure 12 ends near 70 in unspecified units, versus 20.0 quarterly log percent or 81 cumulated annualized points in RISE.</li>
+<li>Page 17 drops the productivity exponent implied by undistorted equation (18), which RISE uses for the efficient consumption benchmark.</li>
+<li>Section 4.2 gives 48 quarters for bad times; Table 1 and Section 3.1 give 24, which RISE uses.</li>
+<li>Section 6.2 reverses the commitment real-rate directions in Tables 3 and 4 (see Part 6 for coverage limits).</li>
+<li>With normal times lasting about one quarter, Figure 4 shows positive bad-times inflation, versus &minus;0.57% to &minus;0.05% in RISE.</li>
+</ol>
+</main>
+<footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
