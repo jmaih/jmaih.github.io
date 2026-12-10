@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Gross, Klein and Makris (2022): replication with RISE</title><link rel="stylesheet" href="style.css">
+<style>
+/* Report style for replication pages (key findings, takeaways, highlighted rows). */
+  .keybox {
+    background: #e8f1fa;
+    border: 1px solid #003e74;
+    border-radius: 4px;
+    padding: 0.6rem 1rem 0.4rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .keybox h2 { margin: 0 0 0.3rem; font-size: 1.05rem; color: #003e74; border: 0; }
+  .keybox ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+  .key { color: #d6600c; font-weight: bold; }
+  .takeaway {
+    background: #fef2e0;
+    border-left: 4px solid #d6600c;
+    padding: 0.35rem 0.8rem;
+    margin: 0.6rem 0 1.4rem;
+  }
+  table thead th { background: #003e74; color: #ffffff; }
+  tr.best > * { background: #fef2e0; font-weight: bold; }
+  #coverage-table td:last-child {
+    min-width: 14rem;
+    text-align: left;
+    white-space: normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    .keybox { background: #16283a; border-color: #7fb3d3; }
+    .keybox h2 { color: #7fb3d3; }
+    .key { color: #f0a060; }
+    .takeaway { background: #2e2416; border-left-color: #f0a060; }
+    table thead th { background: #1f4e79; }
+    tr.best > * { background: #2e2416; }
+  }
+</style></head>
+<body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<nav><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
+<main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+<h1 class="page-title">Gross, Klein and Makris (2022): dynamic capital tax competition under the source principle</h1>
+<p class="citation">Gross, T., P. Klein, and M. Makris (2022). <i>Dynamic Capital Tax Competition under the Source Principle.</i> American Economic Journal: Macroeconomics 14(3), 365&ndash;410. <a href="https://doi.org/10.1257/mac.20190340">doi:10.1257/mac.20190340</a>. This page concerns the published version.</p>
+
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>With symmetry, noncooperative capital taxes start at <span class="key">38.6 percent</span> and decline toward zero.</li>
+<li>RISE reproduces all <span class="key">19</span> common open-economy rates in Table 1 and <span class="key">37, 37 and 38</span> of 38 open-economy rates in Tables 2, 4 and 3.</li>
+<li>Mobility costs symmetric countries <span class="key">1.192 percent</span> of private consumption in RISE and 1.19 percent in print.</li>
+<li>RISE derives both governments&rsquo; first-order conditions from the model and objectives the user writes.</li>
+</ul></div>
+
+<h2 id="problem">1. The problem the paper solves</h2>
+<p>When capital is taxed where it is employed and moves freely, a higher capital tax drives capital abroad. Which capital tax paths do noncooperating governments choose when savings respond to taxes? The paper compares them with the closed economy and with coordination.</p>
+
+<h2 id="importance">2. Why it matters</h2>
+<p>The usual case for coordination is fiscal: a higher tax abroad widens the home tax base. The paper adds a savings channel: a higher capital tax lowers the return to saving and the future world capital stock.</p>
+
+<h2 id="method">3. How the paper solves it</h2>
+<p>Two governments choose labor and capital taxes, spending and debt under commitment, from a steady state without capital mobility. Each takes the other&rsquo;s policies as given and faces only its own budget. Stacked transition paths are solved by Gauss&ndash;Newton to a maximum residual of 10<sup>&minus;6</sup>.</p>
+
+<h2 id="results">4. The results</h2>
+<ol>
+<li><a href="#taxes">Symmetric open-economy capital taxes start at 38.6 percent and fall to 2.2 percent by year 30.</a></li>
+<li><a href="#capital-tax-figure">Under symmetry and equal weights, coordinated capital taxes start above noncooperative taxes, fall below them, and converge to zero.</a></li>
+<li><a href="#externality">The net externality starts positive and converges to zero as the savings effect offsets the fiscal effect.</a></li>
+<li><a href="#asymmetric">Home taxes start below foreign rates with higher home assets or zero home debt, and above with twice the population.</a></li>
+<li><a href="#fiscal">Under symmetry, mobility lowers discounted spending and capital taxes&rsquo; revenue share and costs 1.19 percent of private consumption.</a></li>
+<li><a href="#coordination">With unequal initial assets or debt, coordinated capital taxes are nearly equal and labor taxes differ.</a></li>
+<li><a href="#uk-europe-results">With mobility, UK capital taxes start above continental Europe&rsquo;s. Welfare changes by +0.07% and &minus;2.20%, respectively.</a></li>
+<li><a href="#appendix-b">Parameter checks preserve results qualitatively.</a> <a href="#adjustment">Adjustment costs raise open taxes and cut welfare loss to 0.99 percent.</a></li>
+</ol>
+
+<h2 id="rise">5. How RISE implements the paper</h2>
+<ul>
+<li>Same technique as the paper: a perfect-foresight least-squares solve with a stationary free end point.</li>
+<li>The user writes the private equilibrium, the budgets, objectives and instruments; RISE derives the first-order conditions.</li>
+<li>One declaration removes each budget from the other government&rsquo;s problem: the paper&rsquo;s equilibrium concept.</li>
+<li>The 100 percent closed-economy ceiling is an inequality; RISE adds its Kuhn&ndash;Tucker multiplier.</li>
+</ul>
+<pre tabindex="0" style="overflow-x: auto;"><code>@outside_optimization(Foreign){bd}
+    bd  = (1+r*(1-theta))*bd(-1) + G - (tau*w*h + theta*r*K);
+@outside_optimization(Home){bds}
+    bds = (1+rs*(1-thetas))*bds(-1) + Gs - (taus*ws*hs + thetas*rs*Ks);
+@optimization_problem{
+    Home:    @objective = (1-gg)*log(c)-ee*h^sigma+gg*log(G),
+             @instrument = [tau,theta,G], @discount = betta;
+    Foreign: @objective = (1-gg)*log(cs)-ee*hs^sigma+gg*log(Gs),
+             @instrument = [taus,thetas,Gs], @discount = betta }
+db = perfect_foresight(m,'simul_terminal_condition','stationary', ...
+       'simul_periods',240,'simul_historical_data',initial_and_guess);</code></pre>
+
+<h2 id="scope">6. What is implemented</h2>
+<p>RISE compares taxes, welfare and fiscal outcomes.</p>
+<div class="table-wrap"><table id="coverage-table"><caption>Every government budget holds in equilibrium. In the Nash games, each government faces its own budget. Checks compare RISE with print and the authors&rsquo; paths.</caption><thead><tr><th scope="col">Case</th><th scope="col">Paper</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Symmetric capital taxes, open and closed</th><td>Table 1, Figures 1&ndash;2</td><td><a href="#taxes">Figure and Table 1</a></td><td>All 19 open rates match; closed path matches at printed precision</td></tr>
+<tr><th scope="row">Coordination, symmetric</th><td>Section II.B, Figures 1&ndash;2</td><td><a href="#capital-tax-figure">Capital tax figure</a></td><td>With equal welfare weights, the paper shows the closed-economy solution gives the coordinated outcome.</td></tr>
+<tr><th scope="row">Externality decomposition</th><td>Figure 3, Equations (16)&ndash;(17)</td><td><a href="#externality">Externality table</a></td><td>Selected values compared. The comparison linearizes private equilibrium and the foreign budget around the RISE path. The authors re-solve both for a small tax change.</td></tr>
+<tr><th scope="row">Asymmetric assets, debt, population</th><td>Tables 2&ndash;4, Figures 4, 6, 8</td><td><a href="#asymmetric">Figure and table</a></td><td>Taxes and net foreign assets compared</td></tr>
+<tr><th scope="row">Spending, debt, labor taxes, welfare</th><td>Table 5, Sections III.B, III.E</td><td><a href="#fiscal">Three tables</a></td><td>Selected values compared</td></tr>
+<tr><th scope="row">Asymmetric externalities</th><td>Figures 5, 7, 9</td><td>None</td><td>Assets and debt cases calculated without comparison; population case omitted</td></tr>
+<tr><th scope="row">Closed-economy columns of Tables 2&ndash;4; asymmetric welfare changes</th><td>Section III.C</td><td>None</td><td>Omitted</td></tr>
+<tr id="asymmetric-coordination"><th scope="row">Asymmetric coordination and its welfare gains</th><td>Section III.D, Figure 10</td><td><a href="#coordination">Figure and table</a></td><td>Capital tax paths are close. Labor-tax rankings agree in the assets and debt cases. Country-level welfare gains differ from the paper.</td></tr>
+<tr id="uk-europe"><th scope="row">UK and continental Europe</th><td>Section IV, Table 6, Figures 11&ndash;12</td><td><a href="#uk-europe-results">Figure and table</a></td><td>Open taxes and revenue shares at 50 years, closed tax paths at 120 years. Welfare is horizon-sensitive. Externalities (Figure 12) omitted</td></tr>
+<tr id="robustness"><th scope="row">Adjustment costs</th><td>Section V.B, Table 7, Figures 13&ndash;14</td><td><a href="#adjustment">Table</a></td><td>Closed taxes within 0.11 percentage point; open taxes and welfare cost differ. Externalities (Figure 14) omitted</td></tr>
+<tr><th scope="row">Parameter robustness</th><td>Appendix B, Tables B1&ndash;B6</td><td><a href="#appendix-b">Table</a></td><td>Home tax and spending gaps are about one percentage point or less in 10 of 12 cases. Debt gaps are larger.</td></tr>
+
+<tr><th scope="row">Implementability condition, numerical check</th><td>Equation (18)</td><td>None</td><td>Omitted: the recorded errors leave the tax rate in the initial asset term unspecified</td></tr>
+</tbody></table></div>
+
+<h2 id="evidence">7. The implementation and the evidence</h2>
+<div class="table-wrap"><table><caption>Settings. Annual calibration from the authors&rsquo; files. Capital tax rates in percent; paper values from printed tables unless stated.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Preferences</th><td>Log private and public consumption; discount factor 0.96154 (4 percent interest); Frisch elasticity 1/2</td></tr>
+<tr class="best"><th scope="row">Weights</th><td>3.5217 on hours cubed in labor disutility; 0.4252 on public consumption</td></tr>
+<tr><th scope="row">Technology</th><td>Cobb&ndash;Douglas, capital share 0.35, depreciation 0.08, labor productivity 1</td></tr>
+<tr><th scope="row">Initial stocks</th><td>Debt 0.3559, assets 2.0861</td></tr>
+<tr><th scope="row">Horizon</th><td>Open economy 240 years, closed economy 120 years. The authors&rsquo; files use 120 years. Both closed-economy starts failed at 240 years.</td></tr>
+<tr><th scope="row">Starts</th><td>Symmetric open economy: constant path at the pre-initial steady state. Asymmetric cases: the RISE symmetric solution. Closed economy: the authors&rsquo; path</td></tr>
+<tr><th scope="row">Start sensitivity, 240 years</th><td>Two successful open starts differ by up to 2.43&times;10<sup>&minus;5</sup> in taxes and allocations; in debt by up to 0.0167 over the first 120 years and about 1.9 over the full horizon</td></tr>
+<tr><th scope="row">Terminal multipliers</th><td>Seeded by least squares. The two unseeded 120-year open tests and the 120-year solve of the paper&rsquo;s game from the pre-initial steady state reached the 15-minute limit.</td></tr>
+<tr><th scope="row">Capital tax ceiling</th><td>The coordination and closed adjustment-cost runs use an unsmoothed ceiling</td></tr>
+</tbody></table></div>
+<p class="takeaway">The open economy uses <span class="key">240</span> years, twice the authors&rsquo; horizon.</p>
+
+<h3 id="taxes">Noncooperative capital taxes and the closed economy</h3>
+<figure id="capital-tax-figure"><img src="figs/gkm-capital-taxes.svg" alt="Open- and closed-economy capital income tax rates over 50 years. The closed-economy rate falls from 100 percent to 16 percent in year 9 and to zero in year 10." loading="lazy"><figcaption>Capital tax rates, symmetric countries, first 50 years. Lines: RISE (open 240-year, closed 120-year horizon). Circles: authors&rsquo; paths every second year.</figcaption></figure>
+<p class="takeaway">Noncooperative taxes start lower but exceed closed-economy ones in period 9: <span class="key">17.4</span> versus 16.0 percent.</p>
+<div class="table-wrap"><table><caption>Capital taxes with symmetric countries (percent), selected values from Table 1 and RISE.</caption><thead><tr><th scope="col">Period</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">5</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">15</th><th scope="col">30</th><th scope="col">50</th><th scope="col">100</th></tr></thead><tbody>
+<tr><th scope="row">Open economy, paper</th><td>38.6</td><td>35.5</td><td>32.6</td><td>25.1</td><td>19.1</td><td>17.4</td><td>15.9</td><td>9.8</td><td>2.2</td><td>0.3</td><td>0.0</td></tr>
+<tr class="best"><th scope="row">Open economy, RISE</th><td>38.6</td><td>35.5</td><td>32.6</td><td>25.1</td><td>19.1</td><td>17.4</td><td>15.9</td><td>9.8</td><td>2.2</td><td>0.3</td><td>0.0</td></tr>
+<tr><th scope="row">Closed economy, paper</th><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>16.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+<tr><th scope="row">Closed economy, RISE</th><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>16.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr></tbody></table></div>
+<p class="takeaway">RISE reproduces all <span class="key">19</span> printed open rates and the closed path at printed precision.</p>
+<div class="table-wrap"><table><caption>Ceiling and long-run checks in RISE. Rates as fractions.</caption><thead><tr><th scope="col">Check</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Closed-economy ceiling multiplier</th><td>0.051 in period 0, 0.0002 in period 8, zero thereafter</td></tr>
+<tr><th scope="row">Complementarity residual</th><td>Below 4&times;10<sup>&minus;9</sup></td></tr>
+<tr class="best"><th scope="row">Capital tax at the terminal date</th><td>Below 10<sup>&minus;6</sup> in absolute value (open); below 10<sup>&minus;8</sup> (closed)</td></tr>
+</tbody></table></div>
+<p class="takeaway">The long-run capital tax is zero in both economies, as in Chamley (1986) and Gross (2014).</p>
+<div class="table-wrap"><table><caption>Initial capital tax by equilibrium concept, 120-year horizon, authors&rsquo; starting path unless stated (percent).</caption><thead><tr><th scope="col">Specification</th><th scope="col">Period-0 tax</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Paper&rsquo;s game: each government faces only its own budget</th><td>38.7</td></tr>
+<tr><th scope="row">Each government must also satisfy the other&rsquo;s budget, with the other&rsquo;s policies fixed</th><td>54.1</td></tr>
+<tr><th scope="row">Same, started from the pre-initial steady state</th><td>57.2</td></tr>
+<tr><th scope="row">The other government adjusts its spending (paper, analytical, Section II)</th><td>Same equilibrium as the paper&rsquo;s game under additively separable utility</td></tr>
+</tbody></table></div>
+<p class="takeaway">Requiring both budgets raises the initial tax from <span class="key">38.7</span> to 54.1 percent.</p>
+
+<h3 id="externality">The net capital tax externality</h3>
+<div class="table-wrap"><table><caption>Figure 3 values, authors&rsquo; files / RISE from the pre-initial steady state. Current-value home welfare derivatives per unit change in the foreign capital tax fraction.</caption><thead><tr><th scope="col">Year of intervention</th><th scope="col">0</th><th scope="col">1</th><th scope="col">5</th><th scope="col">10</th><th scope="col">20</th><th scope="col">30</th><th scope="col">50</th></tr></thead><tbody>
+<tr><th scope="row">Fiscal, authors / RISE</th><td>0.0662 / 0.0662</td><td>0.0667 / 0.0667</td><td>0.0678 / 0.0678</td><td>0.0678 / 0.0678</td><td>0.0665 / 0.0665</td><td>0.0656 / 0.0655</td><td>0.0649 / 0.0649</td></tr>
+<tr><th scope="row">Savings, authors / RISE</th><td>0.0000 / 0.0000</td><td>&minus;0.0073 / &minus;0.0073</td><td>&minus;0.0299 / &minus;0.0299</td><td>&minus;0.0468 / &minus;0.0468</td><td>&minus;0.0610 / &minus;0.0610</td><td>&minus;0.0653 / &minus;0.0652</td><td>&minus;0.0670 / &minus;0.0669</td></tr>
+<tr><th scope="row">Foreign labor, authors / RISE</th><td>&minus;0.0032 / &minus;0.0032</td><td>&minus;0.0044 / &minus;0.0044</td><td>&minus;0.0056 / &minus;0.0056</td><td>&minus;0.0038 / &minus;0.0038</td><td>&minus;0.0003 / &minus;0.0003</td><td>0.0014 / 0.0014</td><td>0.0023 / 0.0023</td></tr>
+<tr class="best"><th scope="row">Total, authors / RISE</th><td>0.0630 / 0.0630</td><td>0.0553 / 0.0553</td><td>0.0326 / 0.0325</td><td>0.0166 / 0.0166</td><td>0.0042 / 0.0042</td><td>0.0009 / 0.0009</td><td>0.0000 / 0.0000</td></tr></tbody></table></div>
+<p class="takeaway">The total falls from <span class="key">0.0630</span> to zero at four decimals by year 50. Displayed gaps reach 0.0001.</p>
+<div class="table-wrap"><table><caption>Further Figure 3 checks.</caption><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Foreign response</th><td>Labor tax adjusts in the intervention year; debt adjusts over time</td></tr>
+<tr class="best"><th scope="row">Foreign labor effect turns positive</th><td>Year 22, in both series</td></tr>
+<tr><th scope="row">Terms-of-trade effect, RISE</th><td>Analytically zero under symmetry; rounds to &minus;0.0001 in year 50</td></tr>
+<tr><th scope="row">Debt effect, RISE</th><td>&minus;0.0010 in year 20</td></tr>
+<tr><th scope="row">Run from the authors&rsquo; path, years 0&ndash;50</th><td>Gap below 0.00004 for the three components and the total</td></tr>
+</tbody></table></div>
+<p class="takeaway">The foreign labor effect turns positive in year <span class="key">22</span> in both series.</p>
+
+<h3 id="asymmetric">Asymmetric countries and population size</h3>
+<figure><img src="figs/gkm-asymmetric.svg" alt="RISE home and foreign capital tax rates over 50 years in the three asymmetric cases, with markers from Tables 2–4." loading="lazy"><figcaption>RISE capital taxes (240 years), home solid, foreign dashed: home assets 20 percent higher (blue), zero home debt (red), twice home population (green). Markers: print.</figcaption></figure>
+<p class="takeaway">The larger country starts higher, at <span class="key">50.5</span> versus 31.2 percent.</p>
+<div class="table-wrap"><table><caption>Asymmetric cases: initial taxes (percent) and matches with Tables 2&ndash;4. Net foreign assets per unit of GDP, RISE against print.</caption><thead><tr><th scope="col">Case</th><th scope="col">Home capital</th><th scope="col">Period-0 tax, home / foreign</th><th scope="col">Tax rates matched</th><th scope="col">Gaps from print</th></tr></thead><tbody>
+<tr><th scope="row">Home assets 20 percent higher (Table 2)</th><td>Exporter</td><td>40.8 / 45.9</td><td>37 of 38</td><td>Home rate in period 6: 23.0 against 22.9. Net foreign assets 0.32 against 0.31 in period 0, within 0.01 through period 15, then 0.25, 0.24, 0.24 against 0.26 in periods 30, 50, 100</td></tr>
+<tr><th scope="row">Zero home debt (Table 4)</th><td>Importer</td><td>33.7 / 38.0</td><td>37 of 38 (all 19 home)</td><td>Foreign rate in period 6: 22.3 against 22.4. Net foreign assets match at &minus;0.08, &minus;0.07 and &minus;0.06 through period 50; &minus;0.05 against &minus;0.06 in period 100</td></tr>
+<tr class="best"><th scope="row">Twice the home population (Table 3)</th><td>Exporter early on</td><td>50.5 / 31.2</td><td>38 of 38</td><td>18 of 19 net foreign asset values match; 0.08 against 0.07 in period 100</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE misses <span class="key">one</span> rate each in Tables 2 and 4, by 0.1 point.</p>
+
+<h3 id="fiscal">Government spending, debt, labor taxes and welfare</h3>
+<div class="table-wrap"><table><caption>Selected Table 5 values, symmetric countries, paper / RISE from the authors&rsquo; paths. Spending, start-of-period debt, labor tax rate as a fraction.</caption><thead><tr><th scope="col">Variable</th><th scope="col">0</th><th scope="col">3</th><th scope="col">8</th><th scope="col">15</th></tr></thead><tbody>
+<tr><th scope="row">Open, spending, paper / RISE</th><td>0.178 / 0.178</td><td>0.180 / 0.180</td><td>0.183 / 0.183</td><td>0.186 / 0.186</td></tr>
+<tr><th scope="row">Open, debt, paper / RISE</th><td>0.356 / 0.356</td><td>0.331 / 0.331</td><td>0.298 / 0.298</td><td>0.267 / 0.267</td></tr>
+<tr><th scope="row">Open, labor tax, paper / RISE</th><td>0.424 / 0.424</td><td>0.447 / 0.447</td><td>0.473 / 0.473</td><td>0.493 / 0.493</td></tr>
+<tr><th scope="row">Closed, spending, paper / RISE</th><td>0.175 / 0.175</td><td>0.180 / 0.180</td><td>0.189 / 0.189</td><td>0.195 / 0.195</td></tr>
+<tr class="best"><th scope="row">Closed, debt, paper / RISE</th><td>0.356 / 0.356</td><td>0.305 / RISE value unverified</td><td>0.028 / RISE value unverified</td><td>&minus;0.079 / &minus;0.080</td></tr>
+<tr><th scope="row">Closed, labor tax, paper / RISE</th><td>0.247 / 0.247</td><td>0.348 / 0.348</td><td>0.488 / 0.488</td><td>0.492 / 0.492</td></tr></tbody></table></div>
+<p class="takeaway">Closed-economy debt in period 15 is <span class="key">&minus;0.080</span> in RISE, &minus;0.079 in print.</p>
+<div class="table-wrap"><table><caption>Other departures from print in the baseline RISE paths.</caption><thead><tr><th scope="col">Variable</th><th scope="col">Period</th><th scope="col">RISE</th><th scope="col">Paper</th></tr></thead><tbody>
+<tr><th scope="row">Closed-economy labor tax</th><td>7</td><td>0.464</td><td>0.463</td></tr>
+<tr class="best"><th scope="row">Open-economy debt</th><td>100</td><td>0.221</td><td>0.234</td></tr>
+<tr><th scope="row">Closed-economy debt</th><td>100</td><td>&minus;0.115</td><td>&minus;0.093</td></tr>
+</tbody></table></div>
+<p class="takeaway">By period 100, RISE debt is below print in both economies.</p>
+<div class="table-wrap"><table><caption>Fiscal and welfare calculations use the first 120 years of each path. Welfare adds the authors&rsquo; steady-state tail.</caption><thead><tr><th scope="col">Measure</th><th scope="col">Open</th><th scope="col">Closed</th></tr></thead><tbody>
+<tr><th scope="row">Discounted spending, RISE</th><td>4.7814</td><td>4.9617</td></tr>
+<tr><th scope="row">Capital tax share of discounted revenue, RISE (percent)</th><td>4.56</td><td>12.02</td></tr>
+<tr class="best"><th scope="row">Welfare loss from mobility (percent of private consumption in every period)</th><td colspan="2">1.192 on the RISE paths; 1.191 on the authors&rsquo; paths</td></tr>
+</tbody></table></div>
+<p class="takeaway">The welfare loss from mobility is <span class="key">1.192</span> percent in RISE.</p>
+
+<h3 id="coordination">Coordination with asymmetric countries</h3>
+<figure><img src="figs/gkm-coordination.svg" alt="The home capital tax is 100 percent in years 0&ndash;8, about 95 percent in year 9, and &minus;0.21 percent in year 10. The home labor tax stays above the foreign rate." loading="lazy"><figcaption>Coordinated taxes with home assets 20 percent higher. Lines show the 80-year RISE solution. Markers show the authors&rsquo; path for Figure 10.</figcaption></figure>
+<p class="takeaway">Capital taxes nearly coincide and fall to about <span class="key">95</span> percent in year 9.</p>
+<div class="table-wrap"><table><caption>Consumption-equivalent gains from coordination (percent), home / foreign. Paper values come from the authors&rsquo; results file and Section III.D.</caption><thead><tr><th scope="col">Case</th><th scope="col">RISE</th><th scope="col">Paper</th><th scope="col">Policies in RISE</th></tr></thead><tbody>
+<tr><th scope="row">Symmetric (120 years)</th><td>1.61 / 0.91</td><td>1.21 / 1.21</td><td>Across countries, capital taxes are within 0.000006 and labor taxes within about 0.002 through year 50. Both are within 0.03 of the closed economy.</td></tr>
+<tr class="best"><th scope="row">Twice the home population (80 years)</th><td>1.17 / 1.14</td><td>1.30 / 0.79</td><td>Equal across countries within 0.001 and to the closed economy within 0.005</td></tr>
+<tr><th scope="row">Home assets 20 percent higher (80 years)</th><td>&minus;1.95 / 4.42</td><td>0.75 / 1.46</td><td>Capital taxes within 0.024 and labor taxes within 0.034 of the authors&rsquo; path; labor-tax gap between countries 7.2 points in year 0 (0.7 at 40 years; authors 1.2)</td></tr>
+<tr><th scope="row">Zero home debt (120 years)</th><td>0.65 / 1.48</td><td>0.72 / 1.40</td><td>Capital taxes equal within 0.0054; labor tax higher abroad, the more indebted country</td></tr>
+</tbody></table></div>
+<p class="takeaway">With higher home assets, RISE gives a <span class="key">1.95</span> percent home welfare loss.</p>
+
+<h3 id="adjustment">Capital adjustment costs</h3>
+<div class="table-wrap"><table><caption>Capital taxes (percent) with adjustment costs, &omega; = 0.03, Table 7 and RISE; welfare cost of tax competition from the Section V.B text.</caption><thead><tr><th scope="col">Item</th><th scope="col">RISE</th><th scope="col">Paper</th></tr></thead><tbody>
+<tr><th scope="row">Baseline open economy, period 0 (120 years; Table 1)</th><td>38.6</td><td>38.6</td></tr>
+<tr><th scope="row">Open economy, periods 0, 1, 9, 15 (80 years)</th><td>87.9, 39.8, 17.1, 9.6</td><td>87.2, 39.2, 16.7, 9.4</td></tr>
+<tr><th scope="row">Open economy, periods 30 and 50</th><td>2.1, 0.3</td><td>2.1, 0.3</td></tr>
+<tr class="best"><th scope="row">Closed economy, periods 0&ndash;8 / 9 / 10 (120 years)</th><td>100 / 13.4 / 0.2</td><td>100 / 13.3 / 0.1</td></tr>
+<tr><th scope="row">Welfare cost of tax competition, adjustment costs (80-year RISE window)</th><td>&minus;1.23</td><td>&minus;0.99</td></tr>
+<tr><th scope="row">Same, baseline (80-year RISE window)</th><td>&minus;1.18</td><td>&minus;1.19</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE gives an initial open tax of <span class="key">87.9</span> percent, against 87.2, and a welfare cost of 1.23, against 0.99.</p>
+
+<h3 id="appendix-b">Appendix B recalibrations</h3>
+<div class="table-wrap"><table><caption>Rounded maximum home-country gaps (fractions) from Tables B1&ndash;B6 over 19 periods, using 120-year RISE paths and the authors&rsquo; pre-initial recalibration.</caption><thead><tr><th scope="col">Cases</th><th scope="col">Capital tax</th><th scope="col">Labor tax</th><th scope="col">Spending share</th><th scope="col">Debt-to-output</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Ten cases: IES, discount factor, Frisch elasticity, capital share 0.3, depreciation, revenue 30 percent</th><td>0.008</td><td>0.010</td><td>0.009</td><td>0.40 to 3.64</td></tr>
+<tr><th scope="row">Revenue 40 percent</th><td>0.011</td><td>0.029</td><td>0.015</td><td>1.24</td></tr>
+<tr><th scope="row">Capital share 0.4</th><td colspan="4">Longest successful solve was 80 years. No 120-year gap available.</td></tr>
+</tbody></table></div>
+<p class="takeaway">Home tax and spending gaps are about <span class="key">0.01</span> or less in ten cases. Debt gaps are larger.</p>
+
+<h3 id="uk-europe-results">The UK and continental Europe</h3>
+<figure><img src="figs/gkm-uk-europe.svg" alt="UK and continental capital tax rates, 1986 to 2016. Both decline toward zero; the UK rate stays above the continental rate." loading="lazy"><figcaption>Four-country capital taxes, 1986&ndash;2016. Lines show the 50-year RISE solution, continental mean of three. Markers show the authors&rsquo; 120-year path every second year.</figcaption></figure>
+<p class="takeaway">The UK starts <span class="key">2.5</span> percentage points above the continental mean.</p>
+<div class="table-wrap"><table><caption>Section IV comparisons, capital taxes in percent. Paper: published Table 6 and Section IV text, equal to the authors&rsquo; results file. RISE open: 50 years.</caption><thead><tr><th scope="col">Item</th><th scope="col">RISE</th><th scope="col">Paper</th></tr></thead><tbody>
+<tr><th scope="row">Open capital tax 1986, UK / continental mean</th><td>15.1 / 12.6</td><td>14.2 / 12.2</td></tr>
+<tr><th scope="row">Open capital tax 2000, UK / continental mean</th><td>5.6 / 4.3</td><td>5.1 / 4.1</td></tr>
+<tr class="best"><th scope="row">Closed UK capital tax, 1986&ndash;90 / 1991</th><td>100 / 54.2</td><td>100 / 54.2</td></tr>
+<tr><th scope="row">Closed continental capital tax, 1986&ndash;93 / 1994</th><td>100 / 6.6</td><td>100 / 6.5</td></tr>
+<tr><th scope="row">Capital tax share of discounted revenue, UK closed / open</th><td>11.3 / 2.8</td><td>11.3 / 2.5</td></tr>
+<tr><th scope="row">Same, continental closed / open</th><td>10.8 / 1.8</td><td>10.8 / 1.8</td></tr>
+<tr><th scope="row">Welfare gain of the open economy, UK / continental</th><td>Horizon-sensitive. UK +0.16% at 40 years. UK / continental &minus;1.35% / &minus;2.95% at 50 years.</td><td>0.07 / &minus;2.20</td></tr>
+</tbody></table></div>
+<p class="takeaway">In RISE, the UK capital tax revenue share falls from <span class="key">11.3</span> to 2.8.</p>
+
+
+<h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
+<p>Part 6 lists the omitted comparisons.</p>
+<ol>
+<li>Table 5 overstates open-economy output in period 1.</li>
+<li>The authors&rsquo; period-3 paths reverse the spending ranking stated in Section III.E.</li>
+<li>RISE uses the authors&rsquo; labor term, without the printed divisor of three.</li>
+<li>Equation (18) prints the labor tax where the household budget implies the capital tax.</li>
+<li>With the authors&rsquo; 120-year horizon and path, RISE open-economy debt reaches &minus;0.53 in period 100.</li>
+<li>Pre-initial starts yield initial capital subsidies in the 40- and 80-year open solves.</li>
+<li>The 240-year residual norm is 4.9&times;10<sup>&minus;4</sup> with higher home assets, against 1.9&times;10<sup>&minus;6</sup> under symmetry.</li>
+<li>The coordination planner caps only the home capital tax; at zero foreign return, one 120-year start reached &minus;304 percent abroad.</li>
+</ol>
+</main><footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
