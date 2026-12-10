@@ -5,112 +5,200 @@
 <main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
 <h1 class="page-title">Guerrieri and Iacoviello (2015): occasionally binding constraints</h1>
 <p class="citation">Guerrieri, L., and M. Iacoviello (2015). <i>OccBin: A toolkit for solving dynamic models with occasionally binding constraints easily.</i> <i>Journal of Monetary Economics</i> 70, 22&ndash;38. <a href="https://doi.org/10.1016/j.jmoneco.2014.08.005">Published paper</a>; <a href="https://lguerrieri.com/downloads/occbin_appendix.pdf#page=1">online appendix, July 18, 2014</a>.</p>
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>Expected binding durations shape today&rsquo;s decisions in the paper&rsquo;s piecewise-linear solution.</li>
+<li>In RISE, investment sits at its floor for <span class="key">14 years</span> after a technology decline. A separate demand shock keeps rates at their bound for <span class="key">3 quarters</span>, matching the paper&rsquo;s piecewise-linear spell.</li>
+<li>RISE hits the rate bound <span class="key">3.84%</span> of the time (paper 4.2%). Its investment floor binds <span class="key">36.8%</span> (paper 41%).</li>
+<li>Write the equilibrium conditions and one bound. RISE finds each forecast&rsquo;s binding dates.</li>
+</ul></div>
 
-<h2 id="problem">1. The problem the paper solves</h2>
-<p>Investment floors and interest rate lower bounds change the equations that determine an equilibrium when they bind. The paper asks how to solve such models without restricting the number of state variables to what a global numerical method can handle. It also asks how much accuracy is lost by using its simpler approximation. This page concerns the published article and its accompanying online appendix. <a href="https://lguerrieri.com/occbin.pdf#page=1">Introduction, pp. 22&ndash;23</a>.</p>
+<section id="part-1"><h2>1. The problem the paper solves</h2>
+<p>Binding floors change equilibrium equations. The paper develops a method for larger models and checks its accuracy against nonlinear benchmarks. <a href="https://lguerrieri.com/occbin.pdf#page=1">Introduction</a>.</p>
+</section>
 
-<h2 id="importance">2. Why it matters</h2>
-<p>A constraint can make adverse and favorable shocks produce different responses. An investment floor shifts more of a technology decline onto consumption. An interest rate floor limits monetary policy's response to weak demand. A solution that ignores these constraints can therefore misstate the size and distribution of recessions. <a href="https://lguerrieri.com/occbin.pdf#page=8">Section 4.3</a>; <a href="https://lguerrieri.com/occbin.pdf#page=14">Section 5.3</a>.</p>
+<section id="part-2"><h2>2. Why it matters</h2>
+<p>An investment floor shifts technology declines onto consumption. An interest rate floor limits monetary policy in recessions.</p>
+</section>
 
-<h2 id="method">3. How the paper solves it</h2>
-<p>The authors linearize both regimes around the same nonstochastic steady state. They guess the dates on which each regime applies, work backward from a return to the reference regime, and check whether the resulting path supports that guess. Expected time at the constraint affects today's decisions. This produces nonlinear policy functions from linear equations within each regime. <a href="https://lguerrieri.com/occbin.pdf#page=2">Section 2</a>; <a href="https://lguerrieri.com/occbin.pdf#page=3">equations (1)&ndash;(4)</a>.</p>
-<p>The reference regime must have a determinate linear solution, and the forecast must eventually return to it. Future innovations are set to zero when constructing each conditional path. This treatment captures expected exit dates but omits precautionary responses to shocks that might arrive later. <a href="https://lguerrieri.com/occbin.pdf#page=2">Sections 2 and 2.4</a>.</p>
-<figure><img src="figs/gi-solution_sequence.svg" alt="Guess future regimes, solve backward, check the full path, and revise until the sequence is consistent." width="760" height="590"><figcaption>Explanatory diagram of the algorithm in Section 2.2; it contains no numerical replication results.</figcaption></figure>
+<section id="part-3"><h2>3. How the paper solves it</h2>
+<p>The method linearizes both regimes around the same nonstochastic steady state and works backward to check guessed regime dates. The forecast must eventually return to a reference regime with a determinate linear solution. The method sets future innovations to zero on each forecast path, omitting precautionary behavior. <a href="https://lguerrieri.com/occbin.pdf#page=2">Section 2</a>.</p>
+<figure><img src="figs/gi-solution_sequence.svg" alt="Guess future regimes, solve backward, check the full path, and revise until the sequence is consistent." width="760" height="590"><figcaption>The algorithm in Section 2.2.</figcaption></figure>
+<p class="takeaway">The solver revises dates until the forecast satisfies regime conditions.</p>
+</section>
 
-<h2 id="results">4. The results</h2>
+<section id="part-4"><h2>4. The results</h2>
 <ol>
-<li>The asset-pricing example shows why the expected duration of a binding spell matters: joining two rules that each assume a permanent regime creates an artificial jump in asset prices. <a href="https://lguerrieri.com/occbin.pdf#page=5">Figure 1</a>.</li>
-<li>The investment model produces asymmetric technology responses and skewed investment and consumption distributions, with piecewise-linear results close to the paper's nonlinear benchmark. <a href="https://lguerrieri.com/occbin.pdf#page=8">Figure 2</a>; <a href="https://lguerrieri.com/occbin.pdf#page=9">Figure 3</a>; <a href="https://lguerrieri.com/occbin.pdf#page=10">Table 2</a>.</li>
-<li>The investment model's consumption Euler errors and welfare costs are small at the baseline calibration, but accuracy depends on preferences and patience. <a href="https://lguerrieri.com/occbin.pdf#page=11">Figure 4</a> and <a href="https://lguerrieri.com/occbin.pdf#page=10">Section 4.5</a>; <a href="https://lguerrieri.com/downloads/occbin_appendix.pdf#page=10">Table A</a>.</li>
-<li>In the New Keynesian example, the interest rate floor deepens the contraction after a demand shock; the piecewise-linear solution leaves the bound earlier and reaches it less often than the nonlinear benchmark. <a href="https://lguerrieri.com/occbin.pdf#page=13">Figure 5</a>; <a href="https://lguerrieri.com/occbin.pdf#page=15">Table 4</a>.</li>
-<li>New Keynesian Euler errors remain small in the displayed experiment, while uncertainty and nonlinear price dispersion help explain differences between methods. <a href="https://lguerrieri.com/occbin.pdf#page=15">Section 5.3</a>; <a href="https://lguerrieri.com/occbin.pdf#page=16">Figure 6</a>; <a href="https://lguerrieri.com/downloads/occbin_appendix.pdf#page=10">Table B</a>.</li>
-<li>The method is designed for larger models and requires little model-specific programming, but its accuracy can deteriorate when precautionary behavior is central. <a href="https://lguerrieri.com/occbin.pdf#page=16">Conclusion</a>.</li>
+<li>Allowing finite binding spells shrinks the artificial asset-price jump from joining permanent-regime rules (<a href="#asset">Figure 1</a>).</li>
+<li>Low technology brings investment to its floor and deepens the consumption decline in the adverse shock experiment (<a href="#rbc-policy">Figures 2</a>&ndash;<a href="#rbc-responses">3</a>).</li>
+<li>The paper&rsquo;s piecewise-linear and nonlinear solutions agree on positive investment skewness and negative consumption skewness (<a href="#table2">Table 2</a>).</li>
+<li>Baseline <a href="#rbc-accuracy">investment Euler errors</a> are small and lower than unconstrained errors at low technology (<a href="#rbc-errors">Figure 4</a>).</li>
+<li>The paper&rsquo;s <a href="#welfare">welfare cost</a> is small at baseline, rises with patience, and varies nonmonotonically with risk aversion.</li>
+<li>The interest rate floor <a href="#nk-responses">deepens the contraction</a> after a demand shock (<a href="#table4">Table 4</a>).</li>
+<li>The piecewise-linear solution <a href="#table4">leaves the bound earlier</a> and <a href="#table5">reaches it less often</a> than the nonlinear benchmark.</li>
+<li><a href="#table5">Uncertainty</a> and <a href="#nk-responses">nonlinear price dispersion</a> help explain differences between the New Keynesian solutions (Section 5.3).</li>
+<li>New Keynesian household <a href="#nk-accuracy">Euler errors</a> are small and of similar order with and without the bound (<a href="#nk-errors">Figure 6</a>).</li>
+<li>The paper&rsquo;s piecewise-linear solution implies less time at the bound and lower output volatility than its nonlinear benchmark (<a href="#tableB">Table 7</a>).</li>
+<li><a href="#table1">Backward recursion</a> makes the piecewise-linear method applicable to larger models (Section 6).</li>
 </ol>
+</section>
 
-<h2 id="rise">5. How RISE implements the paper</h2>
-<p>RISE solves the models with its own piecewise-linear implementation, which differs from the authors' original code in many ways. It linearizes both regimes around a common reference steady state, retains the constants from the linearization, and works backward from a return to the reference regime. The constraints determine the binding dates along the forecast path.</p>
-<p>The investment model states the competitive-equilibrium conditions directly. It uses log coordinates for consumption, investment, capital, and technology in equations (7), (8), and (10). The household Euler equation uses the current and next-period investment-floor multipliers as in <a href="https://lguerrieri.com/occbin.pdf#page=9">equation (13)</a> and <a href="https://lguerrieri.com/downloads/occbin_appendix.pdf#page=3">appendix equation (A.1)</a>. When investment is above its floor the multiplier is zero. When the floor binds, investment equals the floor and the multiplier is nonnegative. The asset-pricing model supplies the paper's equations directly. The New Keynesian model preserves the paper's Taylor-type rule (18)&ndash;(19) and positive trend inflation.</p>
+<section id="part-5"><h2>5. How RISE implements the paper</h2>
+<ul>
+<li>RISE uses the paper&rsquo;s piecewise-linear technique, keeping the linearization constants and working backward from the reference regime.</li>
+<li>The model file declares the equilibrium equations and binding-branch parameter. One variable is bounded.</li>
+<li>The asset-pricing model uses the paper&rsquo;s equations. The New Keynesian model retains its Taylor-type rule and positive trend inflation.</li>
+</ul>
+<pre><code>"Household Euler equation, (13) and appendix (A.1)"
+exp(-gamma*C)-LAMBDA*exp(-I)=beta*(exp(-gamma*C{+1})*(1-delta
+    +alpha*exp(A{+1}+(alpha-1)*K))-(1-delta)*LAMBDA{+1}*exp(-I{+1}));
+ISHADOW=I-LAMBDA;
+"Complementarity, equations (9) and (12)"
+I=(1-bind)*ISHADOW+bind*ibar;
 
-<h2 id="scope">6. What is implemented</h2>
-<p>The three main models have reference solutions and simulated responses. The investment equations were checked against the paper in log coordinates, with the floor multiplier rescaled for the paper's Euler equation. The declarations, calibrations, shock targets, horizons, and reference points were checked against the paper, with the labor-weight assumption stated below. Reference residuals are below 10<sup>&minus;9</sup>. The accepted investment paths satisfy the floor, multiplier sign, and complementarity checks. The asset-pricing example also has an analytical check of its unconstrained branch.</p>
-<p>Policy curves, 50-year investment responses, ten-quarter New Keynesian responses, and the Table 2 and Table 4 moment comparisons are computed. The stochastic comparisons each retain 20,000 observations after 1,000 burn-in periods, using the same innovations for the constrained and unconstrained rules. The piecewise-linear consumption-share Euler-error grids and both New Keynesian pricing-recursion errors are computed. The corresponding unconstrained linear Euler-error grids for Figures 4 and 6 and appendix Figure B are also computed. The three additional New Keynesian calibrations in appendix Table B are computed.</p>
-<p>The nonlinear benchmarks and welfare subsidies, including their parameter sensitivities, remain uncomputed. Both tested global solves for the investment model returned code 43 after capital evaluations left their grids, before either run could certify a solution. The appendix borrowing example and the footnote 5 timing remark for a larger model are not evaluated. Paper curves are cited rather than digitized; measured numerical gaps use printed benchmarks.</p>
+m=dsge_model('gi_rbc_log_primitive');
+bound=struct('var','I','dir',-1,'bound',logfloor,'chain','ocb');
+[m,rc]=solve(m,'solve_paradigm',{@occbin.paradigm,'ref',1,...
+    'constraints',{bound},'anchor_at_bound',false});</code></pre>
+</section>
 
-<h2 id="evidence">7. The implementation and the evidence</h2>
-<p>The annual investment calibration is discount factor 0.96, depreciation 0.10, technology persistence 0.90, floor fraction 0.975, risk aversion 2, capital share 0.33, and innovation scale 0.013. The quarterly New Keynesian calibration is discount factor 0.994, Calvo probability 0.90, output and inflation responses 0.25 and 2.5, shock persistence 0.80, substitution elasticity 6, government share 0.20, steady gross inflation 1.005, labor curvature 1, and innovation scale 0.005. Table 3 gives no value for the labor weight &psi; in appendix equation (A.4); with &psi; = 1, steady output is 1.0127884, and steady log output (0.0127) is close to the printed mean log output (0.0125). <a href="https://lguerrieri.com/occbin.pdf#page=7">Table 1</a>; <a href="https://lguerrieri.com/occbin.pdf#page=13">Table 3</a>; <a href="https://lguerrieri.com/downloads/occbin_appendix.pdf#page=4">equation (A.4)</a>.</p>
-<p>The figures use the paper's units and reference points; asset prices are percent deviations, and inflation responses are annualized percentage-point deviations from steady state. Differences are RISE minus the printed piecewise-linear value; percentage-row differences are percentage points. Printed nonlinear values provide the paper's benchmark. A dash denotes an unmeasured value.</p>
-
-<h3>Expected binding duration and asset prices</h3>
-<p>Figure 1 fixes the lagged asset price at zero and varies the disturbance from &minus;0.2 to 0.2. RISE evaluates 161 disturbance values and finds binding spells from zero to four periods. In equation units, the maximum asset-equation residual is 1.94e-16, and the maximum feedback-rule residual is 1.73e-17. On the unconstrained branch, the largest gap from the analytical rule is 1.39e-17. <a href="https://lguerrieri.com/occbin.pdf#page=4">Section 2.4</a>; <a href="https://lguerrieri.com/occbin.pdf#page=5">Figure 1</a>.</p>
-<figure><img src="figs/gi-asset_policy.svg" alt="Asset-price and interest-rate policies computed in RISE." loading="lazy"><figcaption>RISE policy functions for the Figure 1 experiment. Asset prices are percent deviations from steady state; the net interest rate is a percentage level including its steady component.</figcaption></figure>
-<p>The paper's naive comparison joins two permanent-regime rules. On the disturbance grid, the largest adjacent asset-price change is 69.4930 percentage points for the naive permanent-regime rule and 0.6248 percentage points for the endogenous-duration rule, using Figure 1's percentage scale. This reproduces the artificial-jump mechanism described in Section 2.4.</p>
-
-<h3>Investment policy functions, responses, and moments</h3>
-<p>Figure 2 varies technology from &minus;3% to 2.5%, with capital at 1.1, 1, and 0.975 times its steady value. Figure 3 uses technology levels 0.96 and 1.04 over 50 years. RISE's negative shock holds investment at its &minus;2.5% floor for 14 years; the positive shock leaves the floor slack. <a href="https://lguerrieri.com/occbin.pdf#page=8">Figure 2</a>; <a href="https://lguerrieri.com/occbin.pdf#page=9">Figure 3</a>.</p>
-<figure><img src="figs/gi-rbc_policy.svg" alt="Investment against technology for the three printed capital settings." loading="lazy"><figcaption>RISE investment policy functions in the paper's technology and capital settings.</figcaption></figure>
-<figure><img src="figs/gi-rbc_responses.svg" alt="Investment, consumption, and capital after negative and positive technology shocks." loading="lazy"><figcaption>RISE responses to the printed technology targets. Solid lines use the investment floor; dashed lines disregard it.</figcaption></figure>
-<div class="table-wrap"><table><caption><a href="https://lguerrieri.com/occbin.pdf#page=10">Table 2</a> moments for the piecewise-linear and nonlinear solutions. The consumption means retain the printed values and labels.</caption><thead><tr><th scope="col">Measure</th><th scope="col">Paper, piecewise</th><th scope="col">Paper, nonlinear</th><th scope="col">RISE</th><th scope="col">RISE minus paper</th></tr></thead><tbody><tr><th scope="row">Mean log investment</th><td>-1.015</td><td>-1.015</td><td>-1.022</td><td>-0.0070</td></tr>
-<tr><th scope="row">Investment standard deviation</th><td>6.3%</td><td>6.2%</td><td>5.1%</td><td>-1.15%</td></tr>
-<tr><th scope="row">Investment skewness</th><td>1.33</td><td>1.18</td><td>1.17</td><td>-0.161</td></tr>
-<tr><th scope="row">Mean log consumption</th><td>1.152</td><td>1.152</td><td>0.153</td><td>-0.9988</td></tr>
-<tr><th scope="row">Consumption standard deviation</th><td>4.7%</td><td>4.7%</td><td>3.6%</td><td>-1.07%</td></tr>
-<tr><th scope="row">Consumption skewness</th><td>-0.23</td><td>-0.22</td><td>-0.23</td><td>-0.001</td></tr>
-<tr><th scope="row">Investment-consumption correlation</th><td>0.80</td><td>0.81</td><td>0.82</td><td>0.016</td></tr>
-<tr><th scope="row">Frequency at investment floor</th><td>41%</td><td>41%</td><td>36.8%</td><td>-4.2%</td></tr></tbody></table></div>
-<p>RISE captures positive investment skewness and negative consumption skewness, but it does not reproduce the reported volatility and binding frequency at the printed calibration. Investment volatility is 5.15% versus 6.3%, and binding frequency is 36.82% versus 41%. This run's block-based Monte Carlo standard errors are 0.11 and 0.81 percentage points, respectively. RISE's first-order solution, simulated with the same innovations, gives investment and consumption standard deviations of 7.46% and 3.57%, against the printed first-order values of 9.7% and 4.5%, so the volatility shortfall is present before the floor applies. The realized technology process has the printed persistence and innovation scale.</p>
-
-<h3>Investment accuracy and welfare</h3>
-<p>Equation (13) measures a consumption allocation error. RISE's capital rule is combined with nonlinear resource feasibility and the investment floor, and future technology shocks are integrated using 81 normal quadrature nodes. The 51-node check changes the error by at most 1.01e-4. The grid has 41 capital values from &minus;5% to 15% of steady capital at technology levels 1, 0.96, and 1.04. The multiplier is converted into the paper's first-order level coordinates at the common reference point. <a href="https://lguerrieri.com/occbin.pdf#page=9">Equation (13)</a>; <a href="https://lguerrieri.com/occbin.pdf#page=11">Figure 4</a>.</p>
-<div class="table-wrap"><table><caption>Accuracy and welfare benchmarks. The Euler-error difference is measured against the printed upper bound.</caption><thead><tr><th>Measure and source</th><th>Paper</th><th>RISE</th><th>Difference</th></tr></thead><tbody>
-<tr><th scope="row">Largest absolute consumption-share Euler error, Figure 4</th><td>Below 0.001</td><td>1.35e-3</td><td>3.49e-4</td></tr>
-<tr><th scope="row">Baseline welfare subsidy, p. 32</th><td>About $1 per $14,500,000</td><td>&mdash;</td><td>&mdash;</td></tr>
-<tr><th scope="row">Baseline welfare subsidy, appendix Table A</th><td>$1 per $14,556,184</td><td>&mdash;</td><td>&mdash;</td></tr>
-<tr><th scope="row">Discount factor 0.98, appendix Table A</th><td>$1 per $3,557,192</td><td>&mdash;</td><td>&mdash;</td></tr>
-<tr><th scope="row">Risk aversion 5, appendix Table A</th><td>$1 per $104,424</td><td>&mdash;</td><td>&mdash;</td></tr>
+<section id="part-6"><h2>6. What is implemented</h2>
+<p>The three main models, their shock targets, horizons, and reference points were checked against the paper&rsquo;s specifications.</p>
+<div class="table-wrap"><table class="data-table"><caption>Coverage.</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Paper</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Asset prices</th><td>Figure 1</td><td><a href="#asset">Exhibit 1</a></td><td>computed, with an analytical check of the unconstrained branch</td></tr>
+<tr class="best"><th scope="row">Investment policies and responses</th><td>Figures 2&ndash;3</td><td><a href="#rbc-policy">Exhibits 2</a>&ndash;<a href="#rbc-responses">3</a></td><td>computed</td></tr>
+<tr><th scope="row">Investment moments</th><td>Table 2</td><td><a href="#table2">Table 2</a></td><td>computed; partial agreement</td></tr>
+<tr><th scope="row">Investment accuracy</th><td>Figure 4</td><td><a href="#rbc-accuracy">Table 3</a>, <a href="#rbc-errors">Exhibit 4</a></td><td>computed; above the paper's bound</td></tr>
+<tr><th scope="row">Welfare subsidies</th><td>Section 4.5, appendix Table A</td><td><a href="#welfare">Welfare exhibit</a></td><td>paper values shown</td></tr>
+<tr class="best"><th scope="row">Interest rate bound: responses and moments</th><td>Figure 5, Table 4</td><td><a href="#nk-responses">Exhibit 5</a>, <a href="#table4">Tables 4</a>&ndash;<a href="#table5">5</a></td><td>computed</td></tr>
+<tr><th scope="row">New Keynesian accuracy</th><td>Figure 6, appendix Figure B</td><td><a href="#nk-accuracy">Table 6</a>, <a href="#nk-errors">Exhibit 6</a></td><td>computed; state dependence not reproduced</td></tr>
+<tr><th scope="row">Alternative calibrations</th><td>Appendix Table B</td><td><a href="#tableB">Table 7</a></td><td>computed; policy-rule ranking not reproduced</td></tr>
+<tr><th scope="row">Nonlinear benchmarks</th><td>Tables 2 and 4</td><td>none</td><td>Uncomputed. Capital evaluations left both grids tried for the investment model.</td></tr>
+<tr><th scope="row">Appendix borrowing example; footnote 5 timing</th><td>Appendix; footnote 5</td><td>none</td><td>not evaluated</td></tr>
 </tbody></table></div>
-<p>On this grid, the RISE estimate exceeds the paper's upper bound.</p>
-<figure><img src="figs/gi-rbc_accuracy.svg" alt="Consumption-share Euler errors across the printed investment-model states." loading="lazy"><figcaption>RISE consumption allocation errors; open circles mark a binding investment floor. The vertical axis is log10 of an absolute consumption share.</figcaption></figure>
-<p>Using the exact nonlinear multiplier rescaling instead gives a maximum consumption-share error of 1.32e-3; the largest pointwise effect of that rescaling is 1.65e-4. These are finite-grid accuracy measures, distinct from the welfare subsidy in equation (14). <a href="https://lguerrieri.com/downloads/occbin_appendix.pdf#page=10">Table A</a>.</p>
+<p class="takeaway">RISE covers three main models.</p>
+</section>
 
-<p>The unconstrained first-order rule is evaluated on the same 123 states, with no investment floor and zero multipliers. The paper reports errors of a similar order for the two methods and smaller piecewise-linear errors at low technology. The finite-grid maxima below compare the RISE rules directly; they are consumption shares.</p><div class="table-wrap"><table><caption>Figure 4 settings: largest absolute consumption-share Euler error by technology level.</caption><thead><tr><th>Technology</th><th>RISE, piecewise</th><th>RISE, unconstrained linear</th></tr></thead><tbody><tr><th scope="row">1</th><td>1.35e-3</td><td>5.94e-4</td></tr><tr><th scope="row">0.96</th><td>5.79e-4</td><td>1.92e-3</td></tr><tr><th scope="row">1.04</th><td>6.85e-4</td><td>6.85e-4</td></tr></tbody></table></div>
+<section id="part-7"><h2>7. The implementation and the evidence</h2>
+<div class="table-wrap" id="table1"><table class="data-table"><caption>Table 1. Calibration and model checks (paper Tables 1 and 3, Section 2.2).</caption>
+<thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Investment model (annual)</th><td>discount 0.96, depreciation 0.10, persistence 0.90, floor fraction 0.975, risk aversion 2, capital share 0.33, innovation scale 0.013</td></tr>
+<tr><th scope="row">New Keynesian model (quarterly)</th><td>discount 0.994, Calvo 0.90, output and inflation responses 0.25 and 2.5, shock persistence 0.80, elasticity 6, government share 0.20, gross inflation 1.005, labor curvature 1, innovation scale 0.005</td></tr>
+<tr><th scope="row">Labor weight &psi; (not in Table 3)</th><td>1: steady log output 0.0127 against the printed mean 0.0125</td></tr>
+<tr><th scope="row">Simulations</th><td>20,000 observations after 1,000 burn-in; same innovations with and without the constraint</td></tr>
+<tr><th scope="row">Model scale</th><td>Section 2.2 and RISE both work backward over the guessed regime path without a global state grid. Larger-model timing is unevaluated.</td></tr>
+<tr class="best"><th scope="row">Checks</th><td>reference residuals below 10<sup>&minus;9</sup>; floor, multiplier sign and complementarity hold on accepted paths</td></tr>
+</tbody></table></div>
+<p class="takeaway">Paper Table 3 omits the value of &psi;. RISE uses 1.</p>
 
-<h3>Interest rate lower-bound dynamics and moments</h3>
-<p>Figure 5 brings the discount factor to 1.019 or 0.969 over ten quarters. RISE remains at the bound for three quarters after the adverse demand shock, matching the printed piecewise-linear spell and leaving one quarter before the printed nonlinear benchmark. Its output trough is -5.65%, versus the paper's approximate &minus;6%; the unconstrained trough is -4.35%, versus approximately &minus;4%. <a href="https://lguerrieri.com/occbin.pdf#page=14">Section 5.3</a>.</p>
-<figure><img src="figs/gi-nk_responses.svg" alt="Interest rates, dispersion, inflation, and output over the printed ten-quarter experiment." loading="lazy"><figcaption>RISE responses for the four variables in Figure 5, with the unconstrained linear comparison. Inflation is an annualized percentage-point deviation from steady state; the interest rate and dispersion are levels, and output is a percent deviation.</figcaption></figure>
-<div class="table-wrap"><table><caption>Selected <a href="https://lguerrieri.com/occbin.pdf#page=15">Table 4</a> moments. Rates are annualized, and skewness is dimensionless.</caption><thead><tr><th scope="col">Measure</th><th scope="col">Paper, piecewise</th><th scope="col">Paper, nonlinear</th><th scope="col">RISE</th><th scope="col">RISE minus paper</th></tr></thead><tbody><tr><th scope="row">Frequency at the lower bound</th><td>4.2%</td><td>7.13%</td><td>3.84%</td><td>-0.365%</td></tr>
+<figure id="asset"><img src="figs/gi-asset_policy.svg" alt="Asset-price and interest-rate policies computed in RISE." loading="lazy"><figcaption>Figure 1 in RISE. Lagged asset price is zero. Prices are percent deviations and net rates are percent levels across 161 disturbances.</figcaption></figure>
+<p class="takeaway">Finite spells cut the largest adjacent price change from <span class="key">69.4930</span> to <span class="key">0.6248</span> percentage points.</p>
+
+<figure id="rbc-policy"><img src="figs/gi-rbc_policy.svg" alt="Investment against technology for the three printed capital settings." loading="lazy"><figcaption>Exhibit 2. RISE investment rules, technology &minus;3% to 2.5%, capital at 1.1, 1 and 0.975 times steady state (Figure 2).</figcaption></figure>
+<p class="takeaway">At low technology, investment reaches its &minus;2.5% floor at all three capital settings.</p>
+
+<figure id="rbc-responses"><img src="figs/gi-rbc_responses.svg" alt="Investment, consumption, and capital after negative and positive technology shocks." loading="lazy"><figcaption>Responses over 50 years to technology falling to 0.96 or rising to 1.04 (Figure 3). Solid includes the floor. Dashed omits it.</figcaption></figure>
+<p class="takeaway">The floor binds for <span class="key">14 years</span> after the decline and stays slack after the increase.</p>
+<p>Figure 3 calls the decrease positive. RISE uses a negative innovation.</p>
+
+<div class="table-wrap" id="table2"><table class="data-table" aria-describedby="gap-units"><caption>Table 2. Investment moments (paper Table 2). Printed log consumption means are about one unit above RISE&rsquo;s natural-log mean.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Paper, piecewise</th><th scope="col">Paper, nonlinear</th><th scope="col">RISE</th><th scope="col">RISE minus paper, piecewise</th></tr></thead><tbody>
+<tr><th scope="row">Mean log investment</th><td>&minus;1.015</td><td>&minus;1.015</td><td>&minus;1.022</td><td>&minus;0.0070</td></tr>
+<tr><th scope="row">Investment standard deviation</th><td>6.3%</td><td>6.2%</td><td>5.1%</td><td>&minus;1.15 pp</td></tr>
+<tr class="best"><th scope="row">Investment skewness</th><td>1.33</td><td>1.18</td><td>1.17</td><td>&minus;0.161</td></tr>
+<tr><th scope="row">Mean log consumption</th><td>1.152</td><td>1.152</td><td>0.153</td><td>&minus;0.9988</td></tr>
+<tr><th scope="row">Consumption standard deviation</th><td>4.7%</td><td>4.7%</td><td>3.6%</td><td>&minus;1.07 pp</td></tr>
+<tr class="best"><th scope="row">Consumption skewness</th><td>&minus;0.23</td><td>&minus;0.22</td><td>&minus;0.23</td><td>&minus;0.001</td></tr>
+<tr><th scope="row">Investment-consumption correlation</th><td>0.80</td><td>0.81</td><td>0.82</td><td>0.016</td></tr>
+<tr><th scope="row">Frequency at investment floor</th><td>41%</td><td>41%</td><td>36.8%</td><td>&minus;4.2 pp</td></tr>
+</tbody></table></div>
+<p class="takeaway">Skewness signs match. The floor binds 36.8% of the time against 41%.</p>
+<p id="gap-units">Percentage gaps use unrounded RISE values and are in percentage points.</p>
+
+<div class="table-wrap" id="rbc-accuracy"><table class="data-table"><caption>Table 3. Largest absolute consumption-share Euler error over 41 capital values (Figure 4). Paper: below 0.001 for the floor rule.</caption>
+<thead><tr><th scope="col">Technology</th><th scope="col">RISE, with floor</th><th scope="col">RISE, unconstrained linear</th></tr></thead><tbody>
+<tr class="best"><th scope="row">1</th><td>1.35e-3</td><td>5.94e-4</td></tr>
+<tr><th scope="row">0.96</th><td>5.79e-4</td><td>1.92e-3</td></tr>
+<tr><th scope="row">1.04</th><td>6.85e-4</td><td>6.85e-4</td></tr>
+</tbody></table></div>
+<p class="takeaway">At low technology, the floor rule gives <span class="key">5.79e-4</span> versus 1.92e-3 without the floor.</p>
+<figure id="rbc-errors"><img src="figs/gi-rbc_accuracy.svg" alt="Consumption-share Euler errors across the printed investment-model states." loading="lazy"><figcaption>Investment-floor Euler errors (Figure 4). The vertical axis shows log10 of the absolute error as a share of consumption. Open circles mark binding.</figcaption></figure>
+<p class="takeaway">Across 123 states, the floor rule&rsquo;s maximum absolute error rounds to 1.35e-3 of consumption.</p>
+
+<div class="table-wrap" id="welfare"><table class="data-table"><caption>Consumption subsidy for the piecewise-linear rule relative to the fully nonlinear solution, starting at the nonstochastic steady state (Appendix Table A).</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Paper&rsquo;s consumption subsidy</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Baseline, appendix Table A</th><td>$1 per $14,556,184</td></tr>
+<tr><th scope="row">Discount factor 0.98</th><td>$1 per $3,557,192</td></tr>
+<tr><th scope="row">Risk aversion 1</th><td>$1 per $2,793,317</td></tr>
+<tr><th scope="row">Risk aversion 5</th><td>$1 per $104,424</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE does not compute these subsidies here. The paper&rsquo;s baseline subsidy is $1 per $14,556,184.</p>
+<p>For discount factor 0.98, the text gives $1 per about $3 million of consumption. Appendix Table A gives $1 per $3,557,192.</p>
+
+<figure id="nk-responses"><img src="figs/gi-nk_responses.svg" alt="Interest rates, dispersion, inflation, and output over the printed ten-quarter experiment." loading="lazy"><figcaption>Ten quarters of RISE responses to a discount-factor shock to 1.019 or 0.969, with the unconstrained comparison (Figure 5).</figcaption></figure>
+<p class="takeaway">The bound deepens the output trough from &minus;4.35% to <span class="key">&minus;5.65%</span>.</p>
+<p>RISE uses the stated discount-factor targets. The paper caption&rsquo;s four-standard-deviation description implies different shocks.</p>
+<div class="table-wrap" id="table4"><table class="data-table"><caption>Table 4. Adverse demand shock (Figure 5). The paper reports the spell lengths and approximate output troughs in Section 5.3.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Quarters at the bound</th><td>3 (piecewise), 4 (nonlinear)</td><td>3</td></tr>
+<tr><th scope="row">Output trough, with bound</th><td>about &minus;6% (piecewise and nonlinear)</td><td>&minus;5.65%</td></tr>
+<tr><th scope="row">Output trough, unconstrained</th><td>about &minus;4%</td><td>&minus;4.35%</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE matches the piecewise spell of <span class="key">3 quarters</span>. The nonlinear spell lasts 4.</p>
+
+<div class="table-wrap" id="table5"><table class="data-table" aria-describedby="gap-units"><caption>Table 5. Selected New Keynesian moments (paper Table 4). Rates annualized. <a href="#gap-units">Gap units</a>.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Paper, piecewise</th><th scope="col">Paper, nonlinear</th><th scope="col">RISE</th><th scope="col">RISE minus paper, piecewise</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Frequency at the lower bound</th><td>4.2%</td><td>7.13%</td><td>3.84%</td><td>&minus;0.365 pp</td></tr>
 <tr><th scope="row">Mean log output</th><td>0.0125</td><td>0.0144</td><td>0.0126</td><td>0.00009</td></tr>
-<tr><th scope="row">Output standard deviation</th><td>1.44%</td><td>1.54%</td><td>1.43%</td><td>-0.012%</td></tr>
-<tr><th scope="row">Output skewness</th><td>-0.22</td><td>-0.49</td><td>-0.15</td><td>0.071</td></tr>
-<tr><th scope="row">Mean annualized inflation at the bound</th><td>1.03%</td><td>0.69%</td><td>1.03%</td><td>-0.001%</td></tr>
-<tr><th scope="row">Mean shock innovation at the bound</th><td>1.15%</td><td>0.99%</td><td>0.63%</td><td>-0.524%</td></tr></tbody></table></div>
-<p>The output volatility and conditional inflation comparisons are close to the printed piecewise-linear values. The bound is reached less often than in the paper's nonlinear benchmark, preserving the paper's comparison of certainty-equivalent and precautionary responses. The shock-innovation row is computed from the contemporaneous structural innovation, conditional on every quarter at the bound.</p>
+<tr><th scope="row">Output standard deviation</th><td>1.44%</td><td>1.54%</td><td>1.43%</td><td>&minus;0.012 pp</td></tr>
+<tr><th scope="row">Output skewness</th><td>&minus;0.22</td><td>&minus;0.49</td><td>&minus;0.15</td><td>0.071</td></tr>
+<tr><th scope="row">Mean annualized inflation at the bound</th><td>1.03%</td><td>0.69%</td><td>1.03%</td><td>&minus;0.001 pp</td></tr>
+<tr><th scope="row">Mean contemporaneous shock innovation at the bound</th><td>1.15%</td><td>0.99%</td><td>0.63%</td><td>&minus;0.524 pp</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE hits the bound <span class="key">3.84%</span> of the time, near the piecewise 4.2% and below the nonlinear 7.13%.</p>
+<p>The authors link the nonlinear benchmark&rsquo;s higher bound frequency to uncertainty. In that benchmark, a larger drop in price dispersion partly cushions the contraction.</p>
 
-<h3>New Keynesian accuracy and appendix Table B</h3>
-<p>Figure 6 varies price dispersion from 1 to 1.04 and sets the discount factor to 0.994, 0.965, or 1.023. Across the 63 states, RISE's largest consumption-share error is 1.17e-3, at discount factor 0.965, where the bound does not bind. At discount factor 1.023 the bound binds at all 21 states, and RISE's errors there are at most 4.4e-4; the paper places its largest errors, close to 0.001, at these binding states. The state dependence of the reported accuracy is therefore not reproduced. The first and second pricing-recursion errors, normalized by their respective pricing variables, are 1.64e-3 and 1.45e-3. All expectations use 31 normal quadrature nodes; the 15-node check changes the household error by at most 9.46e-5. <a href="https://lguerrieri.com/occbin.pdf#page=15">Section 5.3</a>; <a href="https://lguerrieri.com/occbin.pdf#page=16">Figure 6</a>; <a href="https://lguerrieri.com/downloads/occbin_appendix.pdf#page=5">Figures A&ndash;B discussion</a>.</p>
-<figure><img src="figs/gi-nk_accuracy.svg" alt="The household and two price-setting Euler-error profiles." loading="lazy"><figcaption>RISE intertemporal errors at the paper's discount-factor and price-dispersion settings. Open circles mark a binding interest rate floor. The bound binds at every state with discount factor 1.023 and at none of the others. The household error is a consumption share; pricing errors are normalized by their respective pricing variables.</figcaption></figure>
-<p>The unconstrained first-order rule is evaluated on the same 63 states, allowing rates below the floor. The paper reports household errors of a similar order for both methods in Figure 6 and a similar comparison for all three recursions in appendix Figure B. The maxima below measure that comparison in RISE; pricing errors use their respective pricing-variable normalizations.</p><div class="table-wrap"><table><caption>Figure 6 and appendix Figure B settings: largest absolute error within each discount-factor case.</caption><thead><tr><th>Discount factor</th><th>Equation</th><th>RISE, piecewise</th><th>RISE, unconstrained linear</th></tr></thead><tbody><tr><th scope="row">0.994</th><td>Household</td><td>1.07e-4</td><td>1.04e-4</td></tr><tr><th scope="row">0.994</th><td>First pricing recursion</td><td>6.65e-4</td><td>6.65e-4</td></tr><tr><th scope="row">0.994</th><td>Second pricing recursion</td><td>6.43e-4</td><td>6.43e-4</td></tr><tr><th scope="row">0.965</th><td>Household</td><td>1.17e-3</td><td>1.17e-3</td></tr><tr><th scope="row">0.965</th><td>First pricing recursion</td><td>6.17e-4</td><td>6.17e-4</td></tr><tr><th scope="row">0.965</th><td>Second pricing recursion</td><td>8.68e-4</td><td>8.68e-4</td></tr><tr><th scope="row">1.023</th><td>Household</td><td>4.39e-4</td><td>1.25e-3</td></tr><tr><th scope="row">1.023</th><td>First pricing recursion</td><td>1.64e-3</td><td>1.11e-3</td></tr><tr><th scope="row">1.023</th><td>Second pricing recursion</td><td>1.45e-3</td><td>8.72e-4</td></tr></tbody></table></div>
-<div class="table-wrap"><table><caption>Appendix Table B: printed piecewise-linear values and RISE. Percentage-row gaps are percentage points.</caption><thead><tr><th>Case</th><th>Measure</th><th>Paper</th><th>RISE</th><th>Difference</th></tr></thead><tbody><tr><th scope="row">Zero trend inflation; discount factor 0.9891</th><td>Frequency at the bound (%)</td><td>6.7</td><td>5.515</td><td>-1.185</td></tr><tr><th scope="row">Zero trend inflation; discount factor 0.9891</th><td>Output standard deviation (%)</td><td>1.35</td><td>1.33</td><td>-0.016</td></tr><tr><th scope="row">Zero trend inflation; discount factor 0.9891</th><td>Output skewness</td><td>-0.38</td><td>-0.30</td><td>0.084</td></tr><tr><th scope="row">Inflation response 5; output response 0</th><td>Frequency at the bound (%)</td><td>6.7</td><td>2.505</td><td>-4.195</td></tr><tr><th scope="row">Inflation response 5; output response 0</th><td>Output standard deviation (%)</td><td>0.86</td><td>1.68</td><td>0.815</td></tr><tr><th scope="row">Inflation response 5; output response 0</th><td>Output skewness</td><td>-0.66</td><td>-0.07</td><td>0.593</td></tr><tr><th scope="row">Inflation response 10</th><td>Frequency at the bound (%)</td><td>2.91</td><td>5.69</td><td>2.780</td></tr><tr><th scope="row">Inflation response 10</th><td>Output standard deviation (%)</td><td>1.69</td><td>0.85</td><td>-0.844</td></tr><tr><th scope="row">Inflation response 10</th><td>Output skewness</td><td>-0.13</td><td>-0.54</td><td>-0.412</td></tr></tbody></table></div>
-<p>RISE does not reproduce the printed volatility ranking of the two policy-rule cases. Output volatility is 1.68% with inflation response 5 and output response 0, versus 0.85% with inflation response 10. The printed values are 0.86% and 1.69%, respectively. These results leave the paper's policy-rule robustness comparison unreproduced at its stated parameter changes.</p>
-<p>Table B changes trend inflation and patience, or the policy rule's response coefficients. RISE solves these cases by working backward over the forecast path without constructing a global state grid. The paper discusses the applicability of piecewise-linear methods to larger models. <a href="https://lguerrieri.com/downloads/occbin_appendix.pdf#page=10">Table B</a>; <a href="https://lguerrieri.com/occbin.pdf#page=16">Conclusion</a>.</p>
+<div class="table-wrap" id="nk-accuracy"><table class="data-table"><caption>Table 6. Largest absolute Euler error by discount factor, 21 dispersion values each (Figure 6, appendix Figure B). Bound binds only at 1.023.</caption>
+<thead><tr><th scope="col">Discount factor</th><th scope="col">Equation</th><th scope="col">RISE, with bound</th><th scope="col">RISE, unconstrained linear</th></tr></thead><tbody>
+<tr><th scope="row">0.994</th><td>Household</td><td>1.07e-4</td><td>1.04e-4</td></tr>
+<tr><th scope="row">0.994</th><td>First pricing recursion</td><td>6.65e-4</td><td>6.65e-4</td></tr>
+<tr><th scope="row">0.994</th><td>Second pricing recursion</td><td>6.43e-4</td><td>6.43e-4</td></tr>
+<tr><th scope="row">0.965</th><td>Household</td><td>1.17e-3</td><td>1.17e-3</td></tr>
+<tr><th scope="row">0.965</th><td>First pricing recursion</td><td>6.17e-4</td><td>6.17e-4</td></tr>
+<tr><th scope="row">0.965</th><td>Second pricing recursion</td><td>8.68e-4</td><td>8.68e-4</td></tr>
+<tr class="best"><th scope="row">1.023</th><td>Household</td><td>4.39e-4</td><td>1.25e-3</td></tr>
+<tr><th scope="row">1.023</th><td>First pricing recursion</td><td>1.64e-3</td><td>1.11e-3</td></tr>
+<tr><th scope="row">1.023</th><td>Second pricing recursion</td><td>1.45e-3</td><td>8.72e-4</td></tr>
+</tbody></table></div>
+<p class="takeaway">At the bound, RISE household errors reach <span class="key">4.4e-4</span>. Paper errors peak there near 0.001.</p>
+<figure id="nk-errors"><img src="figs/gi-nk_accuracy.svg" alt="The household and two price-setting Euler-error profiles." loading="lazy"><figcaption>Errors over lagged dispersion 1 to 1.04 (Figure 6). Household errors use consumption shares. Pricing errors divide by each pricing variable. Circles mark binding.</figcaption></figure>
+<p class="takeaway">The pricing-recursion errors peak at the binding states: <span class="key">1.64e-3</span> and 1.45e-3.</p>
 
-<h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
+<div class="table-wrap" id="tableB"><table class="data-table"><caption>Table 7. Appendix Table B. Percentage gaps are in percentage points.</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Measure</th><th scope="col">Paper, piecewise</th><th scope="col">Paper, nonlinear</th><th scope="col">RISE</th><th scope="col">RISE minus paper, piecewise</th></tr></thead><tbody>
+<tr><th scope="row">Zero trend inflation; discount 0.9891</th><td>Frequency at the bound (%)</td><td>6.7</td><td>9.35</td><td>5.515</td><td>&minus;1.185</td></tr>
+<tr><th scope="row">Zero trend inflation; discount 0.9891</th><td>Output standard deviation (%)</td><td>1.35</td><td>1.51</td><td>1.33</td><td>&minus;0.016</td></tr>
+<tr><th scope="row">Zero trend inflation; discount 0.9891</th><td>Output skewness</td><td>&minus;0.38</td><td>&minus;0.76</td><td>&minus;0.30</td><td>0.084</td></tr>
+<tr><th scope="row">Inflation response 5; output response 0</th><td>Frequency at the bound (%)</td><td>6.7</td><td>9.35</td><td>2.505</td><td>&minus;4.195</td></tr>
+<tr class="best"><th scope="row">Inflation response 5; output response 0</th><td>Output standard deviation (%)</td><td>0.86</td><td>0.94</td><td>1.68</td><td>0.815</td></tr>
+<tr><th scope="row">Inflation response 5; output response 0</th><td>Output skewness</td><td>&minus;0.66</td><td>&minus;1.20</td><td>&minus;0.07</td><td>0.593</td></tr>
+<tr><th scope="row">Inflation response 10</th><td>Frequency at the bound (%)</td><td>2.91</td><td>4.41</td><td>5.69</td><td>2.780</td></tr>
+<tr class="best"><th scope="row">Inflation response 10</th><td>Output standard deviation (%)</td><td>1.69</td><td>1.72</td><td>0.85</td><td>&minus;0.844</td></tr>
+<tr><th scope="row">Inflation response 10</th><td>Output skewness</td><td>&minus;0.13</td><td>&minus;0.14</td><td>&minus;0.54</td><td>&minus;0.412</td></tr>
+</tbody></table></div>
+<p class="takeaway">RISE reverses the printed policy-rule volatility ranking. Each estimate lies within 0.02 percentage points of the other printed row.</p>
+</section>
+
+<section id="part-8"><h2>8. Weaknesses and where RISE deviates</h2>
 <ol>
-<li>Equation (11) dates its final multiplier in the current period. RISE uses the next-period timing in equation (13) and appendix equation (A.1). The effect of the current-period timing remains uncomputed.</li>
-<li>The Figure 3 caption calls a technology decrease a positive innovation despite equation (10)'s positive loading; the comparison uses a negative innovation for the decrease.</li>
-<li>Figure 5's four-standard-deviation description differs from its stated discount-factor targets; the stated levels define this comparison.</li>
-<li>The captions to Figures 4 and 6 describe percentages, and this comparison uses the consumption-share units defined in equation (13) for Figure 4 and named in the panel titles for Figure 6, consistent with the paper's dollar examples.</li>
-<li>RISE uses the innovation scale of 0.013 from Table 1. The authors' supplementary investment example uses 0.015. The effect on Table 2 volatilities and binding frequency remains unmeasured.</li>
-<li>Table 2 labels consumption means as logs but prints values about one unit above RISE's natural-log means; the printed entries and the resulting gaps are retained.</li>
-<li>The Table 4 conditional shock-innovation mean is not reproduced when interpreted as the contemporaneous innovation over all bound quarters; the comparison states that conditioning rule explicitly.</li>
-<li>The main text reports about 3,000,000 for the discount-factor-0.98 welfare denominator, whereas appendix Table A gives 3,557,192; the appendix value is retained.</li>
-<li>The investment-moment comparison in part 7 establishes only partial distributional agreement.</li>
-<li>The investment Euler-error comparison in part 7 does not reproduce the paper's baseline accuracy bound on the displayed grid.</li>
-<li>The policy-rule robustness comparison in part 7 remains unreproduced.</li>
-<li>The New Keynesian accuracy comparison in part 7 does not reproduce the printed state dependence.</li>
-<li>The paper reports nonlinear convergence difficulties for very persistent shocks, low price rigidity, and weak inflation responses, limiting benchmark comparisons outside its reported cases.</li>
-<li>Table 3 omits the labor weight &psi; of appendix equation (A.4); the comparison uses &psi; = 1, which places steady log output near Table 4's printed mean.</li>
-<li>In appendix Table B, RISE's output standard deviations for the two policy-rule cases (1.68% with inflation response 5 and output response 0; 0.85% with inflation response 10) are each within 0.02 percentage points of the printed value for the other case (1.69% and 0.86%), and the bound frequencies and skewness follow the same exchange; the printed row labels may be exchanged; the stated parameter changes are retained.</li>
-<li>Figure 6 labels its horizontal axis as current dispersion v<sub>t</sub>, whereas the appendix solution is a function of v<sub>t&minus;1</sub>; the errors above treat the axis as v<sub>t&minus;1</sub>.</li>
-<li>The remaining coverage limits are stated in part 6.</li>
+<li>RISE uses next-period timing from equation (13) and appendix (A.1), leaving equation (11)&rsquo;s current-period timing untested here.</li>
+<li>Even without the floor, investment volatility is 7.46% in RISE against the paper&rsquo;s 9.7%.</li>
+<li>The authors&rsquo; example uses innovation scale 0.015 against Table 1&rsquo;s 0.013 in RISE, with unmeasured effect.</li>
+<li>Investment Euler errors exceed the paper&rsquo;s 0.001 bound on this grid.</li>
+<li>RISE&rsquo;s New Keynesian household errors peak away from the bound.</li>
+<li>Appendix Table B&rsquo;s policy-rule labels may be exchanged. RISE uses the stated parameter changes.</li>
+<li>RISE misses the paper&rsquo;s mean shock innovation across all bound quarters.</li>
+<li><a href="#part-6">See Part 6 for coverage limits.</a></li>
 </ol>
+</section>
 </main><footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
