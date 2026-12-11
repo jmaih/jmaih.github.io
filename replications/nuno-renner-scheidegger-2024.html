@@ -74,7 +74,7 @@
 <ul>
 <li>RISE uses native Markov-switching perturbation (Chang, Maih and Tan, 2021) at orders 1&ndash;3 for comparison with the paper&rsquo;s global solution. Order one incorporates expected switches.</li>
 <li>The user writes the objective and the private-sector conditions; RISE derives the commitment and discretion conditions. The lower bound is an instrument constraint under optimal policy; the Taylor rules apply a zero floor to the prescribed rate.</li>
-<li>Under discretion, RISE at solve order n sets the derivatives of order n+1 of the future policies to zero and reports the whole order-n solution, without pruning; Dennis (2022) obtains a solution accurate to order k by solving at order k+1 and discarding the terms of order k+1, so his first-order accurate solution corresponds to RISE at order 2 with the quadratic terms dropped.</li>
+<li>Under discretion, RISE at solve order n sets the derivatives of order n+1 of the future policies to zero and reports the whole order-n solution, without pruning; Dennis (2022) obtains a solution accurate to order k by solving at order k+1 and discarding the terms of order k+1, so the paper&rsquo;s first-order accurate solution corresponds to RISE at order 2 with the quadratic terms dropped.</li>
 </ul>
 <pre tabindex="0" style="overflow-x: auto;"><code>@parameters(pss,2) eta_bar rbar_rule         % regime-specific wedge and intercept
 ETA{t} = eta_bar ;
