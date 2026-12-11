@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Dennis and Kirsanova (2021 working paper): replication with RISE</title><link rel="stylesheet" href="style.css">
+<style>
+/* Report style for replication pages (key findings, takeaways, highlighted rows). */
+  .keybox {
+    background: #e8f1fa;
+    border: 1px solid #003e74;
+    border-radius: 4px;
+    padding: 0.6rem 1rem 0.4rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .keybox h2 { margin: 0 0 0.3rem; font-size: 1.05rem; color: #003e74; border: 0; }
+  .keybox ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+  .key { color: #d6600c; font-weight: bold; }
+  .takeaway {
+    background: #fef2e0;
+    border-left: 4px solid #d6600c;
+    padding: 0.35rem 0.8rem;
+    margin: 0.6rem 0 1.4rem;
+  }
+  table thead th { background: #003e74; color: #ffffff; }
+  tr.best > * { background: #fef2e0; font-weight: bold; }
+  .text-table td {
+    text-align: left;
+    white-space: normal;
+  }
+  #coverage-table td:last-child {
+    min-width: 14rem;
+    text-align: left;
+    white-space: normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    .keybox { background: #16283a; border-color: #7fb3d3; }
+    .keybox h2 { color: #7fb3d3; }
+    .key { color: #f0a060; }
+    .takeaway { background: #2e2416; border-left-color: #f0a060; }
+    table thead th { background: #1f4e79; }
+    tr.best > * { background: #2e2416; }
+  }
+</style></head>
+<body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<nav><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
+<main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+<h1 class="page-title">Dennis and Kirsanova (2021 working paper): policy biases in a model with labor market frictions</h1>
+<p class="citation">Dennis, R., and T. Kirsanova (2026). <i>Policy Biases in a Model with Labor-Market Frictions.</i> <a href="https://doi.org/10.1111/jmcb.70046">Journal of Money, Credit and Banking</a>, Early View, February 17, 2026. The replication uses the calibration and exhibit numbering in <a href="https://ssrn.com/abstract=3889802">CAMA Working Paper 63/2021</a> (July 2021).</p>
+
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>In the paper, the standard deviation of annualized inflation is <span class="key">0.78</span> point under discretion and <span class="key">0.37</span> under commitment.</li>
+<li>In RISE, discretionary inflation averages <span class="key">1.81%</span> a year against 1.82% in the paper, and the nominal rate averages <span class="key">5.85%</span> against 5.86%.</li>
+<li>Mean output, consumption, hours, employment and tightness agree with the paper&rsquo;s global solution to within <span class="key">0.0007</span> under both policies.</li>
+<li>The user writes the household objective and the private-sector equations. RISE derives both policies. Building and solving under both took <span class="key">35 seconds</span>.</li>
+</ul></div>
+
+<h2 id="problem">1. The problem the paper solves</h2>
+<p>Labor markets face shocks to matching efficiency and to workers&rsquo; bargaining power, besides technology, preference and markup shocks. The paper asks how monetary policy should respond when prices are sticky and the steady state is inefficient. It compares commitment, discretion and simple rules.</p>
+
+<h2 id="importance">2. Why it matters</h2>
+<p>Labor-market shocks feature in accounts of unemployment swings. If optimal policy offsets them well even under discretion, time inconsistency and forward guidance matter little for these shocks.</p>
+
+<h2 id="method">3. How the paper solves it</h2>
+<p>Firms post vacancies, bargain with workers over wages and hours, and pay Rotemberg costs to change prices. Five AR(1) shocks hit technology, matching efficiency, bargaining power, consumption preferences and the elasticity of substitution among goods. The authors solve the nonlinear model on Smolyak sparse grids with up to 3,937 nodes across their specifications.</p>
+
+<h2 id="results">4. The results</h2>
+<ol>
+<li>Mean real outcomes are close under commitment, discretion and flexible prices (<a href="#table2">Table 2</a>).</li>
+<li>Discretion raises mean inflation by 1.816 percentage points and increases inflation volatility (<a href="#table2">Table 2</a>).</li>
+<li>Mean employment, output and consumption fall below the flexible-price steady state (<a href="#table2">Table 2</a>).</li>
+<li>Commitment and discretion usually respond similarly, with opposite nominal-rate responses to a substitution shock (<a href="#irfs">Figures 1&ndash;5</a>).</li>
+<li>Optimal policy broadly tracks flexible-price real responses, especially after matching-efficiency shocks (<a href="#irfs">Figures 1&ndash;5</a>).</li>
+<li>Strict inflation targeting resembles optimal policy, and Taylor rules amplify nominal responses and distort labor-market outcomes (<a href="#rules">Figure 6</a>).</li>
+<li>Both Taylor-type rules produce negative nominal rates more often than discretion (<a href="#table3">Table 3</a>).</li>
+</ol>
+
+<h2 id="rise">5. How RISE implements the paper</h2>
+<ul>
+<li>RISE solves both policies by second-order perturbation around the inefficient steady state, where the paper uses a global sparse-grid solution, because the RISE optimal-policy solver works by perturbation.</li>
+<li>The user writes the objective and the private-sector equations. RISE derives the commitment and the discretionary conditions.</li>
+<li>Under discretion, RISE at solve order n sets the derivatives of order n+1 of the future policies to zero and reports the whole order-n solution, without pruning, while <a href="https://doi.org/10.1016/j.jedc.2022.104349">Dennis (2022)</a> obtains a solution accurate to order k by solving at order k+1 and discarding the terms of order k+1, so his first-order accurate solution corresponds to RISE at order 2 with the quadratic terms dropped.</li>
+<li>The discretionary solves start from the commitment steady state.</li>
+</ul>
+<pre tabindex="0" style="overflow-x: auto;"><code>@optimization_problem{discount=beta} ZETA*log(C) + chi*N*((1-H)^(1-v)-1)/(1-v);
+m  = dsge_model({modelFile,'max_deriv_order',2});
+mc = solve(m,'solve_policy_type','ramsey','solve_order',2);
+md = solve(m,options{:},'solve_policy_type','discretion','solve_order',2);
+db = simulate(md,'simul_periods',100000,'simul_order',2,'simul_pruned',true);
+gi = irf(md,'irf_type','girf','irf_periods',20);</code></pre>
+
+<h2 id="scope">6. What is implemented</h2>
+<p>The model follows equations (36)&ndash;(40) and the calibration in Section 4, with the wage and flexible-price equations checked against the deterministic benchmarks in Table 2.</p>
+<div class="table-wrap"><table id="coverage-table"><caption>Coverage of the second-order solutions.</caption><thead><tr><th scope="col">Case</th><th scope="col">Paper exhibit</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Deterministic steady state</th><td>Table 2</td><td><a href="#table2">Table</a></td><td>Matches for output, consumption, hours, employment, unemployment, tightness and the real rate; searching and vacancy rates differ (Part 8)</td></tr>
+<tr><th scope="row">Means and standard deviations, commitment and discretion</th><td>Table 2</td><td><a href="#table2">Table</a></td><td>Rate means within 0.02 point of the paper, with lower inflation and interest-rate volatility</td></tr>
+<tr><th scope="row">Responses to the five shocks</th><td>Figures 1&ndash;5</td><td><a href="#irfs">Figures</a></td><td>Commitment, discretion and flexible prices, including the real wage</td></tr>
+<tr><th scope="row">Flexible-price means and responses</th><td>Table 2, Figures 1&ndash;5</td><td><a href="#table2">Table</a>, <a href="#irfs">Figures</a></td><td>Means close to the paper, with lower volatility of vacancies, tightness, unemployment and the real rate</td></tr>
+<tr><th scope="row">Real wages under all policies</th><td>Table 2, Figures 1&ndash;5</td><td><a href="#table2">Table</a>, <a href="#irfs">Figures</a></td><td>Mean wages within 0.0006 of the paper</td></tr>
+<tr><th scope="row">Simple rules</th><td>Figure 6</td><td><a href="#rules">Figure</a></td><td>Three rules, with a differing unemployment-rule response</td></tr>
+<tr><th scope="row">Negative nominal rates</th><td>Table 3</td><td><a href="#table3">Table</a></td><td>All six policies, one million quarters each</td></tr>
+<tr><th scope="row">Initial-state averaging</th><td>Figure 6</td><td>None</td><td>RISE starts from the deterministic steady state.</td></tr>
+</tbody></table></div>
+
+<h2 id="evidence">7. The implementation and the evidence</h2>
+<div class="table-wrap"><table class="text-table"><caption>Settings. Calibration from Table 1 and Section 4.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Discount factor, price-adjustment cost, mean substitution elasticity</th><td>0.99, 80, 11</td></tr>
+<tr><th scope="row">Separation rate, matching efficiency, matching elasticity, bargaining power</th><td>0.12, 0.66, 0.72, 0.72</td></tr>
+<tr><th scope="row">Shocks: persistence and s.d.</th><td>Technology 0.95, 0.008; matching 0.80, 0.032; bargaining 0.80, 0.028; preference 0.70, 0.006; substitution 0.85, 0.12</td></tr>
+<tr><th scope="row">Simulation</th><td>100,000 quarters after 1,000 burn-in, pruned, order 2</td></tr>
+<tr><th scope="row">Units</th><td>Rates in annualized percent; unemployment, searching and vacancy rates in percent</td></tr>
+</tbody></table></div>
+<p class="takeaway">All five shock processes use the working paper&rsquo;s calibration.</p>
+
+<h3 id="table2">Steady state and simulated means</h3>
+<div class="table-wrap"><table><caption>Means and standard deviations (parentheses). Paper values are printed in Table 2. Both steady states use flexible prices.</caption><thead><tr><th scope="col">Variable</th><th scope="col">Steady state, paper (flexible prices)</th><th scope="col">Steady state, RISE</th><th scope="col">Commitment, paper</th><th scope="col">Commitment, RISE</th><th scope="col">Discretion, paper</th><th scope="col">Discretion, RISE</th><th scope="col">Flexible prices, paper</th><th scope="col">Flexible prices, RISE</th></tr></thead><tbody>
+<tr><th scope="row">Output</th><td>0.3732</td><td>0.3732</td><td>0.3729 (0.0109)</td><td>0.3728 (0.0110)</td><td>0.3730 (0.0109)</td><td>0.3730 (0.0108)</td><td>0.3728 (0.0110)</td><td>0.3731 (0.0109)</td></tr>
+<tr><th scope="row">Consumption</th><td>0.3631</td><td>0.3631</td><td>0.3628 (0.0105)</td><td>0.3628 (0.0105)</td><td>0.3626 (0.0105)</td><td>0.3626 (0.0103)</td><td>0.3627 (0.0105)</td><td>0.3631 (0.0106)</td></tr>
+<tr><th scope="row">Hours worked</th><td>0.3968</td><td>0.3968</td><td>0.3967 (0.0022)</td><td>0.3967 (0.0022)</td><td>0.3968 (0.0022)</td><td>0.3968 (0.0022)</td><td>0.3966 (0.0025)</td><td>0.3966 (0.0024)</td></tr>
+<tr><th scope="row">Employment</th><td>0.9405</td><td>0.9405</td><td>0.9397 (0.0119)</td><td>0.9397 (0.0119)</td><td>0.9397 (0.0119)</td><td>0.9399 (0.0117)</td><td>0.9396 (0.0120)</td><td>0.9402 (0.0095)</td></tr>
+<tr><th scope="row">Unemployment rate</th><td>5.9470</td><td>5.9470</td><td>6.0283 (1.1885)</td><td>6.0306 (1.1908)</td><td>6.0253 (1.1902)</td><td>6.0113 (1.1679)</td><td>6.0377 (1.1985)</td><td>5.9774 (0.9535)</td></tr>
+<tr><th scope="row">Searching rate</th><td>17.9470</td><td>17.2334</td><td>17.3049 (1.0459)</td><td>17.3070 (1.0479)</td><td>17.3022 (1.0474)</td><td>17.2899 (1.0278)</td><td>17.3132 (1.0547)</td><td>17.2601 (0.8391)</td></tr>
+<tr><th scope="row">Vacancy rate</th><td>17.4579</td><td>16.7637</td><td>16.7374 (2.4571)</td><td>16.7479 (2.4808)</td><td>16.7473 (2.4758)</td><td>16.7429 (2.4677)</td><td>16.7188 (2.5113)</td><td>16.7111 (0.9643)</td></tr>
+<tr><th scope="row">Tightness</th><td>0.9727</td><td>0.9727</td><td>0.9731 (0.1681)</td><td>0.9738 (0.1708)</td><td>0.9738 (0.1689)</td><td>0.9740 (0.1682)</td><td>0.9717 (0.1715)</td><td>0.9697 (0.0620)</td></tr>
+<tr><th scope="row">Real wage</th><td>0.8802</td><td>0.8802</td><td>0.8791 (0.0296)</td><td>0.8789 (0.0296)</td><td>0.8791 (0.0296)</td><td>0.8792 (0.0295)</td><td>0.8783 (0.0310)</td><td>0.8789 (0.0299)</td></tr>
+<tr><th scope="row">Real interest rate</th><td>4.0404</td><td>4.0404</td><td>4.0246 (1.3745)</td><td>4.0320 (1.3184)</td><td>4.0220 (1.2534)</td><td>4.0204 (1.2304)</td><td>4.0219 (1.2701)</td><td>4.0053 (1.1621)</td></tr>
+<tr class="best"><th scope="row">Inflation rate</th><td>&ndash;</td><td>&ndash;</td><td>0.0006 (0.3739)</td><td>0.0004 (0.3588)</td><td>1.8168 (0.7767)</td><td>1.8100 (0.7244)</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><th scope="row">Nominal interest rate</th><td>&ndash;</td><td>&ndash;</td><td>4.0260 (1.3079)</td><td>4.0328 (1.2816)</td><td>5.8592 (1.5552)</td><td>5.8500 (1.5004)</td><td>&ndash;</td><td>&ndash;</td></tr>
+</tbody></table></div>
+<p class="takeaway">Discretion raises mean inflation by 1.810 percentage points in RISE and 1.816 points in the paper, relative to commitment. Under flexible prices, the vacancy-rate standard deviation is 0.96 percentage point in RISE and 2.51 in the paper.</p>
+
+<h3 id="irfs">Responses to the five shocks</h3>
+<p>The figures show a positive one-standard-deviation shock in quarter 1 of 20. Percent changes use the flexible-price steady state, and Figures 1&ndash;5 average 10,000 replications across 1,000 simulated starts. Figure 6 uses 50 future-shock draws from steady state, while the working paper averages over initial states and future innovations.</p>
+<figure><img src="figs/dk-fig1.png" alt="Responses of twelve variables to a technology shock under commitment, discretion, and flexible prices." loading="lazy"><figcaption>Paper Figure 1 comparison. Responses to a technology shock.</figcaption></figure>
+<p class="takeaway">Output rises about 0.8% on impact under both policies, as in the paper&rsquo;s figure.</p>
+<figure><img src="figs/dk-fig2.png" alt="Responses of twelve variables to a matching-efficiency shock under commitment, discretion, and flexible prices." loading="lazy"><figcaption>Paper Figure 2 comparison. Responses to a matching-efficiency shock.</figcaption></figure>
+<p class="takeaway">Unemployment falls about 0.45 percentage point at the trough in both sources. In both, the decline starts one quarter after impact.</p>
+<figure><img src="figs/dk-fig3.png" alt="Responses of twelve variables to a bargaining-power shock under commitment, discretion, and flexible prices." loading="lazy"><figcaption>Paper Figure 3 comparison. Responses to a bargaining-power shock.</figcaption></figure>
+<p class="takeaway">The vacancy rate drops about 1.6 percentage points on impact under both policies, close to the paper&rsquo;s figure.</p>
+<figure><img src="figs/dk-fig4.png" alt="Responses of twelve variables to a consumption-preference shock under commitment, discretion, and flexible prices." loading="lazy"><figcaption>Paper Figure 4 comparison. Responses to a consumption-preference shock.</figcaption></figure>
+<p class="takeaway">Consumption rises about 0.14% on impact under both policies, as in the paper&rsquo;s figure.</p>
+<figure><img src="figs/dk-fig5.png" alt="Responses of twelve variables to a shock to the elasticity of substitution under commitment, discretion, and flexible prices." loading="lazy"><figcaption>Paper Figure 5 comparison. Responses to an elasticity-of-substitution shock.</figcaption></figure>
+<p class="takeaway">The nominal rate rises under commitment and falls under discretion in both sources. RISE&rsquo;s impact responses are within about 0.04 annualized percentage point of Figure 5L.</p>
+
+<h3 id="rules">Responses under simple rules</h3>
+<figure><img src="figs/dk-fig6.png" alt="Responses of six variables to five shocks under six monetary policies." loading="lazy"><figcaption>Working paper Figure 6 comparison. Responses under optimal policy, flexible prices, and three simple rules.</figcaption></figure>
+<p class="takeaway">Under the unemployment rule, a matching shock raises inflation on impact by 0.26 annualized percentage point in RISE and lowers it by about 0.46 point in the paper.</p>
+
+<h3 id="table3">Frequency of negative nominal rates</h3>
+<div class="table-wrap"><table><caption>Printed Table 3 and RISE simulations with unconstrained rates. Mean inflation is annualized. Probabilities are fractions.</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">Mean inflation (%), paper</th><th scope="col">Mean inflation (%), RISE</th><th scope="col">Probability, paper</th><th scope="col">Probability, RISE</th></tr></thead><tbody>
+<tr><th scope="row">Commitment</th><td>0.00043</td><td>0.00044</td><td>0.00077</td><td>0.00073</td></tr>
+<tr><th scope="row">Discretion</th><td>1.81702</td><td>1.81758</td><td>0.00001</td><td>0.00001</td></tr>
+<tr><th scope="row">Growth rule</th><td>1.78916</td><td>1.78797</td><td>0.00015</td><td>0.00012</td></tr>
+<tr class="best"><th scope="row">Unemployment rule</th><td>1.81058</td><td>1.71313</td><td>0.00296</td><td>0.00026</td></tr>
+<tr><th scope="row">Strict inflation targeting</th><td>1.80000</td><td>1.80000</td><td>0.00000</td><td>0.00000</td></tr>
+<tr><th scope="row">Flexible prices</th><td>0.00000</td><td>0.00000</td><td>0.00054</td><td>0.00020</td></tr>
+</tbody></table></div>
+<p class="takeaway">Under the unemployment rule, RISE gives 260 negative-rate quarters per million, compared with 2,960 per million in the paper. Mean inflation is 1.713% a year in RISE and 1.811% in the paper.</p>
+
+<h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
+<ol>
+<li>Table 2 reports steady-state searching and vacancy rates about 0.7 point above the values implied by the model equations.</li>
+<li>Under commitment and discretion, RISE inflation and interest-rate standard deviations are up to 0.06 annualized point below the paper&rsquo;s.</li>
+<li>See Part 6 for coverage limits.</li>
+</ol>
+</main>
+<footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
