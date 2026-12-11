@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Erceg, Lindé and Trabandt (2026): replication with RISE</title><link rel="stylesheet" href="style.css">
+<style>
+/* Report style for replication pages (key findings, takeaways, highlighted rows). */
+  .keybox {
+    background: #e8f1fa;
+    border: 1px solid #003e74;
+    border-radius: 4px;
+    padding: 0.6rem 1rem 0.4rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .keybox h2 { margin: 0 0 0.3rem; font-size: 1.05rem; color: #003e74; border: 0; }
+  .keybox ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+  .key { color: #d6600c; font-weight: bold; }
+  .takeaway {
+    background: #fef2e0;
+    border-left: 4px solid #d6600c;
+    padding: 0.35rem 0.8rem;
+    margin: 0.6rem 0 1.4rem;
+  }
+  table thead th { background: #003e74; color: #ffffff; }
+  tr.best > * { background: #fef2e0; font-weight: bold; }
+  .text-table td {
+    text-align: left;
+    white-space: normal;
+  }
+  #coverage-table td:last-child {
+    min-width: 14rem;
+    text-align: left;
+    white-space: normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    .keybox { background: #16283a; border-color: #7fb3d3; }
+    .keybox h2 { color: #7fb3d3; }
+    .key { color: #f0a060; }
+    .takeaway { background: #2e2416; border-left-color: #f0a060; }
+    table thead th { background: #1f4e79; }
+    tr.best > * { background: #2e2416; }
+  }
+</style></head>
+<body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<nav><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
+
+
+<main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+<h1 class="page-title">Erceg, Lind&eacute; and Trabandt (2026): monetary policy and inflation scares</h1>
+<p class="citation">Erceg, C., J. Lind&eacute;, and M. Trabandt (2026). <i>Monetary Policy and Inflation Scares.</i> Draft of September 9, 2026.</p>
+
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>Under the baseline forecast rule, a large persistent cost-push shock expands output and produces a <span class="key">5.03%</span> inflation peak in RISE.</li>
+<li>In RISE, persistent cost push explains <span class="key">40.10%</span> of above-target inflation in 2021Q1&ndash;2022Q4.</li>
+<li>RISE&rsquo;s recursive perfect foresight updates the path after each quarterly surprise.</li>
+<li>At the plotted shock size and &omega; = 0.75, the Figure 5 gap is <span class="key">0.006</span> point.</li>
+</ul></div>
+
+<h2 id="problem">1. The problem the paper solves</h2>
+<p>Why did inflation surge after Covid while activity stayed strong?</p>
+
+<h2 id="importance">2. Why it matters</h2>
+<p>Looking through supply shocks risks missing persistent inflation.</p>
+
+<h2 id="method">3. How the paper solves it</h2>
+<p>The sticky-price, sticky-wage model combines Kimball curvature, state-dependent indexation, and learning. Policy reacts to anticipated inflation six quarters ahead. Forecasts use certainty equivalence.</p>
+
+<h2 id="results">4. The results</h2>
+<ol>
+<li><a href="#fig5">A large persistent shock creates an inflation hump and output expansion (Figure 5).</a></li>
+<li><a href="#fig67">Indexation and Kimball curvature create the hump (Figures 2B, 6).</a></li>
+<li><a href="#fig67">Larger shocks widen the nonlinear and linearized response gap (Figure 7).</a></li>
+<li><a href="#fig8">Reacting to current inflation lowers inflation and output. A ten-quarter horizon raises both (Figure 8).</a></li>
+<li><a href="#losses">The baseline rule minimizes five-year loss across the three rules (p. 32).</a></li>
+<li><a href="#fig9">The forecast rule looks through transitory shocks. The outcome rule tightens (Figure 9).</a></li>
+<li><a href="#learning">Faster learning raises the policy rate sooner, yet inflation peaks higher (Figure C.5).</a></li>
+<li><a href="#historical-fit">One-step predictions track the three targets. The model real wage falls less than the data (Figure 3).</a></li>
+<li><a href="#shock-attribution">Cost push drives above-target inflation, and indexation amplifies surges (Figure 4).</a></li>
+</ol>
+
+<h2 id="rise">5. How RISE implements the paper</h2>
+<ul>
+<li>RISE uses the paper&rsquo;s recursive perfect foresight with quarterly surprises and Kalman forecasts.</li>
+<li>The lower bound and indexation floor are exact kinks.</li>
+</ul>
+<pre tabindex="0" style="overflow-x: auto;"><code>m = dsge_model('elt_nonlinear.rs','sstate_file','elt_sstate','smooth_kinks',false);
+plan = simplan(m,[0,250],1,'shockInit','zero','recursive',1);
+plan = append(plan,'EPS_A',1:120,u/sig_a);          % surprises, one per quarter
+sims = perfect_foresight(m,'simul_historical_data',plan);</code></pre>
+
+<h2 id="scope">6. What is implemented</h2>
+<p>Two independent builds verify the appendix model.</p>
+<div class="table-wrap"><table id="coverage-table"><caption>Maximum absolute gaps from printed figures.</caption><thead><tr><th scope="col">Case</th><th scope="col">Paper</th><th scope="col">RISE</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Indexation</th><td>Figure 2</td><td><a href="#fig67">Responses</a></td><td>Function within 2&times;10<sup>&minus;6</sup>, expectations within 0.21</td></tr>
+<tr class="best"><th scope="row">Historical fit</th><td>Figures 3&ndash;4, Table B.2</td><td><a href="#historical-fit">Fit</a>, <a href="#shock-attribution">attribution</a></td><td>Close surge shares and an initial-state gap</td></tr>
+<tr><th scope="row">Persistent shock</th><td>Figure 5</td><td><a href="#fig5">Figure, table</a></td><td>Shapes and timing reproduced</td></tr>
+<tr><th scope="row">Model variants</th><td>Figures 6&ndash;7</td><td><a href="#fig67">Figure</a></td><td>Ordering reproduced, gap 0.21</td></tr>
+<tr><th scope="row">Rule horizons</th><td>Figure 8, p. 32</td><td><a href="#fig8">Figure, table</a></td><td>Loss ranking reproduced; levels differ</td></tr>
+<tr><th scope="row">Transitory shock</th><td>Figures 9, C.4</td><td><a href="#fig9">Figure</a></td><td>0.007 at plotted size, 0.84 at stated size</td></tr>
+<tr><th scope="row">Discount-factor shock</th><td>Figure C.3</td><td>Numerical comparison</td><td>Economic panels within 0.19</td></tr>
+<tr><th scope="row">Learning</th><td>Figure C.5</td><td><a href="#learning">Peak comparison</a></td><td>Inflation peak ordering and policy-rate timing reproduced</td></tr>
+<tr><th scope="row">Estimation and data densities</th><td>Table B.1, pp. 23&ndash;24</td><td>&ndash;</td><td>Omitted</td></tr>
+</tbody></table></div>
+
+<h2 id="evidence">7. The implementation and the evidence</h2>
+<div class="table-wrap"><table class="text-table"><caption>Settings.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Calibrated (Table 1)</th><td>&beta; 0.995, habit 0.7, rule 0.85 / 2.5 / 0.125, Calvo 2/3 and 0.75, Kimball &minus;8 and &minus;6, &omega; 0.8</td></tr>
+<tr><th scope="row">Indexation and shocks</th><td>Posterior mean indexation curvature 0.0064. Implied persistent and transitory innovation s.d. 0.000326 and 0.001278.</td></tr>
+<tr class="best"><th scope="row">Impulse responses</th><td>250-quarter terminal date, 120 surprise dates, learning gain 0.1667</td></tr>
+<tr><th scope="row">Checks</th><td>Steady-state residual 1.8&times;10<sup>&minus;15</sup>, linearization gap 4.1&times;10<sup>&minus;15</sup>, terminal-date sensitivity 1.2&times;10<sup>&minus;9</sup> (150&ndash;450 quarters)</td></tr>
+<tr><th scope="row">History</th><td>BEA, BLS, Federal Reserve. Training smoother, 1959Q2&ndash;1968Q3.</td></tr>
+</tbody></table></div>
+<p class="takeaway">Independent responses agree within <span class="key">8.2&times;10<sup>&minus;12</sup></span>.</p>
+
+<h3 id="fig5">The persistent cost-push shock</h3>
+<figure><img src="figs/elt-fig5.png" alt="Inflation rises from 3.95 to a peak of 5.03 percent in quarter 4; output peaks at 0.37 percent; indexation peaks at 0.325 in quarter 8." loading="lazy"><figcaption>RISE, printed 0.2% shock (Figure 5).</figcaption></figure>
+<p class="takeaway">Output rises <span class="key">0.37%</span> before contracting.</p>
+<div class="table-wrap"><table><caption>Figure 5 inflation gaps, 25 quarters, annualized points.</caption><thead><tr><th scope="col">Calibration</th><th scope="col">Gap</th><th scope="col">Peak (%)</th></tr></thead><tbody>
+<tr><th scope="row">Printed: &omega; = 0.8, shock 0.2 percent</th><td>0.187</td><td>5.03</td></tr>
+<tr><th scope="row">&omega; = 0.8, plotted shock 0.189 percent</th><td>0.228</td><td>4.72</td></tr>
+<tr class="best"><th scope="row">&omega; = 0.75, plotted shock</th><td>0.006</td><td>4.91</td></tr>
+<tr><th scope="row">Paper&rsquo;s figure</th><td>&ndash;</td><td>4.91</td></tr>
+</tbody></table></div>
+<p class="takeaway">Adjusting both inputs cuts the gap <span class="key">33-fold</span>.</p>
+
+<h3 id="fig67">What creates the hump</h3>
+<figure><img src="figs/elt-fig6-7.png" alt="Left: inflation peaks at 5.03 nonlinear, 4.68 without indexation, 3.70 linearized. Right: peak inflation by shock size; the gap shrinks for small shocks." loading="lazy"><figcaption>RISE model variants and shock sizes (Figures 6&ndash;7).</figcaption></figure>
+<p class="takeaway">Quartering the shock cuts the inflation peak gap from <span class="key">1.33</span> to 0.05 points.</p>
+
+<h3 id="fig8">Rule horizons</h3>
+<figure><img src="figs/elt-fig8.png" alt="Inflation, output and policy rate under three rules. The current-inflation rule raises the rate to 6.62 percent and output falls 2.8 percent." loading="lazy"><figcaption>RISE rule horizons (Figure 8).</figcaption></figure>
+<p class="takeaway">The current-inflation rule cuts output by <span class="key">2.80%</span>.</p>
+<div id="losses" class="table-wrap"><table><caption>Five-year losses (p. 32). RISE equally weights squared inflation and output gaps.</caption><thead><tr><th scope="col">Rule</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Six quarters ahead</th><td>67</td><td>76.5</td></tr>
+<tr><th scope="row">Current inflation</th><td>95</td><td>107.4</td></tr>
+<tr><th scope="row">Ten quarters ahead</th><td>98</td><td>113.3</td></tr>
+<tr><th scope="row">Output weight equalizing first two</th><td>0.57</td><td>0.576</td></tr>
+</tbody></table></div>
+<p class="takeaway">Losses run <span class="key">13&ndash;16%</span> higher.</p>
+
+<h3 id="fig9">A transitory shock</h3>
+<figure><img src="figs/elt-fig9.png" alt="Transitory shock: inflation falls quickly under both rules; output falls 0.82 percent under the outcome rule and barely moves under the forecast rule." loading="lazy"><figcaption>RISE, stated shock size (Figure 9).</figcaption></figure>
+<p class="takeaway">Output falls <span class="key">0.82%</span> under the outcome rule versus 0.08% under the forecast rule.</p>
+
+<h3 id="learning">Learning</h3>
+<div class="table-wrap"><table><caption>Peak inflation, Figure C.5. Paper values read from plotted lines.</caption><thead><tr><th scope="col">Persistent/transitory shock s.d. ratio</th><th scope="col">Paper peak inflation (APR, %)</th><th scope="col">RISE peak inflation (APR, %)</th><th scope="col">Policy-rate peak quarter (both)</th></tr></thead><tbody>
+<tr><th scope="row">1/10</th><td>3.08</td><td>3.15</td><td>10</td></tr>
+<tr class="best"><th scope="row">&asymp;1/4 (baseline)</th><td>4.91</td><td>5.03</td><td>7</td></tr>
+<tr><th scope="row">1/3</th><td>6.01</td><td>6.13</td><td>7</td></tr>
+<tr><th scope="row">1/2</th><td>7.92</td><td>8.02</td><td>6</td></tr>
+</tbody></table></div>
+<p class="takeaway">The largest inflation path gap is <span class="key">0.34</span> annualized percentage point.</p>
+
+<h3 id="accuracy">Accuracy of the paper's method</h3>
+<div class="table-wrap"><table><caption>Log<sub>10</sub> relative errors (Figure 5 experiment).</caption><thead><tr><th scope="col">Measure</th><th scope="col">Paper&rsquo;s method</th><th scope="col">Linearized</th></tr></thead><tbody>
+<tr><th scope="row">Residual along own forecasts</th><td>&minus;10.08</td><td>&minus;0.91</td></tr>
+<tr class="best"><th scope="row">One-step error in the first pricing equation (n6)</th><td>&minus;1.56</td><td>&minus;0.67</td></tr>
+</tbody></table></div>
+<p class="takeaway">The first pricing equation&rsquo;s error over shocks reaches <span class="key">10<sup>&minus;1.56</sup></span>.</p>
+
+<h3 id="historical-fit">Historical fit</h3>
+<figure><a href="figs/elt-fig3.png" aria-label="Open the full-size historical-fit figure"><img src="figs/elt-fig3.png" alt="Left: core inflation, real GDP gap, and federal funds rate data and one-quarter-ahead forecasts. Right: ECI wage inflation (observations from 2001Q2), survey expectations, and real wages. Model real wages are percent from steady state on the left axis. Detrended data are percent from trend on the right axis." width="2281" height="1557" loading="lazy"></a><figcaption>Inversion matches three targets with a funds-rate floor, 1968Q4&ndash;2025Q3. Left dashed lines show one-quarter-ahead forecasts (Figure 3).</figcaption></figure>
+<p class="takeaway">One-quarter-ahead inflation RMSE is 0.98 annualized percentage point. The model real wage bottoms at <span class="key">&minus;1.58%</span> from steady state (&minus;1.44% read from Figure 3). Detrended data reach &minus;3.79% (&minus;3.82% read).</p>
+
+<h3 id="shock-attribution">Inflation attribution</h3>
+<figure><a href="figs/elt-fig4.png" aria-label="Open the full-size inflation-attribution figure"><img src="figs/elt-fig4.png" alt="RISE shock contributions to inflation above target, linearized inflation, the indexation factor, and inflation with indexation set to zero." width="2227" height="1326" loading="lazy"></a><figcaption>RISE attribution (Figure 4). Gray bars compare trained and steady-state starts with all shocks.</figcaption></figure>
+<p class="takeaway">Removing indexation cuts 1974Q4 inflation by <span class="key">5.38</span> annualized points.</p>
+<div class="table-wrap"><table><caption>2021Q1&ndash;2022Q4 shares. Paper readings from Figure 4.</caption><thead><tr><th scope="col">Denominator</th><th scope="col">RISE persistent / transitory</th><th scope="col">Paper persistent / transitory</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Inflation above target</th><td>40.10% / 41.56%</td><td>39.27% / 42.96%</td></tr>
+<tr><th scope="row">Aggregate cost push</th><td>49.10% / 50.90%</td><td>47.76% / 52.24%</td></tr>
+</tbody></table></div>
+<p class="takeaway">The largest share gap is <span class="key">1.40</span> percentage points.</p>
+
+<h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
+<p>See Part 6.</p>
+<ol>
+<li>The plotted paths fit &omega; = 0.75 and shocks of 0.189% and 0.193%, versus stated 0.8, 0.2%, and 0.25%.</li>
+<li>The paper leaves the loss formula, terminal date, and certainty-equivalence accuracy unspecified.</li>
+<li>Figure 2A follows appendix equation (n29), with equation (9) differing at the smallest curvature.</li>
+<li>Page 34 says faster learning limits inflation, while Figure C.5 (p. 68) and RISE show higher peaks.</li>
+<li>The cost-push split is unspecified, so RISE averages both orders of entry within each shock setting.</li>
+<li>Appendix B.4 starts subsets at steady state, leaving 1968Q4&rsquo;s gray bar unexplained (Figure 4 +1.30 APR points, RISE +2.80).</li>
+<li>RISE uses current-vintage data, a real-wage ECI splice, and a 0.82-point wage wedge versus the paper&rsquo;s 0.68.</li>
+</ol>
+</main><footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
