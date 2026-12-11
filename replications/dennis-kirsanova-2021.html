@@ -75,7 +75,7 @@
 <ul>
 <li>RISE solves both policies by second-order perturbation around the inefficient steady state, where the paper uses a global sparse-grid solution, because the RISE optimal-policy solver works by perturbation.</li>
 <li>The user writes the objective and the private-sector equations. RISE derives the commitment and the discretionary conditions.</li>
-<li>Under discretion, RISE at solve order n sets the derivatives of order n+1 of the future policies to zero and reports the whole order-n solution, without pruning, while <a href="https://doi.org/10.1016/j.jedc.2022.104349">Dennis (2022)</a> obtains a solution accurate to order k by solving at order k+1 and discarding the terms of order k+1, so his first-order accurate solution corresponds to RISE at order 2 with the quadratic terms dropped.</li>
+<li>Under discretion, RISE at solve order n sets the derivatives of order n+1 of the future policies to zero and reports the whole order-n solution, without pruning, while <a href="https://doi.org/10.1016/j.jedc.2022.104349">Dennis (2022)</a> obtains a solution accurate to order k by solving at order k+1 and discarding the terms of order k+1, so the paper&rsquo;s first-order accurate solution corresponds to RISE at order 2 with the quadratic terms dropped.</li>
 <li>The discretionary solves start from the commitment steady state.</li>
 </ul>
 <pre tabindex="0" style="overflow-x: auto;"><code>@optimization_problem{discount=beta} ZETA*log(C) + chi*N*((1-H)^(1-v)-1)/(1-v);
