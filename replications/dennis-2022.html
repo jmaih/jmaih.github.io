@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Dennis (2022): replication with RISE</title><link rel="stylesheet" href="style.css">
+<style>
+/* Report style for replication pages (key findings, takeaways, highlighted rows). */
+  .keybox {
+    background: #e8f1fa;
+    border: 1px solid #003e74;
+    border-radius: 4px;
+    padding: 0.6rem 1rem 0.4rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .keybox h2 { margin: 0 0 0.3rem; font-size: 1.05rem; color: #003e74; border: 0; }
+  .keybox ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+  .key { color: #d6600c; font-weight: bold; }
+  .takeaway {
+    background: #fef2e0;
+    border-left: 4px solid #d6600c;
+    padding: 0.35rem 0.8rem;
+    margin: 0.6rem 0 1.4rem;
+  }
+  table thead th { background: #003e74; color: #ffffff; }
+  tr.best > * { background: #fef2e0; font-weight: bold; }
+  .text-table td {
+    text-align: left;
+    white-space: normal;
+  }
+  #coverage-table td:last-child {
+    min-width: 14rem;
+    text-align: left;
+    white-space: normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    .keybox { background: #16283a; border-color: #7fb3d3; }
+    .keybox h2 { color: #7fb3d3; }
+    .key { color: #f0a060; }
+    .takeaway { background: #2e2416; border-left-color: #f0a060; }
+    table thead th { background: #1f4e79; }
+    tr.best > * { background: #2e2416; }
+  }
+</style></head>
+<body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<nav><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
+<main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+<h1 class="page-title">Dennis (2022): computing time-consistent equilibria by perturbation</h1>
+<p class="citation">Dennis, R. (2022). <i>Computing Time-Consistent Equilibria: A Perturbation Approach.</i> <a href="https://doi.org/10.1016/j.jedc.2022.104349">Journal of Economic Dynamics and Control 137, 104349</a>.</p>
+
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>In the paper, inflation skewness rises from <span class="key">&minus;0.004</span> at first order to <span class="key">0.821</span> at second order.</li>
+<li>RISE labor-search inflation skewness is <span class="key">0.83</span> and excess kurtosis is <span class="key">0.91</span> at order 2, within 0.02 of the paper.</li>
+<li>The fiscal welfare gap reaches <span class="key">0.97</span> in RISE and about <span class="key">1.0</span> in Figure 6.</li>
+<li>RISE derives the discretionary conditions from the objective and the constraints. Solving at orders 1 and 2 took <span class="key">16 seconds</span>.</li>
+</ul></div>
+
+<h2 id="problem">1. The problem the paper solves</h2>
+<p>The paper develops a perturbation method for Euler equations with derivatives of future decision rules. These arise under discretion and quasi-geometric discounting, where projection becomes costly as states multiply.</p>
+
+<h2 id="importance">2. Why it matters</h2>
+<p>Time consistency matters in fiscal, monetary and macroprudential policy and in sovereign lending. Perturbation works directly on first-order conditions, without requiring quadratic welfare or an efficient steady state.</p>
+
+<h2 id="method">3. How the paper solves it</h2>
+<p>The method iterates between solving by perturbation and updating the decision-rule derivatives in the Euler equation. Projection benchmarks cover five small models and a labor-search model with variable hours and three shocks.</p>
+
+<h2 id="results">4. The results</h2>
+<ol>
+<li>First-order solutions lose accuracy away from the steady state (<a href="#small-models">Figures 1&ndash;5</a>).</li>
+<li>Dennis finds small welfare gaps near steady state (Figure 6, <a href="#welfare">growth</a>, <a href="#fiscal-welfare">fiscal</a>, <a href="#welfare-models35">Models 3&ndash;5</a>) and larger fiscal gaps farther away.</li>
+<li>Second-order decision rules are closer to projection, especially for tightness and inflation (<a href="#decision-rules">Figure 7</a>).</li>
+<li>Second order captures inflation skewness and understates projection kurtosis (<a href="#table2">Table 2</a>, <a href="#distributions">Figure 8</a>).</li>
+<li>For a large price-elasticity shock, the first-order solution overstates the impact on inflation (<a href="#irfs">Figure 10</a>).</li>
+<li>Technology responses agree across solutions; the first-order solution slightly understates a separation shock (<a href="#irfs">Figures 9, 11</a>).</li>
+</ol>
+
+<h2 id="rise">5. How RISE implements the paper</h2>
+<ul>
+<li>In Section 6, RISE uses perturbation, like the paper, at orders one to three. The user writes the objective and the private-sector equations; RISE derives the discretionary conditions, derivatives of future policies included.</li>
+<li>Under discretion, RISE at solve order n sets the derivatives of order n+1 of the future policies to zero and reports the whole order-n solution, without pruning, while Dennis (2022) obtains a solution accurate to order k by solving at order k+1 and discarding the terms of order k+1, so the paper&rsquo;s first-order accurate solution corresponds to RISE at order 2 with the quadratic terms dropped.</li>
+<li>By the same convention, the paper&rsquo;s second-order solution corresponds to RISE at order 3 with the cubic terms dropped.</li>
+<li>The discretionary solves for Section 6 start from the commitment steady state. Model 3 solved only with an equivalent discounted-flow objective.</li>
+</ul>
+<pre tabindex="0" style="overflow-x: auto;"><code>@optimization_problem{discount=beta} log(C) + chi*N*((1-H)^(1-v)-1)/(1-v);
+m  = dsge_model({modelFile,'max_deriv_order',2});
+md = solve(m,options{:},'solve_policy_type','discretion','solve_order',2);
+db = simulate(md,'simul_periods',200000,'simul_order',2,'simul_pruned',true);
+gi = irf(md,'irf_type','girf','irf_periods',100,'irf_shock_sign',3);</code></pre>
+
+<h2 id="scope">6. What is implemented</h2>
+<p>RISE compares the small models and checks the Section 6 steady state independently.</p>
+<div class="table-wrap"><table id="coverage-table"><caption>Coverage of the paper&rsquo;s exhibits.</caption><thead><tr><th scope="col">Case</th><th scope="col">Paper exhibit</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Labor-search model, inflation moments</th><td>Table 2</td><td><a href="#table2">Table</a></td><td>Similar skewness and kurtosis, with lower inflation means</td></tr>
+<tr><th scope="row">Responses to three-s.d. shocks</th><td>Figures 9&ndash;11</td><td><a href="#irfs">Figures</a></td><td>Full RISE orders 1 and 2 give the same qualitative responses shown in the paper over the comparison window</td></tr>
+<tr><th scope="row">Decision rules</th><td>Figure 7</td><td><a href="#decision-rules">Figure</a></td><td>Tightness shifts and inflation curves at order 2</td></tr>
+<tr><th scope="row">Stationary distributions</th><td>Figure 8</td><td><a href="#distributions">Figure</a></td><td>Order 2 captures right-skewed inflation</td></tr>
+<tr><th scope="row">Stochastic growth</th><td>Figure 1, Table 1</td><td><a href="#small1">Figure</a>, <a href="#accuracy">table</a></td><td>Similar technology responses and steady state</td></tr>
+<tr><th scope="row">Time-consistent fiscal policy</th><td>Figure 2, Table 1</td><td><a href="#small2">Figure</a>, <a href="#accuracy">table</a></td><td>Similar peak output response</td></tr>
+<tr><th scope="row">Quasi-geometric discounting</th><td>Figure 3, Table 1</td><td><a href="#small3">Figure</a></td><td>Similar steady state and decision rules</td></tr>
+<tr><th scope="row">Time-consistent monetary policy</th><td>Figure 4, Table 1</td><td><a href="#small4">Figure</a>, <a href="#accuracy">table</a></td><td>Similar steady-state inflation and technology responses</td></tr>
+<tr><th scope="row">Labor search</th><td>Figure 5, Table 1</td><td><a href="#small5">Figure</a>, <a href="#accuracy">table</a></td><td>Similar steady-state employment, with opposite impact inflation responses</td></tr>
+<tr><th scope="row">Conditional welfare, stochastic growth</th><td>Figure 6</td><td><a href="#welfare">Figure</a></td><td>Compared with a separate RISE projection</td></tr>
+<tr><th scope="row">Conditional welfare, time-consistent fiscal policy</th><td>Figure 6</td><td><a href="#fiscal-welfare">Figures and table</a></td><td>Compared with a separate RISE projection on the full Figure 6 domain</td></tr>
+<tr><th scope="row">Conditional welfare, quasi-geometric discounting</th><td>Figure 6</td><td><a href="#welfare-model3">Table</a></td><td>Compared with a separate RISE projection on the full Figure 6 domain</td></tr>
+<tr><th scope="row">Conditional welfare, time-consistent monetary policy</th><td>Figure 6</td><td><a href="#welfare-model4">Table</a></td><td>Compared with a separate RISE projection on the full Figure 6 domain</td></tr>
+<tr><th scope="row">Conditional welfare, labor search</th><td>Figure 6</td><td><a href="#welfare-model5">Table</a></td><td>Compared with a separate RISE projection on the full Figure 6 domain</td></tr>
+<tr><th scope="row">Section 6 solutions under the paper&rsquo;s order convention</th><td>Table 2, Figures 7&ndash;11</td><td>None</td><td>The paper&rsquo;s truncated counterparts remain uncomputed.</td></tr>
+</tbody></table></div>
+
+<h2 id="evidence">7. The implementation and the evidence</h2>
+<div class="table-wrap"><table class="text-table"><caption>Settings. Calibration from Section 6.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Discount factor, price-adjustment cost, mean substitution elasticity</th><td>0.99, 80, 11</td></tr>
+<tr><th scope="row">Separation rate, matching efficiency, matching elasticity, bargaining power</th><td>0.12, 0.66, 0.72, 0.72</td></tr>
+<tr><th scope="row">Shocks: persistence and s.d.</th><td>Technology 0.95, 0.01; price elasticity 0.80, 0.10; separation rate 0.70, 0.03</td></tr>
+<tr><th scope="row">Simulation</th><td>200,000 quarters (100,000 at order 3) after 1,000 burn-in, pruned</td></tr>
+<tr><th scope="row">Deterministic inflation</th><td>1.667% a year in RISE</td></tr>
+<tr><th scope="row">Units</th><td>Inflation in annualized percent; kurtosis in excess of 3</td></tr>
+</tbody></table></div>
+<p class="takeaway">The response figures use the paper&rsquo;s three-standard-deviation shock size.</p>
+
+<h3 id="table2">Inflation moments</h3>
+<div class="table-wrap"><table><caption>Paper values are from Table 2. Rows are matched by reported order. See Part 6 for coverage.</caption><thead><tr><th scope="col">Solution</th><th scope="col">Mean</th><th scope="col">S.d.</th><th scope="col">Skewness</th><th scope="col">Excess kurtosis</th></tr></thead><tbody>
+<tr><th scope="row">Paper, projection</th><td>1.803</td><td>0.519</td><td>0.834</td><td>1.125</td></tr>
+<tr><th scope="row">Paper, first order</th><td>1.724</td><td>0.492</td><td>&minus;0.004</td><td>0.001</td></tr>
+<tr><th scope="row">Paper, second order</th><td>1.804</td><td>0.503</td><td>0.821</td><td>0.892</td></tr>
+<tr><th scope="row">RISE, order 1</th><td>1.663</td><td>0.482</td><td>&minus;0.007</td><td>&minus;0.024</td></tr>
+<tr class="best"><th scope="row">RISE, order 2</th><td>1.747</td><td>0.495</td><td>0.833</td><td>0.908</td></tr>
+<tr><th scope="row">RISE, order 3</th><td>1.739</td><td>0.509</td><td>0.837</td><td>1.151</td></tr>
+</tbody></table></div>
+<p class="takeaway">Excess kurtosis rises to 1.151 at order 3, near the projection value of 1.125.</p>
+
+<h3 id="small-models">Small-model comparisons</h3>
+<div id="small1"><figure><img src="figs/dennis-small-fig1.png" alt="RISE order-one decision rules, densities, and technology responses for the stochastic growth model." loading="lazy"><figcaption>Paper Figure 1 comparison. Stochastic growth.</figcaption></figure>
+<p class="takeaway">Output rises 0.029 on impact in RISE, about the same as in the paper&rsquo;s Figure 1O.</p></div>
+<div id="small2"><figure><img src="figs/dennis-small-fig2.png" alt="RISE order-one decision rules, densities, and technology responses for the time-consistent fiscal policy model." loading="lazy"><figcaption>Paper Figure 2 comparison. Time-consistent fiscal policy.</figcaption></figure>
+<p class="takeaway">Output rises 0.057 on impact in RISE, close to 0.06 in the paper&rsquo;s Figure 2S.</p></div>
+<div id="small3"><figure><img src="figs/dennis-small-fig3.png" alt="RISE order-one decision rules, densities, and technology responses for quasi-geometric discounting." loading="lazy"><figcaption>Paper Figure 3 comparison. Quasi-geometric discounting.</figcaption></figure>
+<p class="takeaway">Output rises 0.016 on impact in RISE, near the paper&rsquo;s Figure 3O.</p></div>
+<div id="small4"><div class="table-wrap"><table><caption>Discretionary monetary steady state. Paper values are from Section 4.</caption>
+<thead><tr><th scope="col">Variable</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead><tbody>
+<tr><th scope="row">Consumption</th><td>1.507</td><td>1.5073</td></tr>
+<tr><th scope="row">Labor</th><td>1.508</td><td>1.5083</td></tr>
+<tr class="best"><th scope="row">Inflation (% a year)</th><td>1.886</td><td>1.8860</td></tr>
+</tbody></table></div>
+<p class="takeaway">Steady-state inflation is 1.89% a year in both sources.</p>
+<figure><img src="figs/dennis-small-fig4.png" alt="RISE order-one decision rules, densities, and technology responses for the time-consistent monetary policy model." loading="lazy"><figcaption>Paper Figure 4 comparison. Time-consistent monetary policy.</figcaption></figure>
+<p class="takeaway">A technology shock raises inflation by about 0.014 annualized percentage point on impact in RISE and in the paper&rsquo;s Figure 4L.</p></div>
+<div id="small5"><figure><img src="figs/dennis-small-fig5.png" alt="RISE order-one decision rules, densities, and technology responses for the labor search model." loading="lazy"><figcaption>Paper Figure 5 comparison. Labor search.</figcaption></figure>
+<p class="takeaway">Steady-state inflation is 2.35% a year in RISE and 0.50% in the paper. A technology shock raises inflation on impact in RISE and lowers it in the paper&rsquo;s Figure 5P.</p></div>
+<div class="table-wrap"><table id="accuracy"><caption>Log<sub>10</sub> of maximum absolute Euler-equation error. Paper Section 4 and Table 1. RISE stationary draws. Fiscal and labor-search entries use direct equation forms.</caption><thead><tr><th scope="col">Model</th><th scope="col">Paper, first order</th><th scope="col">Paper, projection</th><th scope="col" title="Rows are matched by order.">RISE, order 1</th></tr></thead><tbody>
+<tr class="best"><th scope="row">Stochastic growth</th><td>&minus;3.5</td><td>&minus;11.2</td><td>&minus;3.77</td></tr>
+<tr><th scope="row">Time-consistent fiscal policy</th><td>&minus;2.1</td><td>&minus;6.3</td><td>&minus;1.57</td></tr>
+<tr><th scope="row">Quasi-geometric discounting</th><td>&minus;2.9</td><td>&minus;9.5</td><td>Not computed</td></tr>
+<tr><th scope="row">Time-consistent monetary policy</th><td>&minus;2.7</td><td>&minus;9.0</td><td>&minus;4.82</td></tr>
+<tr><th scope="row">Labor search</th><td>&minus;1.5</td><td>&minus;7.1</td><td>&minus;1.79</td></tr>
+</tbody></table></div>
+<p class="takeaway">The growth-model statistic is &minus;3.77 in RISE and &minus;3.5 in the paper.</p>
+<div id="welfare"><figure><img src="figs/dennis-small-fig6.png" alt="The absolute conditional welfare gap between the RISE perturbation and projection solutions." loading="lazy"><figcaption>Paper Figure 6 comparison for stochastic growth.</figcaption></figure>
+<p class="takeaway">The RISE gap is 0.00013 at steady state and peaks at 0.022 on its grid. Figure 6 reaches about 0.035.</p></div>
+<div id="fiscal-welfare"><figure><img src="figs/dennis-small-fig6-fiscal.png" alt="The absolute fiscal welfare gap is smallest near steady-state capital and rises toward the grid edges." loading="lazy"><figcaption>Paper Figure 6 comparison for time-consistent fiscal policy. The grid matches growth in log technology and capital relative to steady state.</figcaption></figure>
+<p class="takeaway">The gap is about 0.0001 at steady state and 0.014 on the growth-matched grid.</p>
+<figure><img src="figs/dennis-small-fig6-fiscal-full.png" alt="Full-domain fiscal welfare gap, with a peak at capital 17 and log technology 0.288." loading="lazy"><figcaption>Full fiscal domain from Table 1. Capital 4 to 17, log technology &minus;0.288 to 0.288.</figcaption></figure>
+<p class="takeaway">The gap peaks at 0.97 at capital 17 and log technology 0.288.</p>
+<div class="table-wrap"><table><caption>Fiscal welfare on the full Table 1 domain, in discounted lifetime utility. The paper value is read from Figure 6.</caption><thead><tr><th scope="col">Source</th><th scope="col">Largest absolute welfare gap</th></tr></thead><tbody>
+<tr><th scope="row">Paper, Figure 6</th><td>About 1.0</td></tr>
+<tr class="best"><th scope="row">RISE, 650 grid points</th><td>0.97</td></tr>
+</tbody></table></div>
+<p class="takeaway">Both maxima are about 1.0.</p></div>
+
+<h3 id="welfare-models35">Conditional welfare in Models 3&ndash;5</h3>
+<div class="table-wrap"><table><caption>Absolute gaps in discounted lifetime utility on the Table 1 domains. Paper maxima are read from Figure 6.</caption><thead><tr><th scope="col">Model</th><th scope="col">Endogenous state range</th><th scope="col">Log technology</th><th scope="col">RISE steady-state gap</th><th scope="col">RISE maximum</th><th scope="col">Paper maximum</th></tr></thead><tbody>
+<tr id="welfare-model3" class="best"><th scope="row">Quasi-geometric discounting</th><td>Capital 2.6&ndash;4.7</td><td>&plusmn;0.096</td><td>0.0000094</td><td>0.045</td><td>About 0.04</td></tr>
+<tr id="welfare-model4"><th scope="row">Time-consistent monetary policy</th><td>Consumption 1.3&ndash;1.8</td><td>&plusmn;0.096</td><td>0.000033</td><td>0.0105</td><td>About 0.010</td></tr>
+<tr id="welfare-model5"><th scope="row">Labor search</th><td>Employment 0.92&ndash;0.99</td><td>&plusmn;0.163</td><td>0.00026</td><td>0.0190</td><td>About 0.019</td></tr>
+</tbody></table></div>
+<p class="takeaway">All three RISE steady-state gaps are below 0.0003.</p>
+
+<h3 id="decision-rules">Decision rules</h3>
+<figure><img src="figs/dennis-fig7.png" alt="Decision-rule slices for five variables along the four states at RISE orders 1 and 2." loading="lazy"><figcaption>Paper Figure 7 comparison. One state varies per row.</figcaption></figure>
+<p class="takeaway">At log relative price elasticity 0.4, order-2 inflation is 1.35% in RISE and about 1.0% in Figure 7O.</p>
+
+<h3 id="distributions">Stationary distributions</h3>
+<figure><img src="figs/dennis-fig8.png" alt="Stationary distributions of consumption, employment, hours, tightness, and inflation at RISE orders 1 and 2." loading="lazy"><figcaption>Paper Figure 8 comparison. One million quarters per order.</figcaption></figure>
+<p class="takeaway">Order 2 gives inflation skewness of 0.834, near the paper&rsquo;s second-order value of 0.821.</p>
+
+<h3 id="irfs">Responses to large shocks</h3>
+<p>Responses show 100 quarters of changes in real levels and annualized inflation points.</p>
+<figure><img src="figs/dennis-fig9.png" alt="Responses of five variables to a three-standard-deviation technology shock, RISE orders 1 and 2." loading="lazy"><figcaption>Paper Figure 9 comparison. Generalized responses to a positive three-s.d. technology shock under discretion, orders 1 (dashed) and 2.</figcaption></figure>
+<p class="takeaway">Employment peaks about 0.18 percentage point higher at both orders, as in the paper&rsquo;s figure.</p>
+<figure><img src="figs/dennis-fig10.png" alt="Responses of five variables to a three-standard-deviation price-elasticity shock, RISE orders 1 and 2." loading="lazy"><figcaption>Paper Figure 10 comparison. Generalized responses to a positive three-s.d. price-elasticity shock.</figcaption></figure>
+<p class="takeaway">The impact inflation drop is about one-third larger at RISE order 1 than at order 2. Both drops are about 0.01&ndash;0.02 annualized percentage point smaller than in the paper&rsquo;s Figure 10E.</p>
+<figure><img src="figs/dennis-fig11.png" alt="Responses of five variables to a three-standard-deviation separation-rate shock, RISE orders 1 and 2." loading="lazy"><figcaption>Paper Figure 11 comparison. Generalized responses to a positive three-s.d. separation-rate shock.</figcaption></figure>
+<p class="takeaway">At order 2, inflation rises about 0.05 annualized point on impact, against roughly 0.06 point in the paper&rsquo;s figure.</p>
+
+<h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
+<ol>
+<li>RISE mean inflation is about 0.06 percentage point lower across the reported solutions, with the cause unresolved.</li>
+<li>RISE fixes matching efficiency in equation (76) at 0.66 because Section 6 specifies shock processes for three other variables.</li>
+<li>Table 2 labels the fourth moment &ldquo;Kurtosis&rdquo;; its first-order value of 0.001 implies excess kurtosis, the reading used here.</li>
+<li>RISE Table 2 simulations use up to 200,000 pruned quarters, compared with 1,000,000 periods in the paper.</li>
+<li>RISE follows condition (26), which omits the future habit effect implied by the paper&rsquo;s stated welfare objective (14).</li>
+<li>See Part 6 for coverage limits.</li>
+</ol>
+</main>
+<footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
