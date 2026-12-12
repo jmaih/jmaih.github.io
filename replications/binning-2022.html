@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Junior Maih"><title>Binning (2022): replication with RISE</title><link rel="stylesheet" href="style.css">
+<style>
+/* Report style for replication pages (key findings, takeaways, highlighted rows). */
+  .keybox {
+    background: #e8f1fa;
+    border: 1px solid #003e74;
+    border-radius: 4px;
+    padding: 0.6rem 1rem 0.4rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .keybox h2 { margin: 0 0 0.3rem; font-size: 1.05rem; color: #003e74; border: 0; }
+  .keybox ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+  .key { color: #d6600c; font-weight: bold; }
+  .takeaway {
+    background: #fef2e0;
+    border-left: 4px solid #d6600c;
+    padding: 0.35rem 0.8rem;
+    margin: 0.6rem 0 1.4rem;
+  }
+  table thead th { background: #003e74; color: #ffffff; }
+  tr.best > * { background: #fef2e0; font-weight: bold; }
+  .text-table td {
+    text-align: left;
+    white-space: normal;
+  }
+  #coverage-table td:last-child {
+    min-width: 14rem;
+    text-align: left;
+    white-space: normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    .keybox { background: #16283a; border-color: #7fb3d3; }
+    .keybox h2 { color: #7fb3d3; }
+    .key { color: #f0a060; }
+    .takeaway { background: #2e2416; border-left-color: #f0a060; }
+    table thead th { background: #1f4e79; }
+    tr.best > * { background: #2e2416; }
+  }
+</style></head>
+<body><div class="wrap"><header><p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p><p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p></header>
+<nav><a href="https://jmaih.github.io/#about">About</a><a href="https://jmaih.github.io/#rise">RISE</a><a href="https://jmaih.github.io/replications/" aria-current="page">Replications</a><a href="https://jmaih.github.io/#teaching">Invited teaching</a><a href="https://jmaih.github.io/#publications">Publications</a><a href="https://jmaih.github.io/#papers">Working papers</a><a href="https://jmaih.github.io/#talks">Talks</a></nav>
+
+<main><p class="crumb"><a href="https://jmaih.github.io/replications/">Replications</a></p>
+<h1 class="page-title">Binning (2022): the extended path algorithm for forecasts, bounds and policy paths</h1>
+<p class="citation">Binning, A. (2022). <i>An Efficient Application of the Extended Path Algorithm in Matlab With Examples.</i> New Zealand Treasury Working Paper 22/02, July 2022. <a href="https://www.treasury.govt.nz/publications/wp/wp-22-02">treasury.govt.nz</a></p>
+
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>Binning finds that a lower-bound regime and policy wedges give the same paths.</li>
+<li>All <span class="key">ten</span> experiments agree within <span class="key">6&times;10<sup>&minus;8</sup></span>, with the indeterminate optimal-policy shadow rate reported separately.</li>
+<li>With three free shocks, RISE&rsquo;s nonlinear minimum-norm forecast hits all <span class="key">four</span> output targets exactly and matches Binning&rsquo;s shocks within 2&times;10<sup>&minus;11</sup>.</li>
+<li>In RISE&rsquo;s one-shock forecast, each quarter&rsquo;s condition takes <span class="key">two</span> plan lines. The bound uses <code>max(R_TAY, zlb)</code>.</li>
+</ul></div>
+
+<h2 id="problem">1. The problem the paper solves</h2>
+<p>Binning shows how to solve nonlinear models with interest-rate bounds or imposed forecast paths, using the extended path algorithm.</p>
+
+<h2 id="importance">2. Why it matters</h2>
+<p>Forecasters need forecasts that respect imposed paths; policymakers need lower-bound, forward-guidance, optimal-policy and transition scenarios.</p>
+
+<h2 id="method">3. How the paper solves it</h2>
+<p>In rolling simulations, Binning solves a 200-period perfect-foresight problem each quarter with Newton&rsquo;s method and a sparse banded Jacobian, keeping the first period. Residuals are vectorized and derivatives symbolic. A small New Keynesian model with habit and price adjustment costs illustrates every application.</p>
+
+<h2 id="results">4. The results</h2>
+<ol>
+<li><a href="#condfcast">With one free demand shock, output follows the imposed path exactly (Figures 1&ndash;2).</a></li>
+<li><a href="#condfcast">Three free shocks meet the same output targets with a smaller combined shock norm (Figures 3&ndash;4).</a></li>
+<li><a href="#matching">Nonlinear inversion fits all 92 quarters exactly. Its shocks closely track Kalman estimates after quarter 1 (Figure 5).</a></li>
+<li><a href="#methods">The regime and policy-wedge formulations yield the same paths for the same demand-shock information (Figures 6&ndash;8).</a></li>
+<li><a href="#guidance">A ten-quarter calendar promise at the bound supports output relative to the endogenous bound (Figure 9).</a></li>
+<li><a href="#bound">The linearized model with the bound is almost identical to the nonlinear one (Figure 10).</a></li>
+<li><a href="#optimal">Optimal policy cuts earlier, limits the output fall, and lets inflation overshoot (Figures 11&ndash;12).</a></li>
+<li><a href="#transition">Lowering the inflation target costs output; the sacrifice ratio approaches six after ten quarters (Figures 13&ndash;15).</a></li>
+<li><a href="#timing">Vectorization has mixed timing results. Symbolic derivatives and linearization reduce run times (Appendix B, Tables 6&ndash;9).</a></li>
+</ol>
+
+<h2 id="rise">5. How RISE implements the paper</h2>
+<ul>
+<li>RISE uses the paper&rsquo;s nonlinear perfect-foresight method for both conditional forecasts. With more free shocks than targets, RISE minimizes their sum of squares subject to the nonlinear model and the targets.</li>
+<li>In the one-shock forecast, the condition and freed shock form a simulation plan, without selector equations or extra shocks.</li>
+<li>The bound is an exact kink in the model file. The linearized case uses RISE&rsquo;s occasionally binding constraints on the first-order solution.</li>
+<li>RISE derives the commitment conditions of optimal policy from the loss function the user writes.</li>
+</ul>
+<pre tabindex="0" style="overflow-x: auto;"><code>R = max(R_TAY, zlb);                 % model file
+@optimization_problem[@no_u_turn=true]{
+   @objective = -(omega_y*(Y-1)^2 + (PI-pi_ss)^2 + omega_dr*DR^2),
+   @discount  = beta, @instrument = R_TAY }
+plan = simplan(m,[0,T],1);
+plan = append(plan,'EPS_Z',1,NaN);   % free demand shock
+plan = append(plan,'Y',1,target);    % pin output
+sims = perfect_foresight(m,'simul_historical_data',plan); % one quarter of the rolling forecast</code></pre>
+
+<h2 id="scope">6. What is implemented</h2>
+<p>Ten saved experiments are compared below, with the status of the Appendix B timings.</p>
+<div class="table-wrap"><table id="coverage-table"><caption>Coverage. RISE uses Binning&rsquo;s equations and calibration. Transition output, inflation and the policy rate agree within 2&times;10<sup>&minus;15</sup>.</caption><thead><tr><th scope="col">Case</th><th scope="col">Paper exhibit</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Conditional forecast, one free shock</th><td>Section 5.1, Figures 1&ndash;2</td><td><a href="#condfcast">Figure</a></td><td>Output shown. Largest saved-path gap 1.24&times;10<sup>&minus;9</sup>.</td></tr>
+<tr><th scope="row">Conditional forecast, three free shocks</th><td>Section 5.2, Figures 3&ndash;4</td><td><a href="#condfcast">Figure and table</a></td><td>Nonlinear minimum norm. All four targets met exactly. The largest shock gap was 1.73&times;10<sup>&minus;11</sup> standard deviations.</td></tr>
+<tr><th scope="row">Matching data</th><td>Section 5.3, Figure 5</td><td><a href="#matching">Figure</a></td><td>Exact data fit. Kalman rerun follows Figure 5 after quarter 1.</td></tr>
+<tr><th scope="row">Regime and policy-wedge formulations</th><td>Sections 5.4.1&ndash;5.4.3, Figures 6&ndash;8</td><td><a href="#methods">Figure</a></td><td>Binning&rsquo;s two formulations give identical saved paths; RISE matches both within 1.5&times;10<sup>&minus;8</sup>. The four saved wedge forecasts agree within 2.3&times;10<sup>&minus;11</sup> in quarterly levels.</td></tr>
+<tr><th scope="row">Calendar forward guidance</th><td>Section 5.4.4, Figure 9</td><td><a href="#guidance">Figure</a></td><td>Displayed rate, output and inflation paths match.</td></tr>
+<tr><th scope="row">Linearized model with the bound</th><td>Section 5.4.5, Figure 10</td><td><a href="#bound">Lower-bound checks</a></td><td>Linearized versus nonlinear output differs by up to about 0.026 percentage point. The saved linearized paths differ by 1.7&times;10<sup>&minus;15</sup>.</td></tr>
+<tr><th scope="row">Optimal policy at the bound</th><td>Section 5.5, Figures 11&ndash;12</td><td><a href="#optimal">Figure</a></td><td>Realized paths and seven successive forecasts agree within 2&times;10<sup>&minus;8</sup> in levels, with the optimal shadow rate reported separately.</td></tr>
+<tr><th scope="row">Transition path</th><td>Section 5.6, Figures 13&ndash;15</td><td><a href="#transition">Figure and table</a></td><td>Matches, with the sacrifice-ratio path</td></tr>
+<tr><th scope="row">Stochastic simulation, 500 periods</th><td>Binning&rsquo;s files</td><td><a href="#agreement">Agreement figure</a></td><td>Matches</td></tr>
+<tr><th scope="row">Speed tests</th><td>Appendix B, Tables 6&ndash;9</td><td><a href="#timing">Timing table</a></td><td>RISE timings pending where comparable tests can be designed. The medium model in Table 7 is absent from Binning&rsquo;s files.</td></tr>
+</tbody></table></div>
+<p class="takeaway">The largest gap across the ten saved-path comparisons, <span class="key">5.6&times;10<sup>&minus;8</sup></span> standard deviations, is in the fitted technology shock, with the optimal-policy shadow rate reported separately.</p>
+
+<h2 id="evidence">7. The implementation and the evidence</h2>
+<div class="table-wrap"><table class="text-table"><caption>Settings. Path markers use Binning&rsquo;s saved results. Printed comparisons cite the paper by figure or table number.</caption><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Calibration</th><td>Tables 4&ndash;5: discount factor 0.9975, habit 0.4861, inverse elasticity 1.7249, price cost 103.7, gross quarterly inflation 1.005</td></tr>
+<tr><th scope="row">Matching inputs</th><td>Section 2, quarterly U.S. data, 1985Q1&ndash;2007Q4</td></tr>
+<tr><th scope="row">Kalman shocks</th><td>RISE reran the filter with the paper&rsquo;s model parameters.</td></tr>
+<tr class="best"><th scope="row">Window</th><td>200 periods per nonlinear extended-path pass. The first period is kept.</td></tr>
+<tr><th scope="row">Three-shock solver</th><td>Sparse Newton with symbolic derivatives and RISE&rsquo;s default residual tolerance</td></tr>
+<tr><th scope="row">Metric</th><td>Largest absolute gap over compared variables and periods, with the optimal-policy shadow rate reported separately</td></tr>
+<tr><th scope="row">Units on the figures</th><td>Output in percent deviation from steady state; rates annualized, in percent; inflation annualized unless marked quarterly</td></tr>
+</tbody></table></div>
+<p class="takeaway">The stochastic simulation uses the same <span class="key">shock draws</span>. The other comparisons use Binning&rsquo;s scenarios and conditions.</p>
+
+<h3 id="agreement">Agreement across the ten experiments</h3>
+<figure><img src="figs/binning-agreement.png" alt="Dot plot of the largest gap from Binning's saved paths. All ten gaps are at most 6 times 10 to the minus 8 when the optimal shadow rate is reported separately. A diamond near 0.009 shows the optimal-policy gap including the shadow rate." loading="lazy"><figcaption>Largest absolute gap from Binning&rsquo;s saved paths. The dashed line marks 10<sup>&minus;8</sup>.</figcaption></figure>
+<p class="takeaway">The linearized bound agrees to <span class="key">1.7&times;10<sup>&minus;15</sup></span>. The optimal-policy shadow rate, indeterminate at the bound, differs by 9.12&times;10<sup>&minus;3</sup> in gross quarterly levels.</p>
+
+<h3 id="condfcast">Conditional forecasts</h3>
+<figure><img src="figs/binning-condfcast.png" alt="Both output forecasts reach 96.06% of steady state in quarter 4 and return close to steady state by quarter 30. The quarter-4 sum of squared shocks is 11.18 with one shock and 8.74 with three. Both shock sums are zero after quarter 4. Binning's markers overlap the RISE lines." loading="lazy"><figcaption>Output falls 1% per quarter through quarter 4. Both panels show quarters 0&ndash;30. The right panel shows quarterly sums of squared shocks.</figcaption></figure>
+<p class="takeaway">Output reaches <span class="key">96.06%</span> of steady state in quarter 4. The largest three-shock output gap over the saved path is 2.5&times;10<sup>&minus;12</sup> percentage points.</p>
+<div class="table-wrap"><table class="text-table"><caption>Shock comparisons from RISE and Binning&rsquo;s saved forecasts.</caption><thead><tr><th scope="col">Item</th><th scope="col">RISE</th><th scope="col">Binning</th></tr></thead><tbody>
+<tr><th scope="row">First-quarter demand, policy, technology shocks (standard deviations)</th><td>&minus;1.982, 0.601, &minus;0.478</td><td>&minus;1.982, 0.601, &minus;0.478</td></tr>
+<tr><th scope="row">Quarter-4 sum of squares, one free shock / three (squared standard deviations)</th><td>11.18 / 8.74</td><td>11.18 / 8.74</td></tr>
+<tr class="best"><th scope="row">Pooled norm, quarters 1&ndash;4, one free shock / three (standard deviations)</th><td>5.355 / 4.798</td><td>5.355 / 4.798</td></tr>
+</tbody></table></div>
+<p class="takeaway">In both implementations, freeing three shocks lowers the pooled norm from 5.355 to <span class="key">4.798</span>.</p>
+
+<h3 id="matching">Matching data, 1985Q1&ndash;2007Q4</h3>
+<figure><img src="figs/binning-matching.png" alt="Demand, policy and technology shocks backed out over 92 quarters; RISE lines pass through Binning's markers; the Kalman series departs mainly in quarter 1." loading="lazy"><figcaption>Binning&rsquo;s saved nonlinear shocks and RISE&rsquo;s nonlinear and Kalman-smoothed shocks, in standard deviations.</figcaption></figure>
+<p class="takeaway">The nonlinear inversions agree within <span class="key">6&times;10<sup>&minus;8</sup></span> standard deviations.</p>
+<div class="table-wrap"><table><caption>First-quarter shocks and later gaps, standard deviations. Printed Kalman values are read from Figure 5.</caption><thead><tr><th scope="col">Shock</th><th scope="col">Saved nonlinear, Q1</th><th scope="col">Printed Kalman, Q1</th><th scope="col">RISE Kalman rerun, Q1</th><th scope="col">Largest nonlinear&ndash;rerun gap, Q2&ndash;92</th></tr></thead><tbody>
+<tr><th scope="row">Demand</th><td>0.85</td><td>&asymp;0</td><td>&minus;0.16</td><td>0.113</td></tr>
+<tr class="best"><th scope="row">Policy</th><td>6.84</td><td>&asymp;0</td><td>1.00</td><td>0.022</td></tr>
+<tr><th scope="row">Technology</th><td>&minus;1.35</td><td>&asymp;0</td><td>&minus;0.53</td><td>0.226</td></tr>
+</tbody></table></div>
+<p class="takeaway">The printed Kalman paths start near zero, and RISE&rsquo;s Kalman rerun gives a first-quarter policy shock of <span class="key">1.00</span> standard deviation.</p>
+
+<h3 id="methods">Regime and policy-wedge formulations</h3>
+<figure><img src="figs/binning-methods.png" alt="Actual and shadow rates and output under the RISE regime model (lines) and Binning's saved wedge run (markers) for the same ten demand shocks. Right: realized policy wedges in RISE." loading="lazy"><figcaption>Ten demand shocks of &minus;1.25 standard deviations. Lines: RISE regime model. Markers: Binning&rsquo;s wedge run. Right: realized wedges.</figcaption></figure>
+<p class="takeaway">Binning&rsquo;s two saved formulations are <span class="key">identical</span>, and RISE matches each within 1.5&times;10<sup>&minus;8</sup>.</p>
+<figure><img src="figs/binning-wedges.png" alt="Current and projected policy wedges at forecast quarters 7 to 10. The quarter-7 projection rises one quarter ahead. All four projections reach zero within four quarters." loading="lazy"><figcaption>Ten-shock wedge run: current and projected policy wedges at the first four quarters at the bound.</figcaption></figure>
+<p class="takeaway">Current wedges rise from <span class="key">0.38</span> to 1.23 annualized points. All four projections reach zero within four quarters.</p>
+
+<h3 id="bound">The lower bound: surprise and announced shocks</h3>
+<figure><img src="figs/binning-obc.png" alt="Actual and shadow policy rates and output after ten negative demand shocks, as surprises and as announced shocks; the rate reaches zero in both." loading="lazy"><figcaption>Ten negative demand shocks of 1.25 standard deviations, as surprises or announced at once. The rate reaches zero in both runs.</figcaption></figure>
+<p class="takeaway">Announcing all ten shocks extends the bound from 7 to 11 quarters and reduces the output loss from <span class="key">2.28%</span> to 1.65%.</p>
+<div class="table-wrap"><table class="text-table"><caption>Lower-bound checks.</caption><thead><tr><th scope="col">Item</th><th scope="col">RISE</th><th scope="col">Binning</th></tr></thead><tbody>
+<tr><th scope="row">Largest output difference, surprise vs announced (percentage points)</th><td>1.1012</td><td>1.1012</td></tr>
+<tr><th scope="row">Anticipated policy shocks, runs with 7 to 10 shocks</th><td colspan="2">Agree within 1.5&times;10<sup>&minus;8</sup>; every anticipated solve converged</td></tr>
+<tr class="best"><th scope="row">Linearized vs nonlinear, largest gap, both implementations, quarters 0&ndash;30</th><td colspan="2">Output 0.026 percentage point; policy rate 0.024 annualized percentage point; inflation 0.011 quarterly percentage point</td></tr>
+</tbody></table></div>
+<p class="takeaway">Linearizing moves output by at most about <span class="key">0.026</span> percentage point.</p>
+
+<h3 id="guidance">Calendar forward guidance</h3>
+<figure><img src="figs/binning-guidance.png" alt="Policy rate, output and quarterly inflation with the endogenous bound and with a ten-quarter peg; the peg keeps the rate at zero longer and raises output and inflation around quarter 7." loading="lazy"><figcaption>Same shocks; from the first quarter at the bound, the rate is promised at the bound for ten quarters.</figcaption></figure>
+<p class="takeaway">The ten-quarter peg raises the output trough from <span class="key">&minus;2.28%</span> to &minus;2.06% over 30 quarters. In quarter 7, quarterly inflation is 0.71% with the peg and &minus;0.13% without it.</p>
+
+<h3 id="optimal">Optimal policy under commitment at the bound</h3>
+<figure><img src="figs/binning-optimal.png" alt="Policy rate, output and inflation under optimal policy and under a Taylor rule with the bound, seven negative demand shocks." loading="lazy"><figcaption>Realized paths after seven surprise demand shocks of &minus;1.5 standard deviations.</figcaption></figure>
+<p class="takeaway">Optimal policy binds in quarter 3, not 5, and halves the output trough to <span class="key">&minus;1.35%</span>; inflation peaks at 3.5% annualized.</p>
+<div class="table-wrap"><table><caption>Projected policy rate after shocks 1&ndash;3, annualized percent. Earlier quarters are realized. RISE matches Binning within 4&times;10<sup>&minus;9</sup> in gross quarterly levels.</caption><thead><tr><th scope="col">Plan</th><th scope="col">Q2</th><th scope="col">Q3</th><th scope="col">Q4</th><th scope="col">Q5</th><th scope="col">Q6</th><th scope="col">Q7</th><th scope="col">Q8</th></tr></thead><tbody>
+<tr><th scope="row">Commitment, after shock 1</th><td>1.58</td><td>1.36</td><td>1.44</td><td>1.69</td><td>2.00</td><td>2.28</td><td>2.50</td></tr>
+<tr class="best"><th scope="row">Commitment, after shock 2</th><td>0.93</td><td>0.16</td><td>0.00</td><td>0.22</td><td>0.71</td><td>1.26</td><td>1.75</td></tr>
+<tr><th scope="row">Commitment, after shock 3</th><td>0.93</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.52</td></tr>
+<tr><th scope="row">Taylor rule, after shock 1</th><td>2.40</td><td>2.28</td><td>2.29</td><td>2.36</td><td>2.45</td><td>2.55</td><td>2.65</td></tr>
+<tr class="best"><th scope="row">Taylor rule, after shock 2</th><td>2.05</td><td>1.68</td><td>1.57</td><td>1.64</td><td>1.80</td><td>2.00</td><td>2.20</td></tr>
+<tr><th scope="row">Taylor rule, after shock 3</th><td>2.05</td><td>1.33</td><td>0.96</td><td>0.92</td><td>1.09</td><td>1.35</td><td>1.64</td></tr>
+</tbody></table></div>
+<p class="takeaway">With the second shock, the quarter-3 rate forecast falls by <span class="key">1.20</span> percentage points under commitment and 0.61 under the Taylor rule.</p>
+
+<h3 id="transition">Lowering the inflation target</h3>
+<figure><img src="figs/binning-transition.png" alt="Inflation falls from 2 to 0 percent after the target cut, undershooting briefly; output falls 0.69 percent in quarter 2; the sacrifice ratio rises to a plateau near 5.95." loading="lazy"><figcaption>The annual inflation target falls permanently from 2 to 0 percent; perfect foresight between the two steady states.</figcaption></figure>
+<p class="takeaway">Output falls <span class="key">0.69%</span> in quarter 2 and inflation briefly undershoots the new target.</p>
+<div class="table-wrap"><table><caption>Sacrifice ratio, equation (94), quarterly inflation in percentage points. Paper value from the Section 5.6 text and Figure 15.</caption><thead><tr><th scope="col">Item</th><th scope="col">RISE</th><th scope="col">Paper</th></tr></thead><tbody>
+<tr class="best"><th scope="row">After 10 quarters</th><td>5.87</td><td>Just under 6</td></tr>
+<tr><th scope="row">Maximum through quarter 40 (quarter 16)</th><td>5.95</td><td>About 6 on the plateau (Figure 15)</td></tr>
+</tbody></table></div>
+<p class="takeaway">The ratio is <span class="key">5.87</span> at quarter 10 and peaks at 5.95 in quarter 16 on both saved paths.</p>
+
+<h3 id="timing">Run times, Appendix B</h3>
+<div class="table-wrap"><table><caption>Paper times are medians of ten runs. Planned RISE benchmarks use different hardware, software and shock draws.</caption><thead><tr><th scope="col">Test</th><th scope="col">Paper, seconds</th><th scope="col">RISE</th></tr></thead><tbody>
+<tr><th scope="row">Small model, vectorized vs loops (Table 6)</th><td>53.84 vs 52.96</td><td>Pending. One residual implementation.</td></tr>
+<tr><th scope="row">Medium model, vectorized vs loops (Table 7)</th><td>94.81 vs 108.86</td><td>See Part 6 for the timing omissions.</td></tr>
+<tr><th scope="row">Symbolic derivatives vs quasi-Newton (Table 8)</th><td>32.54 vs 88.98</td><td>Pending. RISE uses a different comparison solver.</td></tr>
+<tr><th scope="row">Linearized vs nonlinear, bound (Table 9)</th><td>9.24 vs 32.54</td><td>Pending. RISE times one constrained simulation.</td></tr>
+</tbody></table></div>
+<p class="takeaway">In the paper, vectorization is <span class="key">slower</span> in the small model and faster in the medium one.</p>
+
+<h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
+<ol>
+<li>RISE writes the wedge model with the regime&rsquo;s kink, R = max(R_TAY, zlb), so its two formulations coincide by construction.</li>
+<li>At the bound, the optimal-policy shadow rate is indeterminate, so the two codes differ there.</li>
+<li>The paper dates the sacrifice-ratio peak to quarter 10, while both saved paths peak in quarter 16.</li>
+<li>See Part 6 for the timing omissions.</li>
+</ol>
+</main><footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
