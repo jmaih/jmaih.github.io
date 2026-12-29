@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foerster, Rubio-Ramírez, Waggoner and Zha (2016) in RISE — Junior Maih</title>
+<meta name="description" content="Replication of Foerster, Rubio-Ramírez, Waggoner and Zha (2016), perturbation for Markov-switching models, in RISE: coefficients, solutions, simulations and equation errors up to third order.">
+<link rel="stylesheet" href="style.css">
+<style>
+  pre { background: var(--chip); border: 1px solid var(--rule); padding: 0.7rem 0.9rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.45; }
+  .prose-table td, .prose-table th { white-space: normal; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+
+<nav>
+  <a href="https://jmaih.github.io/#about">About</a>
+  <a href="https://jmaih.github.io/#rise">RISE</a>
+  <a href="https://jmaih.github.io/#replications" aria-current="true">Replications</a>
+  <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
+  <a href="https://jmaih.github.io/#publications">Publications</a>
+  <a href="https://jmaih.github.io/#working-papers">Working papers</a>
+  <a href="https://jmaih.github.io/#talks">Talks</a>
+</nav>
+
+<main>
+
+<p class="crumb"><a href="index.html">Replications</a></p>
+<h1 class="page-title">Higher-order solutions of models with regime switching</h1>
+
+<p class="citation">Foerster, A., J. F. Rubio-Ram&iacute;rez, D. F. Waggoner, and T. Zha (2016). &ldquo;Perturbation methods for Markov-switching dynamic stochastic general equilibrium models.&rdquo; <em>Quantitative Economics</em>, 7(2), 637&ndash;669.</p>
+
+<div class="keybox">
+<h2>Key findings</h2>
+<ul>
+<li>RISE matches <span class="key">229 of 240</span> printed coefficients to rounding; the largest gap is 0.0001.</li>
+<li>One technology shock cuts capital by <span class="key">0.155</span> in one regime and <span class="key">0.465</span> in the other. The naive method gives 0.259 in both.</li>
+<li>RISE finds the paper&rsquo;s four solutions of the growth model, one of them stable.</li>
+<li>The partition method is more accurate at orders 2 and 3. At order 1 the two methods have nearly equal errors, also with the paper&rsquo;s own coefficients.</li>
+</ul>
+</div>
+
+<section id="part-1">
+<h2>1. The problem the paper solves</h2>
+<p>Parameters can switch between regimes. Linearizing first and adding regimes afterwards can break the link to the original model. The paper builds first- and higher-order solutions directly from the nonlinear switching model.</p>
+</section>
+
+<section id="part-2">
+<h2>2. Why it matters</h2>
+<p>Policy rules, trend growth and volatility change over time, and people expect such changes. Higher orders capture effects of uncertainty that a first-order solution can miss.</p>
+</section>
+
+<section id="part-3">
+<h2>3. How the paper solves it</h2>
+<p>All regimes share one steady state. The &ldquo;partition&rdquo; method perturbs only the switching parameters that move this steady state. The &ldquo;naive&rdquo; method perturbs them all.</p>
+</section>
+
+<section id="part-4">
+<h2>4. The results</h2>
+<ol>
+<li>At first order, only the partition method gives each regime its own response to shocks (Exhibit 1).</li>
+<li>In an inflation model, the first-order partition solution is exact; the naive one is not (Exhibit 2).</li>
+<li>The growth model has four first-order solutions, and only one is stable (Exhibit 4).</li>
+<li>The capital paths are much closer above first order (Exhibit 5).</li>
+<li>The paper finds the partition method more accurate at every order; RISE at orders 2 and 3 (Exhibit 6).</li>
+</ol>
+</section>
+
+<section id="part-5">
+<h2>5. How RISE implements the paper</h2>
+<ul>
+<li>The model file declares which parameters switch, and the chain that drives them.</li>
+<li>The partition is an option: name the switching parameters to perturb.</li>
+<li>The order is a number. RISE simulates the growth model at each order, with pruning at orders 2 and 3.</li>
+<li>A separate solver searches for first-order solutions.</li>
+</ul>
+<pre>@parameters(tech,2) mu "Mean log technology growth in a fixed regime"
+                    rho "Persistence of log technology growth"
+                    sigma "Technology innovation scale"
+
+    log(Z) = (1-rho)*mu + rho*log(Z{-1}) + sigma*EPS;
+
+rbcPartition = {'frwz', {'mu'}};
+naive = 'frwz';
+[solved, code] = solve(model, 'solve_perturbation_type', method, 'solve_order', order, ...
+    'solve_check_stability', true);</pre>
+</section>
+
+<section id="part-6">
+<h2>6. What is implemented</h2>
+<p>The paper&rsquo;s inflation model at orders 1 and 2, and its growth model at orders 1 to 3.</p>
+<div class="table-wrap">
+<table class="data-table prose-table">
+<caption>Coverage of the paper</caption>
+<thead><tr><th>Case</th><th>In the paper</th><th>Here</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Inflation model, both methods</td><td>Section 5, Table 1</td><td>Exhibit 2</td><td>Errors matched; printed second-order slopes differ</td></tr>
+<tr><td>Growth model, coefficients</td><td>Sections 6.1 and 6.2</td><td>Exhibits 1 and 3</td><td>229 of 240 match to rounding</td></tr>
+<tr><td>Number of solutions</td><td>Sections 5 and 6.1</td><td>Exhibit 4</td><td>Growth model matched; inflation model differs</td></tr>
+<tr><td>Growth model, equation errors</td><td>Table 3</td><td>Exhibit 6</td><td>Same ranking at orders 2 and 3, not at order 1</td></tr>
+<tr><td>Value-function solution and its timing</td><td>Table 3, Section 6.3</td><td>None</td><td>Not compared</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="part-7">
+<h2>7. The implementation and the evidence</h2>
+<p>RISE solves and simulates both models and measures growth-model errors by regime. We combine those errors outside RISE for Exhibit 6. The errors in Exhibit 2 are computed from RISE&rsquo;s solutions.</p>
+
+<figure>
+<img src="figs/frwz-responses.png" alt="Bars of the first-order response of consumption, capital and technology growth to a technology shock in two regimes. Partition bars differ across regimes, naive bars do not. Dots for the paper's coefficients sit on the bar ends.">
+<figcaption>Exhibit 1. First-order response to a one-standard-deviation technology shock in the growth model. Dots: the paper, Sections 6.1 and 6.2.</figcaption>
+</figure>
+<p class="takeaway">The partition method separates the regimes; the naive method gives both the same response.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<caption>Exhibit 2. Inflation model: response of inflation to a policy shock, and log10 equation error with equal regime weights. Paper: Table 1.</caption>
+<thead><tr><th>Method</th><th>Regime 1</th><th>Regime 2</th><th>Error, RISE</th><th>Error, paper</th></tr></thead>
+<tbody>
+<tr><td>Exact</td><td>&minus;0.0800</td><td>&minus;0.6250</td><td></td><td>&minus;&infin;</td></tr>
+<tr class="best"><td>Partition, order 1</td><td>&minus;0.0800</td><td>&minus;0.6250</td><td>&minus;16.2</td><td>&minus;&infin;</td></tr>
+<tr><td>Naive, order 1</td><td>&minus;0.1911</td><td>&minus;0.1911</td><td>&minus;0.5564</td><td>&minus;0.5564</td></tr>
+<tr><td>Naive, order 2</td><td>&minus;0.0732</td><td>&minus;0.5448</td><td>&minus;1.3691</td><td>&minus;1.3691</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">The first-order partition solution is exact to machine precision, and the naive errors match the paper.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<caption>Exhibit 3. Growth model: printed coefficients that RISE matches to rounding, and the largest gap. Paper: Sections 6.1 and 6.2.</caption>
+<thead><tr><th>Method</th><th>Terms</th><th>Matched</th><th>Printed</th><th>Largest gap</th></tr></thead>
+<tbody>
+<tr><td>Partition</td><td>Linear</td><td>14</td><td>24</td><td>0.000094</td></tr>
+<tr><td>Partition</td><td>Quadratic</td><td>96</td><td>96</td><td>0.000024</td></tr>
+<tr><td>Naive</td><td>Linear</td><td>24</td><td>24</td><td>0.000043</td></tr>
+<tr><td>Naive</td><td>Quadratic</td><td>95</td><td>96</td><td>0.000030</td></tr>
+<tr class="best"><td>All</td><td></td><td>229</td><td>240</td><td>0.000094</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">Nine of the eleven misses agree if the paper cut digits instead of rounding.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<caption>Exhibit 4. First-order solutions found, and how many are stable. Paper: Sections 5 and 6.1.</caption>
+<thead><tr><th>Model</th><th>Found, RISE</th><th>Found, paper</th><th>Stable, RISE</th><th>Stable, paper</th></tr></thead>
+<tbody>
+<tr class="best"><td>Growth</td><td>4</td><td>4</td><td>1</td><td>1</td></tr>
+<tr><td>Inflation</td><td>1</td><td>4</td><td>1</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">RISE and the paper agree on the stable solution in both models.</p>
+
+<figure>
+<img src="figs/frwz-paths.png" alt="Simulated capital over 100 periods with the partition and naive methods. At order 1 the naive path lies below the partition path. At order 3 the two nearly coincide. Shaded periods are regime 2.">
+<figcaption>Exhibit 5. Simulated capital in RISE, same shocks and regimes for both methods. Shaded: regime 2. The paper shows no such figure.</figcaption>
+</figure>
+<p class="takeaway">Over 9,000 retained periods, capital gaps average 1.72, 0.32 and 0.33 at orders 1, 2 and 3.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<caption>Exhibit 6. Log10 of the mean absolute consumption equation error in the growth model. RISE requests 9,000 draws. Paper Table 3. Lower is better.</caption>
+<thead><tr><th>Order</th><th>Partition,<br>RISE</th><th>Partition,<br>paper</th><th>Naive,<br>RISE</th><th>Naive,<br>paper</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>&minus;2.44</td><td>&minus;3.01</td><td>&minus;2.45</td><td>&minus;2.48</td></tr>
+<tr><td>2</td><td>&minus;3.22</td><td>&minus;3.59</td><td>&minus;2.75</td><td>&minus;3.07</td></tr>
+<tr class="best"><td>3</td><td>&minus;3.93</td><td>&minus;3.73</td><td>&minus;3.26</td><td>&minus;3.16</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">The partition method leads by 0.47 at order 2 and 0.67 at order 3. First-order errors are nearly equal.</p>
+
+<div class="table-wrap">
+<table class="data-table prose-table">
+<caption>Exhibit 7. Settings of the growth model</caption>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Capital share, discount factor, depreciation, utility exponent</td><td>0.33, 0.9976, 0.025, &minus;1</td></tr>
+<tr><td>Technology growth, regimes 1 and 2</td><td>Mean 0.0274 and &minus;0.0337; persistence 0.1 and 0; volatility 0.0072 and 0.0216</td></tr>
+<tr><td>Probability of staying, regimes 1 and 2</td><td>0.75 and 0.50</td></tr>
+<tr><td>Steady state, RISE and paper</td><td>Consumption 2.08259, capital 22.1504, technology growth 1.007</td></tr>
+<tr><td>Simulation</td><td>10,000 periods, first 1,000 dropped; pruning at orders 2 and 3</td></tr>
+<tr><td>Error of the consumption equation</td><td>Divided by current marginal utility, as in the paper; 11 values for the next shock</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">Regime 2 alone has no steady state: capital would need a negative marginal product. The switching model still solves.</p>
+</section>
+
+<section id="part-8">
+<h2>8. Weaknesses and where RISE deviates</h2>
+<ol>
+<li>The errors in Exhibit 6 differ from the paper&rsquo;s by up to 0.57. The paper&rsquo;s own printed first-order coefficients give the same errors as RISE&rsquo;s: &minus;2.42 for partition and &minus;2.43 for naive, with the paper&rsquo;s simulation design (computed outside RISE). So the difference does not come from the solution. We could not reproduce Table 3 at order 1 from the paper&rsquo;s description.</li>
+<li>The paper&rsquo;s printed error formula leaves out a factor for current technology growth. We use the error of the model&rsquo;s own equation.</li>
+<li>RISE evaluates both regimes at each state. Outside RISE, we weight the two regime means by their long-run frequencies, 2/3 and 1/3. The paper uses the realized regime.</li>
+<li>The value-function solution in the paper&rsquo;s Table 3 is not computed, and times are not compared.</li>
+<li>The paper counts four solutions of the inflation model. RISE finds one, the stable one.</li>
+<li>The paper&rsquo;s printed second-order naive slopes are within 0.000001 of ours with the second-order term counted twice. Its Table 1 error matches ours.</li>
+<li>The paper does not say how Table 1 weights the regimes. Equal weights reproduce it.</li>
+<li>The simulations use our own random draws, not the paper&rsquo;s.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+  <p>RISE (Maih, 2015).</p>
+</footer>
+
+</div>
+</body>
+</html>

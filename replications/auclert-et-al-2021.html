@@ -1,58 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Junior Maih">
-<title>Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models (Auclert, Bardóczy, Rognlie and Straub, 2021): replication with RISE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auclert, Bardóczy, Rognlie and Straub (2021) in RISE — Junior Maih</title>
+<meta name="description" content="Replication of the steady state of the one-asset New Keynesian example of Auclert, Bardóczy, Rognlie and Straub (2021) in RISE: calibration, distribution of households and holdings of bonds.">
 <link rel="stylesheet" href="style.css">
+<style>
+  pre { background: var(--chip); border: 1px solid var(--rule); padding: 0.7rem 0.9rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.45; }
+  .prose-table td, .prose-table th { white-space: normal; text-align: left; vertical-align: top; }
+</style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
-  <p class="name"><a href="../">Junior Maih</a></p>
+  <p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p>
   <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
 </header>
+
 <nav>
-  <a href="../#about">About</a>
-  <a href="../#rise">RISE</a>
-  <a href="index.html">Replications</a>
-  <a href="../#teaching">Invited teaching</a>
-  <a href="../#publications">Publications</a>
-  <a href="../#papers">Working papers</a>
-  <a href="../#talks">Talks</a>
+  <a href="https://jmaih.github.io/#about">About</a>
+  <a href="https://jmaih.github.io/#rise">RISE</a>
+  <a href="https://jmaih.github.io/#replications" aria-current="true">Replications</a>
+  <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
+  <a href="https://jmaih.github.io/#publications">Publications</a>
+  <a href="https://jmaih.github.io/#working-papers">Working papers</a>
+  <a href="https://jmaih.github.io/#talks">Talks</a>
 </nav>
+
 <main>
+
 <p class="crumb"><a href="index.html">Replications</a></p>
-<h1 class="page-title">Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models</h1>
-<p class="citation"><span data-claim="A-CIT" id="a-cit">Auclert, A., B. Bardóczy, M. Rognlie and L. Straub (2021). Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models. <i>Econometrica</i> 89(5), 2375–2408. <a href="https://doi.org/10.3982/ECTA17434">Published paper</a>.</span></p>
-<h2>What the paper is about</h2>
-<p><span data-claim="A01" id="a01">The paper develops a way to compute aggregate dynamics in heterogeneous-agent models using derivatives of equilibrium sequences.</span> <span data-claim="A02" id="a02">It studies several model classes; this page concerns only the one-asset New Keynesian example associated with the paper.</span></p>
-<h2>What is replicated</h2>
-<p><span data-claim="A03" id="a03">The exercise compares steady states on a deliberately coarse grid with ten asset points and two income states.</span> <span data-claim="A04" id="a04">This is an example-level steady-state check; the paper’s estimation, timing results, and dynamic response comparison are outside the results shown here.</span></p>
-<h2>RISE results</h2>
-<p><span data-claim="A05" id="a05">The table reports the steady-state comparison.</span> <span data-claim="A06" id="a06">The discount factor and labor-disutility coefficient are calibrated to match bond holdings and effective labor.</span> <span data-claim="A07" id="a07">Agreement in those targets is therefore a calibration check.</span> <span data-claim="A08" id="a08">Coefficients are unitless; aggregates use the example’s model units.</span></p>
-<div class="table-wrap"><table><caption>Reported coarse-grid steady states.</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Authors’ example</th><th scope="col">RISE</th></tr></thead><tbody><tr><th scope="row">Discount factor</th><td><span data-claim="A09" id="a09">0.9810350509</span></td><td><span data-claim="A10" id="a10">0.9810357674</span></td></tr><tr><th scope="row">Labor-disutility coefficient</th><td><span data-claim="A11" id="a11">0.7892959971</span></td><td><span data-claim="A12" id="a12">0.7889743138</span></td></tr><tr><th scope="row">Bond holdings</th><td><span data-claim="A13" id="a13">5.6</span></td><td><span data-claim="A14" id="a14">5.6</span></td></tr><tr><th scope="row">Consumption</th><td><span data-claim="A15" id="a15">1</span></td><td><span data-claim="A16" id="a16">1</span></td></tr><tr><th scope="row">Effective labor</th><td><span data-claim="A17" id="a17">1</span></td><td><span data-claim="A18" id="a18">1</span></td></tr></tbody></table></div>
-<h2>How closely the results match</h2>
-<p><span data-claim="A19" id="a19">The maximum absolute difference between the stationary distributions is about 1.84 × 10<sup>−4</sup>.</span> <span data-claim="A20" id="a20">The remaining gaps in the labor-disutility coefficient and the distribution come from the different interpolation conventions on the coarse grid.</span></p>
-<h2>Differences from the paper</h2>
+<h1 class="page-title">The steady state of the authors&rsquo; one-asset example</h1>
+
+<p class="citation">Auclert, A., B. Bard&oacute;czy, M. Rognlie, and L. Straub (2021). &ldquo;Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models.&rdquo; <em>Econometrica</em>, 89(5), 2375&ndash;2408. <a href="https://doi.org/10.3982/ECTA17434">Published paper</a>.</p>
+
+<div class="keybox">
+<h2>Key findings</h2>
+<ul>
+<li>The paper computes how households respond to the economy <span class="key">over 200 times</span> faster than the direct method.</li>
+<li>RISE reproduces the steady state of the authors&rsquo; one-asset example. The discount factor differs by <span class="key">0.0000007</span>.</li>
+<li>No group of households differs in size by more than <span class="key">0.02 percent</span> of the population.</li>
+<li>The paper&rsquo;s dynamics, estimation and computing times are not compared here.</li>
+</ul>
+</div>
+
+<section id="part-1">
+<h2>1. The problem the paper solves</h2>
+<p>In these models, households differ in income and wealth, and the whole distribution moves over time. That makes the models slow to solve and slower to estimate. The paper offers a fast and general method.</p>
+</section>
+
+<section id="part-2">
+<h2>2. Why it matters</h2>
+<p>Rich and poor households react differently to interest rates, wages and transfers. Estimation can take thousands of likelihood evaluations, so speed decides which models can be taken to the data.</p>
+</section>
+
+<section id="part-3">
+<h2>3. How the paper solves it</h2>
+<p>The paper follows the economy as paths over time, not as a state that includes the distribution. Its matrices show how inputs at each date affect household aggregates at each date. The first step takes one backward pass per input.</p>
+</section>
+
+<section id="part-4">
+<h2>4. The results</h2>
 <ol>
-<li><span data-claim="A21" id="a21">The comparison uses a coarse household grid and a different interpolation convention.</span></li>
+<li>The household matrices take under 11 seconds, over 200 times faster than the direct method (paper&rsquo;s Table II).</li>
+<li>With automatic differentiation in both methods, impulse responses agree with a state-space solution to within 10<sup>&minus;9</sup> percent of steady state (paper&rsquo;s Figure 4).</li>
+<li>Finding the most probable parameters given the data and the prior takes from 0.06 to 522 seconds (paper&rsquo;s Table III).</li>
+<li>After a 5-percentage-point downward shock to the policy rule, consumption rises 0.81 percent on impact, against 0.86 in the linear solution (paper&rsquo;s Figure 7).</li>
+<li>All of this starts from a calibrated steady state, which RISE reproduces for one example (Exhibits 1 to 6).</li>
 </ol>
-<p><span data-claim="A22" id="a22">The steady state is computed by RISE's general heterogeneous-agent steady-state solver.</span> <span data-claim="A23" id="a23">No imprecision in the paper is established by these implementation differences.</span></p>
+</section>
+
+<section id="part-5">
+<h2>5. How RISE implements the paper</h2>
+<ul>
+<li>The model file declares the two dimensions in which households differ: bonds and income.</li>
+<li>Each household equation is written once. RISE applies it to all 20 household groups.</li>
+<li><code>@Agg</code> adds up households. RISE builds the distribution itself.</li>
+<li>One command finds the steady state and sets two parameters to meet two targets.</li>
+</ul>
+<pre>@heterogeneity_axis(a, 10, policy = ap)
+@heterogeneity_axis(e, 2)
+
+  "Euler"
+  c{t}^(-1/eis) = beta*(1+r{t+1})*c{t+1}^(-1/eis) + lam{t};
+
+  A{t}  = @Agg(ap{t});
+  C{t}  = @Agg(c{t});
+
+spec.free    = {'beta','vphi'};
+spec.targets = {'A', par.B ; 'NE', 1};</pre>
+</section>
+
+<section id="part-6">
+<h2>6. What is implemented</h2>
+<p>The steady state of the authors&rsquo; one-asset New Keynesian example, on their small grid.</p>
+<div class="table-wrap">
+<table class="data-table prose-table">
+<caption>Coverage of the paper</caption>
+<thead><tr><th>Case</th><th>In the paper</th><th>Here</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="best"><td>One-asset model, steady state of the authors&rsquo; example</td><td>Appendix B.2 (model)</td><td>Exhibits 1 to 6</td><td>Close numerical match</td></tr>
+<tr><td>Household response matrices and their speed</td><td>Table II</td><td>None</td><td>Not compared</td></tr>
+<tr><td>Impulse responses</td><td>Figure 4</td><td>None</td><td>Not compared</td></tr>
+<tr><td>Estimation</td><td>Table III</td><td>None</td><td>Not compared</td></tr>
+<tr><td>Large shocks and transitions</td><td>Figure 7</td><td>None</td><td>Not compared</td></tr>
+<tr><td>Neoclassical and two-asset models</td><td>Tables I to III</td><td>None</td><td>Not compared</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="part-7">
+<h2>7. The implementation and the evidence</h2>
+<p>The comparison numbers come from the authors&rsquo; example, not from the printed paper. RISE computes the steady state and the distribution. The shares and averages in Exhibits 3 and 4 are calculated from that distribution.</p>
+
+<figure>
+<img src="figs/auc-distribution.png" alt="Bars of the share of households at each of ten bond levels, for low and high income. Dots for the authors' example sit on the bar ends.">
+<figcaption>Exhibit 1. Households by bonds held and income in the steady state. Dots: the authors&rsquo; example.</figcaption>
+</figure>
+<p class="takeaway">Most low-income households hold no bonds; high-income households cluster around 8.5.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<caption>Exhibit 2. Steady state. The first two rows are calibrated to meet the targets in the last two.</caption>
+<thead><tr><th>Quantity</th><th>RISE</th><th>Authors&rsquo; example</th><th>Gap</th></tr></thead>
+<tbody>
+<tr class="best"><td>Discount factor</td><td>0.9810357674</td><td>0.9810350509</td><td>0.0000007</td></tr>
+<tr><td>Weight on labor disutility</td><td>0.7889743138</td><td>0.7892959971</td><td>&minus;0.0003217</td></tr>
+<tr><td>Consumption</td><td>1.0000</td><td>1.0000</td><td>0.0000</td></tr>
+<tr><td>Bonds (target)</td><td>5.6000</td><td>5.6000</td><td>0.0000</td></tr>
+<tr><td>Effective labor (target)</td><td>1.0000</td><td>1.0000</td><td>0.0000</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">The two calibrated parameters agree to 0.0000007 and 0.0003. The targets are met by construction.</p>
+
+<figure>
+<img src="figs/auc-lorenz.png" alt="Lorenz curve of bond holdings. The RISE curve passes through the dots of the authors' example, far below the line of equal holdings.">
+<figcaption>Exhibit 3. Who holds the bonds: share of all bonds held by the poorest households. Dots: the authors&rsquo; example.</figcaption>
+</figure>
+<p class="takeaway">The poorest 45 percent hold 3 percent of all bonds, in RISE and in the authors&rsquo; example.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<caption>Exhibit 4. Bond holdings by income</caption>
+<thead><tr><th>Quantity</th><th>RISE</th><th>Authors&rsquo; example</th></tr></thead>
+<tbody>
+<tr><td>Low income: percent with no bonds</td><td>61.53</td><td>61.51</td></tr>
+<tr><td>High income: percent with no bonds</td><td>1.06</td><td>1.06</td></tr>
+<tr><td>Low income: average bonds</td><td>2.217</td><td>2.218</td></tr>
+<tr><td>High income: average bonds</td><td>8.983</td><td>8.982</td></tr>
+<tr class="best"><td>Gini coefficient of bonds</td><td>0.5698</td><td>0.5697</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">High-income households hold four times as many bonds as low-income households.</p>
+
+<figure>
+<img src="figs/auc-gaps.png" alt="Bars of the gap between RISE and the authors' example at each bond level and income. The largest gap is minus 1.84 per 10,000 households, at 8.5 bonds and high income.">
+<figcaption>Exhibit 5. Gap in each household group, per 10,000 households: RISE minus the authors&rsquo; example.</figcaption>
+</figure>
+<p class="takeaway">The largest gap is 1.84 households in 10,000. The absolute gaps add up to 6.49.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<caption>Exhibit 6. Checks on the RISE solution</caption>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Largest error in the model&rsquo;s equations</td><td>2.8 &times; 10<sup>&minus;10</sup></td></tr>
+<tr><td>Distance from the two targets</td><td>2.8 &times; 10<sup>&minus;10</sup></td></tr>
+<tr><td>Sum of the household shares</td><td>1</td></tr>
+<tr><td>Household problems solved during calibration</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">The RISE steady state solves every equation of the model with an error below 0.000000001.</p>
+
+<div class="table-wrap">
+<table class="data-table prose-table">
+<caption>Exhibit 7. Settings of the example, one period being a quarter</caption>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Bond levels</td><td>10, from 0 to 150, closer together near 0</td></tr>
+<tr><td>Income levels</td><td>2; persistence 0.966, standard deviation of log income 0.5</td></tr>
+<tr><td>Elasticities: consumption over time, labor</td><td>0.5 and 0.5</td></tr>
+<tr><td>Markup, slope of the Phillips curve, response to inflation</td><td>1.2, 0.1, 1.5</td></tr>
+<tr><td>Bonds, real interest rate, borrowing limit</td><td>5.6, 0.005, 0</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">RISE and the authors&rsquo; example use the same grids and parameters, apart from the two that are calibrated.</p>
+</section>
+
+<section id="part-8">
+<h2>8. Weaknesses and where RISE deviates</h2>
+<ol>
+<li>Only a steady state is compared. None of the paper&rsquo;s main results on dynamics or speed is tested.</li>
+<li>The example has 20 household groups. The paper&rsquo;s Table II one-asset benchmark has 3,500.</li>
+<li>RISE interpolates future consumption on fixed bond levels. The authors interpolate back to those levels from an endogenous grid.</li>
+<li>RISE does not use the paper&rsquo;s sequence-space method here.</li>
+<li>These differences show no error in the paper.</li>
+</ol>
+</section>
 
 </main>
+
 <footer>
-  <p>Results computed with RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway &middot; <a href="#" data-email-link>junior.maih [AT] gmail.com</a></p>
+  <p>RISE (Maih, 2015).</p>
 </footer>
+
 </div>
-<script>
-  (function () {
-    var addr = ['junior', 'maih'].join('.') + '@' + ['gmail', 'com'].join('.');
-    document.querySelectorAll('[data-email-link]').forEach(function (el) {
-      el.href = 'mailto:' + addr;
-    });
-  })();
-</script>
 </body>
 </html>

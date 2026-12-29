@@ -59,7 +59,7 @@
 <p>Forecasters need forecasts that respect imposed paths; policymakers need lower-bound, forward-guidance, optimal-policy and transition scenarios.</p>
 
 <h2 id="method">3. How the paper solves it</h2>
-<p>In rolling simulations, Binning solves a 200-period perfect-foresight problem each quarter with Newton&rsquo;s method and a sparse banded Jacobian, keeping the first period. Residuals are vectorized and derivatives symbolic. A small New Keynesian model with habit and price adjustment costs illustrates every application.</p>
+<p>In the small-model rolling simulations, Binning solves a 200-period perfect-foresight problem each quarter with Newton&rsquo;s method and a sparse banded Jacobian, keeping the first period. Residuals are vectorized and derivatives symbolic. A small New Keynesian model with habit and price adjustment costs illustrates every application.</p>
 
 <h2 id="results">4. The results</h2>
 <ol>
@@ -91,7 +91,7 @@ plan = append(plan,'Y',1,target);    % pin output
 sims = perfect_foresight(m,'simul_historical_data',plan); % one quarter of the rolling forecast</code></pre>
 
 <h2 id="scope">6. What is implemented</h2>
-<p>Ten saved experiments are compared below, with the status of the Appendix B timings.</p>
+<p>Compared below: ten saved experiments and three of the four speed tests.</p>
 <div class="table-wrap"><table id="coverage-table"><caption>Coverage. RISE uses Binning&rsquo;s equations and calibration. Transition output, inflation and the policy rate agree within 2&times;10<sup>&minus;15</sup>.</caption><thead><tr><th scope="col">Case</th><th scope="col">Paper exhibit</th><th scope="col">RISE exhibit</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><th scope="row">Conditional forecast, one free shock</th><td>Section 5.1, Figures 1&ndash;2</td><td><a href="#condfcast">Figure</a></td><td>Output shown. Largest saved-path gap 1.24&times;10<sup>&minus;9</sup>.</td></tr>
 <tr><th scope="row">Conditional forecast, three free shocks</th><td>Section 5.2, Figures 3&ndash;4</td><td><a href="#condfcast">Figure and table</a></td><td>Nonlinear minimum norm. All four targets met exactly. The largest shock gap was 1.73&times;10<sup>&minus;11</sup> standard deviations.</td></tr>
@@ -102,7 +102,7 @@ sims = perfect_foresight(m,'simul_historical_data',plan); % one quarter of the r
 <tr><th scope="row">Optimal policy at the bound</th><td>Section 5.5, Figures 11&ndash;12</td><td><a href="#optimal">Figure</a></td><td>Realized paths and seven successive forecasts agree within 2&times;10<sup>&minus;8</sup> in levels, with the optimal shadow rate reported separately.</td></tr>
 <tr><th scope="row">Transition path</th><td>Section 5.6, Figures 13&ndash;15</td><td><a href="#transition">Figure and table</a></td><td>Matches, with the sacrifice-ratio path</td></tr>
 <tr><th scope="row">Stochastic simulation, 500 periods</th><td>Binning&rsquo;s files</td><td><a href="#agreement">Agreement figure</a></td><td>Matches</td></tr>
-<tr><th scope="row">Speed tests</th><td>Appendix B, Tables 6&ndash;9</td><td><a href="#timing">Timing table</a></td><td>RISE timings pending where comparable tests can be designed. The medium model in Table 7 is absent from Binning&rsquo;s files.</td></tr>
+<tr><th scope="row">Speed tests</th><td>Appendix B, Tables 6&ndash;9</td><td><a href="#timing">Timing table</a></td><td>Tables 6, 8 and 9 timed in RISE. Table 7 has no RISE time.</td></tr>
 </tbody></table></div>
 <p class="takeaway">The largest gap across the ten saved-path comparisons, <span class="key">5.6&times;10<sup>&minus;8</sup></span> standard deviations, is in the fitted technology shock, with the optimal-policy shadow rate reported separately.</p>
 
@@ -114,7 +114,7 @@ sims = perfect_foresight(m,'simul_historical_data',plan); % one quarter of the r
 <tr class="best"><th scope="row">Window</th><td>200 periods per nonlinear extended-path pass. The first period is kept.</td></tr>
 <tr><th scope="row">Three-shock solver</th><td>Sparse Newton with symbolic derivatives and RISE&rsquo;s default residual tolerance</td></tr>
 <tr><th scope="row">Metric</th><td>Largest absolute gap over compared variables and periods, with the optimal-policy shadow rate reported separately</td></tr>
-<tr><th scope="row">Units on the figures</th><td>Output in percent deviation from steady state; rates annualized, in percent; inflation annualized unless marked quarterly</td></tr>
+<tr><th scope="row">Units on the figures</th><td>Output is in percent of steady state in the conditional forecast and in percent deviation elsewhere. Rates are annualized percent. Inflation is annualized unless marked quarterly.</td></tr>
 </tbody></table></div>
 <p class="takeaway">The stochastic simulation uses the same <span class="key">shock draws</span>. The other comparisons use Binning&rsquo;s scenarios and conditions.</p>
 
@@ -185,19 +185,20 @@ sims = perfect_foresight(m,'simul_historical_data',plan); % one quarter of the r
 <p class="takeaway">The ratio is <span class="key">5.87</span> at quarter 10 and peaks at 5.95 in quarter 16 on both saved paths.</p>
 
 <h3 id="timing">Run times, Appendix B</h3>
-<div class="table-wrap"><table><caption>Paper times are medians of ten runs. Planned RISE benchmarks use different hardware, software and shock draws.</caption><thead><tr><th scope="col">Test</th><th scope="col">Paper, seconds</th><th scope="col">RISE</th></tr></thead><tbody>
-<tr><th scope="row">Small model, vectorized vs loops (Table 6)</th><td>53.84 vs 52.96</td><td>Pending. One residual implementation.</td></tr>
-<tr><th scope="row">Medium model, vectorized vs loops (Table 7)</th><td>94.81 vs 108.86</td><td>See Part 6 for the timing omissions.</td></tr>
-<tr><th scope="row">Symbolic derivatives vs quasi-Newton (Table 8)</th><td>32.54 vs 88.98</td><td>Pending. RISE uses a different comparison solver.</td></tr>
-<tr><th scope="row">Linearized vs nonlinear, bound (Table 9)</th><td>9.24 vs 32.54</td><td>Pending. RISE times one constrained simulation.</td></tr>
+<div class="table-wrap"><table class="text-table"><caption>Seconds for the whole simulation. The paper reports medians of ten runs. RISE used its own draws on another computer on December 23, 2026. It ran each nonlinear setup once and reports the median of ten linearized runs.</caption><thead><tr><th scope="col">Test</th><th scope="col">Paper</th><th scope="col">RISE</th><th scope="col">What RISE runs</th></tr></thead><tbody>
+<tr><th scope="row">Small model, 2,000 quarters, vectorized vs loops (Table 6)</th><td>53.84 vs 52.96</td><td>1,065</td><td>One RISE version was timed</td></tr>
+<tr><th scope="row">Medium model, vectorized vs loops (Table 7)</th><td>94.81 vs 108.86</td><td>None</td><td>The model is not in Binning&rsquo;s files</td></tr>
+<tr><th scope="row">Bound, 1,000 quarters, symbolic derivatives vs quasi-Newton (Table 8)</th><td>32.54 vs 88.98</td><td>722 vs 600</td><td>Derivatives at each step vs only at the first step</td></tr>
+<tr class="best"><th scope="row">Bound, 1,000 quarters, linearized vs nonlinear (Table 9)</th><td>9.24 vs 32.54</td><td>0.8 vs 722</td><td>Linearized: one simulation call, median of ten</td></tr>
 </tbody></table></div>
-<p class="takeaway">In the paper, vectorization is <span class="key">slower</span> in the small model and faster in the medium one.</p>
+<p class="takeaway">With refreshed derivatives, nonlinear runs take RISE about <span class="key">20 times</span> as long. Taking derivatives once saves time in RISE; quasi-Newton costs time in the paper.</p>
 
 <h2 id="weaknesses">8. Weaknesses and where RISE deviates</h2>
 <ol>
 <li>RISE writes the wedge model with the regime&rsquo;s kink, R = max(R_TAY, zlb), so its two formulations coincide by construction.</li>
 <li>At the bound, the optimal-policy shadow rate is indeterminate, so the two codes differ there.</li>
 <li>The paper dates the sacrifice-ratio peak to quarter 10, while both saved paths peak in quarter 16.</li>
-<li>See Part 6 for the timing omissions.</li>
+<li>RISE timed each nonlinear setup once and the linearized setup ten times on a shared computer.</li>
+<li>RISE uses Anderson acceleration as its second solver in Table 8. The paper uses sparse Broyden.</li>
 </ol>
 </main><footer><p>RISE (Maih, 2015). Junior Maih &middot; Oslo, Norway.</p></footer></div></body></html>
