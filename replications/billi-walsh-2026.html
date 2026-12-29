@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billi and Walsh (2026) in RISE — Junior Maih</title>
+<meta name="description" content="Replication of Billi and Walsh (2026), Inflation, Fiscal Rules and Cognitive Discounting, in RISE: fiscal rules at the lower bound with rational expectations and with cognitive discounting.">
+<link rel="stylesheet" href="style.css">
+<style>
+  pre { background: var(--chip); border: 1px solid var(--rule); padding: 0.7rem 0.9rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.45; }
+  .prose-table td, .prose-table th { white-space: normal; text-align: left; vertical-align: top; }
+</style>
+<style>figure.wide img { width: 100%; height: auto; }</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+
+<nav>
+  <a href="https://jmaih.github.io/#about">About</a>
+  <a href="https://jmaih.github.io/#rise">RISE</a>
+  <a href="https://jmaih.github.io/#replications" aria-current="true">Replications</a>
+  <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
+  <a href="https://jmaih.github.io/#publications">Publications</a>
+  <a href="https://jmaih.github.io/#working-papers">Working papers</a>
+  <a href="https://jmaih.github.io/#talks">Talks</a>
+</nav>
+
+<main><p class="crumb"><a href="index.html">Replications</a></p>
+<h1 class="page-title">Fiscal rules at the lower bound, with and without rational expectations</h1>
+<p class="citation">Billi, R. M., and C. E. Walsh (2026). <i>Inflation, Fiscal Rules and Cognitive Discounting.</i> Working paper, version of May 11, 2026. Authors&rsquo; pages: <a href="https://www.rmbilli.com/">Roberto Billi</a>, <a href="https://carlwalsh.sites.ucsc.edu/">Carl Walsh</a>.</p>
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>With rational agents, a fiscal rule that spends more when debt rises beats active monetary policy at the lower bound: a loss of <span class="key">0.28%</span> of consumption against <span class="key">0.75%</span>.</li>
+<li>When agents discount the future, the ranking reverses: <span class="key">1.94%</span> against <span class="key">0.78%</span>.</li>
+<li>Without the lower bound, all <span class="key">120</span> losses match the paper within rounding.</li>
+<li>With the lower bound, the losses are close but not the same: the total losses in the tables below differ by at most <span class="key">0.06</span> percentage points. The paper&rsquo;s conclusions hold.</li>
+</ul></div>
+
+<section id="part-1"><h2>The problem the paper solves</h2>
+<p>At the lower bound the central bank cannot cut its policy rate further. Can fiscal policy take over? The paper compares active monetary policy with rules for taxes and government purchases that respond to public debt.</p>
+</section>
+
+<section id="part-2"><h2>Why it matters</h2>
+<p>The paper calibrates permanent rules to falling federal primary surpluses and rising debt in the Great Recession and COVID recession.</p>
+<div class="table-wrap" id="table1"><table class="data-table"><caption>Table 1. Change relative to debt (Figure 1). December 2026 FRED data, outside RISE.</caption>
+<thead><tr><th scope="col" rowspan="2">Episode</th><th scope="colgroup" colspan="2">Purchases</th><th scope="colgroup" colspan="2">Net taxes</th><th scope="colgroup" colspan="2">Primary surplus</th></tr><tr><th scope="col">Paper</th><th scope="col">Data</th><th scope="col">Paper</th><th scope="col">Data</th><th scope="col">Paper</th><th scope="col">Data</th></tr></thead><tbody>
+<tr><th scope="row">Great Recession</th><td>0.06</td><td>0.06</td><td>&minus;0.42</td><td>&minus;0.42</td><td>&minus;0.48</td><td>&minus;0.48</td></tr>
+<tr><th scope="row">COVID recession</th><td>0.24</td><td>0.24</td><td>&minus;0.67</td><td>&minus;0.67</td><td>&minus;0.91</td><td>&minus;0.90</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="part-3"><h2>The model</h2>
+<p>In this New Keynesian model, the demand equation uses <i>m&#772;</i> for one-quarter-ahead expectations and the Phillips curve uses <i>M</i><sup>f</sup>. The model is linear away from the bound.</p>
+<p>The five policies:</p>
+<ul>
+<li><strong>M</strong>: monetary policy is active, and taxes rise with debt.</li>
+<li><strong>No tax or G</strong>: monetary policy is passive, and neither taxes nor purchases respond to debt.</li>
+<li><strong>Tax</strong>: monetary policy is passive, and taxes fall when debt rises.</li>
+<li><strong>G</strong>: monetary policy is passive, and purchases rise when debt rises.</li>
+<li><strong>G balanced</strong>: monetary policy is passive, and purchases and taxes both rise with debt.</li>
+</ul>
+</section>
+
+<section id="part-5"><h2>How RISE implements the paper</h2>
+<p>RISE solves the model in two linear pieces: one away from the bound and one at the bound. Each period, agents see today&rsquo;s shock and expect no further shocks.</p>
+<p>Each simulated case uses 1,000,000 quarters. The losses, the time at the bound and the comparisons are computed outside RISE from its output. The largest standard error of a loss is 0.012.</p>
+<pre><code>"Phillips curve, (1)"
+PI{t} = beta*mf*PI{t+1}+kappa*YGAP{t};
+"Lower bound, (9), one branch per regime"
+I{t} = (1-bind)*phi*PI{t}+bind*ifloor;
+
+[m,rc] = solve(m,'solve_paradigm',{@occbin.paradigm,'ref',1,...
+    'constraints',{{'I&gt;=ifloor','elb'}}});</code></pre>
+</section>
+
+<section id="part-7"><h2>Results</h2>
+<figure class="wide" id="regions"><img src="figs/bw-regions.svg" alt="Regions of the policy space with one, many or no stationary equilibrium." loading="lazy"><figcaption>Figure 2. White shows one stationary equilibrium, blue many, gray none, and orange unresolved.</figcaption></figure>
+<p>In a comparison outside RISE, 99.6% of 23,141 readable points match the printed regions. The purchases panels match 99.4% with footnote 18 and 91.8% with equation (3).</p>
+
+<figure class="wide" id="responses"><img src="figs/bw-responses.svg" alt="Inflation, output gap and nominal rate after a fall in demand, active money and the purchases rule." loading="lazy"><figcaption>Exhibit 2. RISE responses to a fall in demand, with the bound, percent (Figures 4 and 5).</figcaption></figure>
+<p class="takeaway">Discounting deepens the first fall of inflation under G from <span class="key">0.83%</span> to <span class="key">1.40%</span>. Under M the rate stays at the bound for 7 to 8 quarters.</p>
+
+<div class="table-wrap" id="table2"><table class="data-table"><caption>Table 2. Loss and time at the bound (paper Table 3). We compute both outside RISE from RISE moments and simulations.</caption>
+<thead><tr><th scope="col" rowspan="2">Policy</th><th scope="colgroup" colspan="2">Loss, no bound</th><th scope="colgroup" colspan="2">Loss, with bound</th><th scope="colgroup" colspan="2">Time at bound</th></tr><tr><th scope="col">Paper</th><th scope="col">Estimate</th><th scope="col">Paper</th><th scope="col">Estimate</th><th scope="col">Paper</th><th scope="col">Estimate</th></tr></thead><tbody>
+<tr><th scope="rowgroup" colspan="7"><i>Rational expectations</i></th></tr>
+<tr><th scope="row">M</th><td>0.31</td><td>0.31</td><td>0.79</td><td>0.75</td><td>25.0</td><td>25.0</td></tr>
+<tr><th scope="row">No tax or G</th><td>0.64</td><td>0.64</td><td>0.65</td><td>0.64</td><td>0.8</td><td>0.7</td></tr>
+<tr><th scope="row">Tax</th><td>0.31</td><td>0.31</td><td>0.31</td><td>0.31</td><td>0.0</td><td>0.0</td></tr>
+<tr class="best"><th scope="row">G</th><td>0.28</td><td>0.28</td><td>0.28</td><td>0.28</td><td>0.0</td><td>0.0</td></tr>
+<tr><th scope="row">G balanced</th><td>0.43</td><td>0.43</td><td>0.44</td><td>0.43</td><td>0.1</td><td>0.1</td></tr>
+<tr><th scope="rowgroup" colspan="7"><i>Cognitive discounting</i></th></tr>
+<tr class="best"><th scope="row">M</th><td>0.39</td><td>0.39</td><td>0.81</td><td>0.78</td><td>27.0</td><td>26.9</td></tr>
+<tr><th scope="row">No tax or G</th><td>1.96</td><td>1.96</td><td>1.99</td><td>1.96</td><td>8.3</td><td>7.9</td></tr>
+<tr><th scope="row">Tax</th><td>2.39</td><td>2.39</td><td>2.07</td><td>2.13</td><td>8.6</td><td>9.1</td></tr>
+<tr><th scope="row">G</th><td>2.13</td><td>2.13</td><td>1.92</td><td>1.94</td><td>7.6</td><td>7.8</td></tr>
+<tr><th scope="row">G balanced</th><td>1.33</td><td>1.33</td><td>1.35</td><td>1.33</td><td>4.0</td><td>3.7</td></tr>
+</tbody></table></div>
+<figure class="wide" id="ranking"><img src="figs/bw-ranking.svg" alt="Loss of the five policies with rational expectations and with cognitive discounting." loading="lazy"><figcaption>Exhibit 3. Loss with the bound, computed outside RISE from RISE simulations (Table 3).</figcaption></figure>
+
+<div class="table-wrap" id="table3"><table class="data-table"><caption>Loss with the bound, percent of consumption (paper Tables 4, 6 and 7). Computed outside RISE.</caption>
+<thead><tr><th scope="col" rowspan="2">Policy</th><th scope="colgroup" colspan="2">Rational expectations</th><th scope="colgroup" colspan="2">Cognitive discounting</th></tr><tr><th scope="col">Paper</th><th scope="col">Estimate</th><th scope="col">Paper</th><th scope="col">Estimate</th></tr></thead><tbody>
+<tr><th scope="row">G, high debt</th><td>0.23</td><td>0.23</td><td>1.40</td><td>1.40</td></tr>
+<tr><th scope="row">G, long debt</th><td>0.32</td><td>0.32</td><td>1.71</td><td>1.72</td></tr>
+<tr><th scope="row">Great Recession</th><td>0.33</td><td>0.33</td><td>2.13</td><td>2.19</td></tr>
+<tr><th scope="row">COVID</th><td>0.31</td><td>0.31</td><td>2.35</td><td>2.40</td></tr>
+<tr><th scope="row">Great Recession, rate pegged</th><td>0.17</td><td>0.17</td><td>0.87</td><td>0.87</td></tr>
+<tr><th scope="row">COVID, rate pegged</th><td>0.17</td><td>0.17</td><td>1.00</td><td>1.00</td></tr>
+<tr><th scope="row">M, countercyclical purchases</th><td>0.48</td><td>0.46</td><td>0.53</td><td>0.52</td></tr>
+</tbody></table></div>
+<figure class="wide" id="recessions"><img src="figs/bw-recessions.svg" alt="Inflation, nominal rate and debt under the rules of the two recessions." loading="lazy"><figcaption>Exhibit 4. RISE responses under the rules of the two recessions, percent (Figures 8 and 9).</figcaption></figure>
+<p class="takeaway">With a pegged rate, the first fall of inflation shrinks from 1.02% to <span class="key">0.34%</span> with rational agents.</p>
+<p>Paper readings and comparisons are computed outside RISE. The largest gap over 6,885 readable points is 0.11 percentage points, and 0 of 288 lines exceed tolerance.</p>
+</section>
+
+<section id="part-8"><h2>Where RISE and the paper differ</h2>
+<ol>
+<li><strong>Losses with the lower bound.</strong> 88 of 120 printed values, components included, differ by more than rounding and simulation error allow. With rational expectations, active monetary policy costs 0.75% of consumption here and 0.79% in the paper. The largest gap in a total loss is 0.06 percentage points: 2.13% against 2.07% for the tax rule with discounting.</li>
+<li><strong>Time at the lower bound.</strong> 18 of 30 values differ by more than that margin. In Table 2 the largest gap is 0.5 percentage points.</li>
+<li><strong>A possible reason.</strong> The paper does not say how it solves and simulates the model at the bound, so the algorithms may differ. We have not established the cause.</li>
+<li><strong>What does not change.</strong> With rational expectations, raising purchases when debt rises is the best of the five policies. With cognitive discounting, active monetary policy is best.</li>
+<li><strong>Another solver.</strong> With rational expectations, RISE&rsquo;s default perfect-foresight solver gives no usable path for some of the fiscal rules. The results shown use the solution in two linear pieces.</li>
+<li><strong>Purchases.</strong> RISE does not discount next quarter&rsquo;s purchases, which are already known (footnote 18 of the paper).</li>
+<li><strong>Shock in the figures.</strong> We use a fall in demand of 0.084, three standard deviations.</li>
+</ol>
+</section>
+</main>
+
+<footer>
+  <p>RISE (Maih, 2015).</p>
+</footer>
+
+</div>
+</body>
+</html>
