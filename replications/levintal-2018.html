@@ -76,7 +76,9 @@
 <section id="part-5">
 <h2>5. How RISE implements the paper</h2>
 <ul>
-<li>The model file states the planner&rsquo;s objective and constraints. RISE derives the optimality conditions.</li>
+<li>The paper is about a solution method, not about optimal policy. Its example is a growth model in which a social planner maximizes the welfare of all countries.</li>
+<li>The model file states that problem as the paper does: the objective below and the constraints. RISE derives the first-order conditions, such as the Euler equations.</li>
+<li>In RISE, the option that asks for these conditions is called <code>ramsey</code>. There is no policymaker in the model.</li>
 <li>Taylor projection is an option of the solver. The order is a number.</li>
 <li>RISE solves again whenever an equation error passes the chosen tolerance.</li>
 <li>The same file runs perturbation, with or without pruning.</li>
@@ -96,7 +98,7 @@ m = set(m,'solve_paradigm',{@rtp.paradigm,'order',k,'order_ladder',false, ...
 
 <section id="part-6">
 <h2>6. What is implemented</h2>
-<p>The planner&rsquo;s growth model with two and five countries, for three capital adjustment costs.</p>
+<p>The paper&rsquo;s multi-country growth model, with two and five countries, for three capital adjustment costs.</p>
 <div class="table-wrap">
 <table class="data-table prose-table">
 <caption>Coverage of the paper</caption>

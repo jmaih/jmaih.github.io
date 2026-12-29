@@ -39,7 +39,7 @@
 <div class="keybox">
 <h2>Key findings</h2>
 <ul>
-<li>The paper computes how households respond to the economy <span class="key">over 200 times</span> faster than the direct method.</li>
+<li>This page does <span class="key">not</span> use the paper&rsquo;s sequence-space Jacobian method. It compares only a steady state, which that method takes as its starting point.</li>
 <li>RISE reproduces the steady state of the authors&rsquo; one-asset example. The discount factor differs by <span class="key">0.0000007</span>.</li>
 <li>No group of households differs in size by more than <span class="key">0.02 percent</span> of the population.</li>
 <li>The paper&rsquo;s dynamics, estimation and computing times are not compared here.</li>
@@ -62,7 +62,7 @@
 </section>
 
 <section id="part-4">
-<h2>4. The results</h2>
+<h2>4. The paper&rsquo;s results</h2>
 <ol>
 <li>The household matrices take under 11 seconds, over 200 times faster than the direct method (paper&rsquo;s Table II).</li>
 <li>With automatic differentiation in both methods, impulse responses agree with a state-space solution to within 10<sup>&minus;9</sup> percent of steady state (paper&rsquo;s Figure 4).</li>
@@ -73,7 +73,8 @@
 </section>
 
 <section id="part-5">
-<h2>5. How RISE implements the paper</h2>
+<h2>5. How RISE computes the steady state</h2>
+<p>RISE does not use sequence-space Jacobians here. It solves the household problem and finds the distribution with its own steady-state solver.</p>
 <ul>
 <li>The model file declares the two dimensions in which households differ: bonds and income.</li>
 <li>Each household equation is written once. RISE applies it to all 20 household groups.</li>
@@ -200,7 +201,7 @@ spec.targets = {'A', par.B ; 'NE', 1};</pre>
 <li>Only a steady state is compared. None of the paper&rsquo;s main results on dynamics or speed is tested.</li>
 <li>The example has 20 household groups. The paper&rsquo;s Table II one-asset benchmark has 3,500.</li>
 <li>RISE interpolates future consumption on fixed bond levels. The authors interpolate back to those levels from an endogenous grid.</li>
-<li>RISE does not use the paper&rsquo;s sequence-space method here.</li>
+<li>RISE does not use the paper&rsquo;s sequence-space Jacobian method here, so this page is no test of it.</li>
 <li>These differences show no error in the paper.</li>
 </ol>
 </section>
