@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swanson, Anderson and Levin (2006) in RISE — Junior Maih</title>
+<meta name="description" content="Replication of Swanson, Anderson and Levin (2006), Higher-Order Perturbation Solutions to Dynamic, Discrete-Time Rational Expectations Models, in RISE: two models solved to order seven.">
+<link rel="stylesheet" href="style.css">
+<style>
+  pre { background: var(--chip); border: 1px solid var(--rule); padding: 0.7rem 0.9rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.45; }
+  .prose-table td, .prose-table th { white-space: normal; text-align: left; vertical-align: top; }
+</style>
+<style>figure.wide img { width: 100%; height: auto; }</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+
+<nav>
+  <a href="https://jmaih.github.io/#about">About</a>
+  <a href="https://jmaih.github.io/#rise">RISE</a>
+  <a href="https://jmaih.github.io/#replications" aria-current="true">Replications</a>
+  <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
+  <a href="https://jmaih.github.io/#publications">Publications</a>
+  <a href="https://jmaih.github.io/#working-papers">Working papers</a>
+  <a href="https://jmaih.github.io/#talks">Talks</a>
+</nav>
+
+<main><p class="crumb"><a href="index.html">Replications</a></p>
+<h1 class="page-title">Perturbation to order seven in two classic models</h1>
+<p class="citation">Swanson, E. T., G. S. Anderson, and A. T. Levin (2006). <i>Higher-Order Perturbation Solutions to Dynamic, Discrete-Time Rational Expectations Models.</i> Working paper, version of July 8, 2005. Author&rsquo;s page: <a href="https://sites.socsci.uci.edu/~swanson2/perturbation.html">Eric Swanson</a>.</p>
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>All <span class="key">126</span> coefficients of the third-order solution printed in the paper match RISE to the last printed digit.</li>
+<li>RISE solves both models from order one to order <span class="key">seven</span>. Two engines of RISE and a separate calculation outside RISE agree to about 13 decimal places.</li>
+<li>With large income risk, consumption needs order six or seven to settle, as the paper finds.</li>
+<li>The paper warns that ordinary computer precision can spoil the higher orders. In RISE it does not: at order seven, <span class="key">none</span> of the coefficients of consumption is off by more than 0.0001.</li>
+</ul></div>
+
+<section id="part-1"><h2>The problem the paper solves</h2>
+<p>A first-order solution treats the economy as if risk did not matter, and it is accurate only near the steady state. Higher orders add curvature and risk. The paper shows how to compute them to any order, for models with many variables.</p>
+</section>
+
+<section id="part-3"><h2>The two models</h2>
+<ul>
+<li><strong>Stochastic growth.</strong> Households save in capital, and productivity is random. Quarterly calibration: capital share 0.3, discount factor 0.99, risk aversion 1.1, depreciation 0.025, persistence of productivity 0.8, standard deviation of its shock 0.01.</li>
+<li><strong>Life-cycle consumption.</strong> A household with a constant interest rate faces permanent income risk. With probability 5 percent a year, income falls by 5 percent in one version and by 30 percent in the other.</li>
+</ul>
+</section>
+
+<section id="part-5"><h2>How RISE implements the paper</h2>
+<p>The equations go into a model file as printed. One option sets the order.</p>
+<pre><code>exp(-gam*C) = bet*(1+R{+1})*exp(-gam*C{+1});
+R = alp*exp(A+(alp-1)*K{-1})-dep;
+
+[m,rc] = solve(m,'solve_order',7);</code></pre>
+</section>
+
+<section id="part-7"><h2>Results</h2>
+<div class="table-wrap" id="table1"><table class="data-table"><caption>Table 1. Growth model: ten terms of the third-order solution (paper Appendix C). <i>a</i> and <i>k</i> are log deviations of productivity and capital from the steady state.</caption>
+<thead><tr><th scope="col" rowspan="2">Term</th><th scope="colgroup" colspan="2">Log consumption</th><th scope="colgroup" colspan="2">Welfare</th></tr><tr><th scope="col">Paper</th><th scope="col">RISE</th><th scope="col">Paper</th><th scope="col">RISE</th></tr></thead><tbody>
+<tr><th scope="row">Constant</th><td>0.679145</td><td>0.679145</td><td>&minus;934.34</td><td>&minus;934.34</td></tr>
+<tr><th scope="row"><i>a</i><sub>&minus;1</sub></th><td>0.128223</td><td>0.128223</td><td>4.57011</td><td>4.57011</td></tr>
+<tr><th scope="row"><i>k</i><sub>&minus;1</sub></th><td>0.538516</td><td>0.538516</td><td>10.2581</td><td>10.2581</td></tr>
+<tr><th scope="row"><i>k</i><sub>&minus;1</sub><sup>2</sup></th><td>0.0252054</td><td>0.0252054</td><td>1.966</td><td>1.966</td></tr>
+<tr><th scope="row"><i>a</i><sub>&minus;1</sub><i>k</i><sub>&minus;1</sub></th><td>&minus;0.05638</td><td>&minus;0.05638</td><td>&minus;1.16168</td><td>&minus;1.16168</td></tr>
+<tr><th scope="row"><i>k</i><sub>&minus;1</sub><sup>3</sup></th><td>0.000147704</td><td>0.000147704</td><td>0.184489</td><td>0.184489</td></tr>
+<tr><th scope="row"><i>a</i><sub>&minus;1</sub><i>k</i><sub>&minus;1</sub><sup>2</sup></th><td>0.00902121</td><td>0.00902121</td><td>&minus;0.000889657</td><td>&minus;0.000889657</td></tr>
+<tr><th scope="row">Variance of the shock</th><td>0.263256</td><td>0.263256</td><td>116.338</td><td>116.338</td></tr>
+<tr><th scope="row">Third moment of the shock</th><td>&minus;0.0230988</td><td>&minus;0.0230988</td><td>18.5872</td><td>18.5872</td></tr>
+<tr><th scope="row"><i>k</i><sub>&minus;1</sub> times the variance</th><td>0.0997791</td><td>0.0997791</td><td>&minus;2.97055</td><td>&minus;2.97055</td></tr>
+</tbody></table></div>
+<p class="takeaway">The other 106 printed coefficients match in the same way.</p>
+<figure class="wide" id="consumption"><img src="figs/sal-consumption.svg" alt="Log consumption against inherited capital at orders one to seven, near and far from the steady state." loading="lazy"><figcaption>Exhibit 1. Growth model: log consumption at orders 1 to 7 (Figure 1).</figcaption></figure>
+<figure class="wide" id="welfare"><img src="figs/sal-welfare.svg" alt="Welfare against inherited capital at orders one to seven, near and far from the steady state." loading="lazy"><figcaption>Exhibit 2. Growth model: welfare at orders 1 to 7 (Figure 2).</figcaption></figure>
+<figure class="wide" id="lifecycle"><img src="figs/sal-lifecycle.svg" alt="Consumption relative to income against inherited assets at orders one to seven, for a small and a large income loss." loading="lazy"><figcaption>Exhibit 3. Life-cycle model: consumption relative to income, with a small loss (top) and a large loss (bottom) (Figure 4).</figcaption></figure>
+<p>The ends of all 84 lines in these figures agree with the lines in the paper within the precision of reading them.</p>
+</section>
+
+<section id="part-8"><h2>Where RISE and the paper differ</h2>
+<ol>
+<li><strong>Effect of computer precision.</strong> For consumption at order seven, the paper counts 103 coefficients with an error above 0.0001 when the calculation uses ordinary precision. RISE has none, measured against a calculation with 75 decimal places. The paper notes that such counts depend on the machine and the software.</li>
+<li><strong>Depreciation.</strong> This page uses 0.025, as printed. The example files on the author&rsquo;s page use 0.10, so their numbers differ from those in the paper.</li>
+<li><strong>Steady state of the life-cycle model.</strong> The equations leave the level of assets open, and the paper says only that it is near zero. We infer &minus;0.258 years of income from the first-order lines of Figure 4.</li>
+<li><strong>Not replicated.</strong> Figure 3 of the paper traces the precision of the authors&rsquo; own program, which we did not run.</li>
+</ol>
+</section>
+</main>
+
+<footer>
+  <p>RISE (Maih, 2015).</p>
+</footer>
+
+</div>
+</body>
+</html>
