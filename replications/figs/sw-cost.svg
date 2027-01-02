@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 252" width="364" height="252" role="img" aria-labelledby="title desc">
+  <title id="title">Extra loss from ignoring future switches under commitment</title>
+  <desc id="desc">In the small model loss rises from 0.2436 to 0.2465, up 1.19%. In the Lind&#233; model it rises from 19.7988 to 19.9335, up 0.68%.</desc>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#465964">
+    <text x="2" y="17">Increase relative to allowing for switches</text>
+    <path d="M45 40H359 M45 90H359 M45 140H359" stroke="#d9e0e2" fill="none"/>
+    <path d="M45 190H359" stroke="#83949d"/>
+    <g text-anchor="end">
+      <text x="38" y="45">1.5%</text>
+      <text x="38" y="95">1%</text>
+      <text x="38" y="145">0.5%</text>
+      <text x="38" y="195">0%</text>
+    </g>
+    <path d="M83 190V70.88 H153V190Z M246 190V121.99 H316V190Z" fill="#006964"/>
+    <g text-anchor="middle">
+      <g font-size="17" font-weight="bold" fill="#005d58">
+        <text x="118" y="61.88">1.19%</text>
+        <text x="281" y="112.99">0.68%</text>
+      </g>
+      <g font-weight="bold" fill="#172c3b">
+        <text x="118" y="213">Small model</text>
+        <text x="281" y="213">Lind&#233; model</text>
+      </g>
+      <text x="118" y="237">0.2436 &#8594; 0.2465</text>
+      <text x="281" y="237">19.7988 &#8594; 19.9335</text>
+    </g>
+  </g>
+</svg>

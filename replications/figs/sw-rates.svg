@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 252" width="364" height="252" role="img" aria-labelledby="title desc">
+  <title id="title">Mean interest rate response in the Lind&#233; model under commitment</title>
+  <desc id="desc">The rate initially rises by 0.6904 in regime 1 and 1.5733 in regime 2. It peaks later and lower in regime 1. The regime can change after impact.</desc>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#465964">
+    <g fill="none" stroke-width="3">
+      <path d="M28 12H58" stroke="#006964"/>
+      <path d="M194 12H224" stroke="#ad4b1a" stroke-dasharray="7 4"/>
+    </g>
+    <text x="66" y="17">Regime 1</text>
+    <text x="232" y="17">Regime 2</text>
+    <path d="M28 40H348 M28 90H348 M28 140H348" stroke="#d9e0e2" fill="none"/>
+    <path d="M28 190H348" stroke="#83949d"/>
+    <g text-anchor="end">
+      <text x="18" y="45">3</text>
+      <text x="18" y="95">2</text>
+      <text x="18" y="145">1</text>
+      <text x="18" y="195">0</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="28" y="213">0</text>
+      <text x="108" y="213">5</text>
+      <text x="188" y="213">10</text>
+      <text x="268" y="213">15</text>
+      <text x="348" y="213">20</text>
+      <text x="188" y="237">Periods since the shock</text>
+    </g>
+    <g stroke-width="2.8" stroke-linejoin="round" fill="none">
+      <polyline stroke="#006964" points="28,155.48 44,128.95 60,113.57 76,106.45 92,103.93 108,104.26 124,106.52 140,111.58 156,119.57 172,130.09 188,141.61 204,152.57 220,161.95 236,169.44 252,175.05 268,179.06 284,181.82 300,183.71 316,184.98 332,185.77 348,186.21"/>
+      <polyline stroke="#ad4b1a" stroke-dasharray="7 4" points="28,111.33 44,68.81 60,52.51 76,53.94 92,66.11 108,83.78 124,103.17 140,121.76 156,138.20 172,151.81 188,162.42 204,170.20 220,175.66 236,179.27 252,181.46 268,182.65 284,183.17 300,183.29 316,183.16 332,182.94 348,182.77"/>
+    </g>
+    <circle cx="28" cy="155.48" r="3.5" fill="#006964"/>
+    <circle cx="28" cy="111.33" r="3.5" fill="#ad4b1a"/>
+  </g>
+</svg>

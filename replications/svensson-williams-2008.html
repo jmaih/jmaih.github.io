@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Svensson and Williams (2008) in RISE — Junior Maih</title>
+<meta name="description" content="Partial replication of Svensson and Williams (2008), optimal monetary policy when the economy switches between regimes, in RISE: observed regimes replicated, hidden regimes compared.">
+<link rel="stylesheet" href="style.css">
+<style>figure.wide img { width: 100%; height: auto; }</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="name"><a href="https://jmaih.github.io/">Junior Maih</a></p>
+  <p class="tagline">Applied macroeconomist &amp; econometrician &middot; Creator of the RISE toolbox</p>
+</header>
+
+<nav>
+  <a href="https://jmaih.github.io/#about">About</a>
+  <a href="https://jmaih.github.io/#rise">RISE</a>
+  <a href="https://jmaih.github.io/replications/" aria-current="true">Replications</a>
+  <a href="https://jmaih.github.io/#teaching">Invited teaching</a>
+  <a href="https://jmaih.github.io/#publications">Publications</a>
+  <a href="https://jmaih.github.io/#working-papers">Working papers</a>
+  <a href="https://jmaih.github.io/#talks">Talks</a>
+</nav>
+
+<main><p class="crumb"><a href="index.html">Replications</a></p>
+<h1 class="page-title">What does it cost to ignore future regime changes?</h1>
+<p class="citation">Svensson, L. E. O., and N. Williams (2008). <i>Optimal Monetary Policy under Uncertainty in DSGE Models: A Markov Jump-Linear-Quadratic Approach.</i> Version of March 2008. <a href="https://users.ssc.wisc.edu/~nwilliam/Chile.pdf">Paper</a>.</p>
+<div class="keybox"><h2>Key findings</h2><ul>
+<li>A central bank that sees today&rsquo;s regime but treats it as permanent loses little: <span class="key">1.19%</span> more in a small New Keynesian model and <span class="key">0.68%</span> more in a model of the US economy.</li>
+<li>Expecting switches brings the interest-rate responses in the two regimes closer together.</li>
+<li>When the central bank sees the regime, RISE and a separate calculation agree for commitment and discretion in both economies.</li>
+<li>When the regime is hidden, we could <span class="key">not reproduce</span> the published losses from the printed equations. We find a much smaller gain from learning.</li>
+</ul></div>
+
+<section id="part-1"><h2>The question</h2>
+<p>A rise in the interest rate can cool demand sharply in one regime and barely affect it in another. The paper asks how a central bank should set rates when the economy can switch between such regimes, both when the bank sees the regime and when it does not.</p>
+</section>
+
+<section id="part-2"><h2>When the central bank sees the regime</h2>
+<p>With commitment, the bank can shape expectations by promising what it will do tomorrow. Under discretion, it decides afresh each period.</p>
+<div class="table-wrap" id="table1"><table class="data-table"><caption>Table 1. Average loss per period in RISE. In the last column the bank sets rates and makes promises as if today&rsquo;s regime will last, while households still expect switches.</caption>
+<thead><tr><th scope="col">Economy</th><th scope="col">Discretion</th><th scope="col">Commitment</th><th scope="col">Commitment, ignoring switches</th></tr></thead><tbody>
+<tr><th scope="row">Small New Keynesian</th><td>0.2977</td><td>0.2436</td><td>0.2465</td></tr>
+<tr><th scope="row">US economy (Lind&eacute;)</th><td>20.2231</td><td>19.7988</td><td>19.9335</td></tr>
+</tbody></table></div>
+<p>Both models penalize inflation and the output gap. The small model also penalizes the level of the interest rate, the US model its changes. The losses of the two models cannot be compared.</p>
+<figure class="wide" id="cost"><img src="figs/sw-cost.svg" alt="Ignoring future switches increases the loss in both economies, proportionally more in the small model." loading="lazy"><figcaption>Exhibit 1. Extra loss from ignoring future switches, under commitment. Below each bar: the loss when switches are expected and when they are ignored.</figcaption></figure>
+<figure class="wide" id="rates"><img src="figs/sw-rates.svg" alt="In the US model the interest rate peaks earlier and higher when the shock arrives in regime 2. Both responses then fade." loading="lazy"><figcaption>Exhibit 2. US model: average response of the interest rate to the same inflation shock arriving in regime 1 or regime 2, under commitment. The regime can change afterwards.</figcaption></figure>
+<p class="takeaway">After a unit inflation shock in the US model, the bank raises the rate by 0.69 instead of 0.51 in regime 1, and by 1.57 instead of 1.77 in regime 2.</p>
+</section>
+
+<section id="part-3"><h2>When the regime is hidden</h2>
+<p>The optimal policy tools of RISE assume that the central bank sees the regime. The numbers in this section therefore come from two separate programs, written independently of each other. Without learning, the bank relies on the known chances of switching. With adaptive policy, it also uses inflation and output to judge which regime it is in.</p>
+<div class="table-wrap" id="table2"><table class="data-table"><caption>Table 2. US model, average loss with hidden regimes (Table 4.2 of the paper).</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Paper</th><th scope="col">Both our programs</th><th scope="col">Alternative reading</th></tr></thead><tbody>
+<tr><th scope="row">No learning</th><td>88.49</td><td>20.95</td><td>88.92</td></tr>
+<tr><th scope="row">Adaptive policy</th><td>38.87</td><td>19.91</td><td>39.13</td></tr>
+</tbody></table></div>
+<p>The alternative reading comes close to both numbers. We inferred it from the published figures, and the figures alone cannot confirm it. It departs from the printed equations in three ways:</p>
+<ul>
+<li>Forecasts weight future inflation and output by tomorrow&rsquo;s regime instead of today&rsquo;s, and the weights on past output gaps are fitted to the responses in the figures.</li>
+<li>Beliefs are projected one extra period ahead and updated with the next period&rsquo;s shock, without the adjustment for differences in volatility between regimes.</li>
+<li>Policy is chosen with a penalty on changes of the interest rate, and the loss is then measured with a penalty on its level.</li>
+</ul>
+</section>
+
+<section id="part-4"><h2>Where our results and the paper differ</h2>
+<ol>
+<li><strong>Table 4.2.</strong> See above. Both our programs leave a small discrepancy in one forecast equation, so the exact optimum with hidden regimes remains open.</li>
+<li><strong>Small model with hidden regimes.</strong> Without learning, starting at zero with both regimes equally likely, the loss read from the figure is about 27.55. The printed equations give 28.95. Leaving out future demand shocks gives 27.55, but that is also inferred.</li>
+<li><strong>What would settle it.</strong> The authors&rsquo; model matrices and grids, the timing of shocks and belief updates, and their calculation of losses.</li>
+<li><strong>Not replicated.</strong> The estimation of the US model, whose data are not available to us.</li>
+</ol>
+</section>
+</main>
+
+<footer>
+  <p>RISE (Maih, 2015).</p>
+</footer>
+
+</div>
+</body>
+</html>
